@@ -10,11 +10,7 @@ const path = require('path');
 const cors = require('cors');
 const PORT = 8100;
 const app = express();
-const user = {
-    name: "Administrador",
-    apellido: 'Sistema',
-    srolNombre: 's-Admin'
-}
+
 // ============================================
 // MOTOR DE VISTAS EJS
 // ============================================
@@ -578,7 +574,7 @@ inicializarArchivosJSON().then(() => {
 ║   🏥 SERVIDOR DE MANTENIMIENTO ACTIVO    ║
 ╠═══════════════════════════════════════════╣
 ║  Puerto: ${PORT}                            ║
-║  API: http://localhost:${PORT}/api         ║
+║  API: http://localhost:${PORT}/        ║
 ║  Archivos JSON en: ./data/               ║
 ╚═══════════════════════════════════════════╝
     `);
