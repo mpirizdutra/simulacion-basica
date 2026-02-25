@@ -1,0 +1,1541 @@
+    <style>
+      :root {
+        --color-primary: #007bff;
+        --color-secondary: #6c757d;
+        --color-background: #f4f7f9;
+        --color-card-background: #ffffff;
+        --color-text: #343a40;
+        --color-light-text: #555;
+        --color-border: #dee2e6;
+        --color-table-header-bg: #f8f9fa;
+        --color-hover-bg: #e9ecef;
+        --color-warning-light: #fff3cd;
+        --color-danger-light: #f8d7da;
+        --color-success: #28a745;
+        --color-warning: #ffc107;
+        --color-danger: #dc3545;
+        --color-info: #17a2b8;
+      }
+
+      /* Dark Mode */
+      body.dark-mode {
+        --color-primary: #52a8ff;
+        --color-secondary: #8096a7;
+        --color-background: #121212;
+        --color-card-background: #1e1e1e;
+        --color-text: #e0e0e0;
+        --color-light-text: #bdbdbd;
+        --color-border: #333333;
+        --color-table-header-bg: #292929;
+        --color-hover-bg: #252525;
+        --color-warning-light: #664d03;
+        --color-danger-light: #58151c;
+      }
+
+      /* Organic Palette */
+      body.organic-palette {
+        --color-primary: #1a945b;
+        --color-secondary: #6f7a85;
+        --color-background: #fbfbfb;
+        --color-card-background: #ffffff;
+        --color-text: #2d3436;
+        --color-light-text: #5a6268;
+        --color-border: #e5e8e9;
+        --color-table-header-bg: #f0f2f5;
+        --color-hover-bg: #eaf0e6;
+        --color-warning-light: #fff9e6;
+        --color-danger-light: #fbe6e7;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--color-background);
+        margin: 0;
+        padding: 20px;
+        color: var(--color-text);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .main-container {
+        display: flex;
+        gap: 20px;
+        max-width: 1600px;
+        margin: auto;
+        margin-top: 56px;
+      }
+
+      .content-section {
+        flex: 3;
+        background-color: var(--color-card-background);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .sidebar {
+        flex: 1;
+        background-color: var(--color-card-background);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        max-height: fit-content;
+      }
+
+      .header {
+        text-align: center;
+        margin: 0;
+        margin-bottom: 30px;
+      }
+
+      h1 {
+        font-size: 1.5em;
+        margin: 0;
+        color: var(--color-text);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 1.8em;
+        color: var(--color-text);
+        border-bottom: 2px solid var(--color-hover-bg);
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      h3 {
+        font-size: 1.2em;
+        color: var(--color-text);
+        margin-bottom: 15px;
+        border-left: 4px solid var(--color-primary);
+        padding-left: 15px;
+      }
+
+      /* Navigation Tabs */
+      .nav-tabs {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 30px;
+        border-bottom: 2px solid var(--color-border);
+      }
+
+      .nav-tab {
+        background-color: var(--color-table-header-bg);
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: var(--color-text);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-tab:hover {
+        background-color: var(--color-hover-bg);
+      }
+
+      .nav-tab.active {
+        background-color: var(--color-primary);
+        color: white;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* Organigrama Styles */
+      .org-chart {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding: 20px;
+        overflow-x: auto;
+        min-height: 500px;
+      }
+
+      .org-level {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .org-node {
+        background-color: var(--color-card-background);
+        border: 2px solid var(--color-border);
+        border-radius: 10px;
+        padding: 15px;
+        min-width: 200px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .org-node:hover {
+        border-color: var(--color-primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .org-node.supervisor {
+        border-color: var(--color-success);
+        background: linear-gradient(135deg, var(--color-card-background) 0%, rgba(40, 167, 69, 0.1) 100%);
+      }
+
+      .org-node.tecnico-senior {
+        border-color: var(--color-info);
+        background: linear-gradient(135deg, var(--color-card-background) 0%, rgba(23, 162, 184, 0.1) 100%);
+      }
+
+      .org-node.tecnico {
+        border-color: var(--color-warning);
+        background: linear-gradient(135deg, var(--color-card-background) 0%, rgba(255, 193, 7, 0.1) 100%);
+      }
+
+      .node-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: var(--color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        color: white;
+        font-size: 24px;
+      }
+
+      .node-name {
+        font-weight: 600;
+        font-size: 1.1em;
+        color: var(--color-text);
+        margin-bottom: 5px;
+      }
+
+      .node-role {
+        color: var(--color-light-text);
+        font-size: 0.9em;
+        margin-bottom: 5px;
+      }
+
+      .node-specialty {
+        background-color: var(--color-primary);
+        color: white;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.8em;
+        display: inline-block;
+      }
+
+      .node-status {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: var(--color-success);
+        border: 2px solid var(--color-card-background);
+      }
+
+      .node-status.busy {
+        background-color: var(--color-warning);
+      }
+
+      .node-status.offline {
+        background-color: var(--color-secondary);
+      }
+
+      /* Connection lines */
+      .org-connector {
+        width: 2px;
+        height: 20px;
+        background-color: var(--color-border);
+        margin: -10px auto;
+      }
+
+      /* Profile Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-content {
+        background-color: var(--color-card-background);
+        margin: 5% auto;
+        padding: 30px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid var(--color-border);
+        padding-bottom: 15px;
+      }
+
+      .close {
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        color: var(--color-secondary);
+      }
+
+      .close:hover {
+        color: var(--color-danger);
+      }
+
+      .profile-section {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .profile-avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background-color: var(--color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+        margin: 0 auto;
+      }
+
+      .profile-info h3 {
+        margin-top: 0;
+        border: none;
+        padding: 0;
+        font-size: 1.5em;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+      }
+
+      .info-item {
+        background-color: var(--color-background);
+        padding: 15px;
+        border-radius: 8px;
+      }
+
+      .info-label {
+        font-weight: 600;
+        color: var(--color-light-text);
+        font-size: 0.9em;
+        margin-bottom: 5px;
+      }
+
+      .info-value {
+        color: var(--color-text);
+        font-size: 1em;
+      }
+
+      /* Skills and Certifications */
+      .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      .skill-tag {
+        background-color: var(--color-primary);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.9em;
+      }
+
+      .skill-tag.advanced {
+        background-color: var(--color-success);
+      }
+
+      .skill-tag.intermediate {
+        background-color: var(--color-warning);
+      }
+
+      .skill-tag.basic {
+        background-color: var(--color-secondary);
+      }
+
+      /* Training Section */
+      .training-item {
+        background-color: var(--color-background);
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        border-left: 4px solid var(--color-info);
+      }
+
+      .training-title {
+        font-weight: 600;
+        color: var(--color-text);
+        margin-bottom: 5px;
+      }
+
+      .training-details {
+        color: var(--color-light-text);
+        font-size: 0.9em;
+      }
+
+      .training-status {
+        float: right;
+        padding: 3px 8px;
+        border-radius: 12px;
+        font-size: 0.8em;
+        color: white;
+      }
+
+      .status-completed {
+        background-color: var(--color-success);
+      }
+
+      .status-in-progress {
+        background-color: var(--color-warning);
+      }
+
+      .status-pending {
+        background-color: var(--color-secondary);
+      }
+
+      /* Forms */
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        color: var(--color-text);
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 5px;
+        box-sizing: border-box;
+        background-color: var(--color-background);
+        color: var(--color-text);
+      }
+
+      .action-button {
+        background-color: var(--color-primary);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.3s ease;
+        margin-right: 10px;
+      }
+
+      .action-button:hover {
+        background-color: #0056b3;
+      }
+
+      .secondary-button {
+        background-color: var(--color-secondary);
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: background-color 0.3s ease;
+      }
+
+      .secondary-button:hover {
+        background-color: #5a6268;
+      }
+
+      /* Analytics Cards */
+      .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .analytics-card {
+        background-color: var(--color-card-background);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid var(--color-primary);
+      }
+
+      .analytics-value {
+        font-size: 2em;
+        font-weight: bold;
+        color: var(--color-primary);
+      }
+
+      .analytics-label {
+        color: var(--color-light-text);
+        font-size: 0.9em;
+        margin-top: 5px;
+      }
+
+      /* Team Collaboration Chart */
+      .collaboration-matrix {
+        display: grid;
+        grid-template-columns: 150px repeat(5, 1fr);
+        gap: 5px;
+        margin: 20px 0;
+      }
+
+      .matrix-cell {
+        padding: 10px;
+        text-align: center;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+
+      .matrix-header {
+        background-color: var(--color-table-header-bg);
+        font-weight: 600;
+      }
+
+      .matrix-value {
+        background-color: var(--color-background);
+        cursor: pointer;
+      }
+
+      .matrix-value.high {
+        background-color: rgba(40, 167, 69, 0.3);
+      }
+
+      .matrix-value.medium {
+        background-color: rgba(255, 193, 7, 0.3);
+      }
+
+      .matrix-value.low {
+        background-color: rgba(220, 53, 69, 0.3);
+      }
+
+      /* Palette Switcher */
+      .palette-switcher {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 20px;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .palette-switcher label {
+        margin: 0 5px;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--color-text);
+        font-size: 0.9em;
+      }
+
+      .palette-switcher input[type="radio"] {
+        margin-right: 5px;
+      }
+
+      .toggle-switch-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 28px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--color-border);
+        transition: .4s;
+        border-radius: 28px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 4px;
+        bottom: 4px;
+        background-color: var(--color-card-background);
+        transition: .4s;
+        border-radius: 50%;
+      }
+
+      input:checked+.slider {
+        background-color: var(--color-primary);
+      }
+
+      input:checked+.slider:before {
+        transform: translateX(22px);
+      }
+
+      @media (max-width: 768px) {
+        .main-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          order: -1;
+        }
+
+        .nav-tabs {
+          flex-wrap: wrap;
+        }
+
+        .org-level {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        .profile-section {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .collaboration-matrix {
+          grid-template-columns: 100px repeat(3, 1fr);
+          font-size: 0.8em;
+        }
+
+        .modal-content {
+          margin: 2% auto;
+          width: 95%;
+          max-height: 90vh;
+        }
+      }
+
+      .volver {
+        background-color: #dc3545;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+        display: none;
+      }
+
+      .volver:hover {
+        background-color: #c82333;
+      }
+    </style>
+    </head>
+
+    <body>
+
+      <div class="main-container">
+
+        <div class="sidebar">
+          <header class="header">
+            <a class="volver" href="/dashboard">Volver al inicio</a>
+            <h1>Sistema de Organigrama</h1>
+          </header>
+
+          <div class="palette-switcher">
+            <div class="toggle-switch-container">
+              <label for="dark-mode-toggle">Oscuro</label>
+              <label class="switch">
+                <input type="checkbox" id="dark-mode-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <label>
+              <input type="radio" name="palette" data-palette="professional" checked>
+              Profesional
+            </label>
+            <label>
+              <input type="radio" name="palette" data-palette="organic">
+              Orgánica
+            </label>
+          </div>
+
+          <div class="form-section">
+            <h3>Acciones Rápidas</h3>
+
+            <button class="action-button" id="addEmployeeBtn" style="width: 100%; margin-bottom: 10px;">
+              <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">person_add</span>
+              Nuevo Empleado
+            </button>
+
+            <button class="action-button" id="addTrainingBtn" style="width: 100%; margin-bottom: 10px;">
+              <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">school</span>
+              Nueva Capacitación
+            </button>
+
+            <button class="secondary-button" id="exportOrgBtn" style="width: 100%; margin-bottom: 10px;">
+              <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">download</span>
+              Exportar Organigrama
+            </button>
+
+            <h3>Filtros</h3>
+
+            <div class="form-group">
+              <label for="filterByRole">Por Rol</label>
+              <select id="filterByRole">
+                <option value="all">Todos</option>
+                <option value="supervisor">Supervisores</option>
+                <option value="tecnico-senior">Técnicos Senior</option>
+                <option value="tecnico">Técnicos</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterBySpecialty">Por Especialidad</label>
+              <select id="filterBySpecialty">
+                <option value="all">Todas</option>
+                <option value="electricidad">Electricidad</option>
+                <option value="refrigeracion">Refrigeración</option>
+                <option value="calefaccion">Calefacción</option>
+                <option value="medico">Equipos Médicos</option>
+                <option value="general">General</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterByStatus">Por Estado</label>
+              <select id="filterByStatus">
+                <option value="all">Todos</option>
+                <option value="available">Disponibles</option>
+                <option value="busy">Ocupados</option>
+                <option value="offline">Fuera de Servicio</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <!-- Navigation Tabs -->
+          <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="organigrama">
+              <span class="material-symbols-outlined">account_tree</span>
+              Organigrama
+            </button>
+            <button class="nav-tab" data-tab="perfiles">
+              <span class="material-symbols-outlined">badge</span>
+              Perfiles
+            </button>
+            <button class="nav-tab" data-tab="capacitaciones">
+              <span class="material-symbols-outlined">school</span>
+              Capacitaciones
+            </button>
+            <button class="nav-tab" data-tab="analisis">
+              <span class="material-symbols-outlined">analytics</span>
+              Análisis
+            </button>
+          </div>
+
+          <!-- Tab Content: Organigrama -->
+          <div id="organigrama" class="tab-content active">
+            <h2>Vista de Organigrama Interactivo</h2>
+            <div class="org-chart" id="orgChart">
+              <!-- Se genera dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Tab Content: Perfiles -->
+          <div id="perfiles" class="tab-content">
+            <h2>Perfiles del Personal</h2>
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <div class="analytics-value" id="totalEmployees">12</div>
+                <div class="analytics-label">Total Empleados</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-value" id="activeEmployees">11</div>
+                <div class="analytics-label">Activos</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-value" id="certifiedEmployees">8</div>
+                <div class="analytics-label">Certificados</div>
+              </div>
+            </div>
+
+            <div id="employeesList">
+              <!-- Lista de empleados se genera dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Tab Content: Capacitaciones -->
+          <div id="capacitaciones" class="tab-content">
+            <h2>Gestión de Capacitaciones</h2>
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <div class="analytics-value">24</div>
+                <div class="analytics-label">Capacitaciones Activas</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-value">156</div>
+                <div class="analytics-label">Horas Completadas</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-value">$15,300</div>
+                <div class="analytics-label">Inversión en Formación</div>
+              </div>
+            </div>
+
+            <div id="trainingPrograms">
+              <!-- Programas de capacitación se generan dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Tab Content: Análisis -->
+          <div id="analisis" class="tab-content">
+            <h2>Dashboard de Análisis Organizacional</h2>
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <div class="analytics-value">87%</div>
+                <div class="analytics-label">Eficiencia del Equipo</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-value">4.2</div>
+                <div class="analytics-label">Colaboración Promedio</div>
+              </div>
+              <div class="analytics-card">
+                <div class="analytics-value">92%</div>
+                <div class="analytics-label">Satisfacción del Personal</div>
+              </div>
+            </div>
+
+            <h3>Matriz de Colaboración entre Equipos</h3>
+            <div class="collaboration-matrix" id="collaborationMatrix">
+              <!-- Matriz se genera dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal for Employee Profile -->
+      <div id="profileModal" class="modal">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Perfil del Empleado</h2>
+            <span class="close">&times;</span>
+          </div>
+          <div id="modalContent">
+            <!-- Contenido del perfil se genera dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+          // Variables globales
+          const paletteRadios = document.querySelectorAll('input[name="palette"]');
+          const darkModeToggle = document.getElementById('dark-mode-toggle');
+          const root = document.documentElement;
+          const body = document.body;
+          const navTabs = document.querySelectorAll('.nav-tab');
+          const tabContents = document.querySelectorAll('.tab-content');
+          const modal = document.getElementById('profileModal');
+          const closeBtn = document.getElementsByClassName('close')[0];
+
+          // Datos de ejemplo del personal
+          const employeesData = [{
+              id: 1,
+              name: 'Dr. Roberto Silva',
+              role: 'supervisor',
+              roleTitle: 'Jefe de Mantenimiento',
+              specialty: 'general',
+              specialtyTitle: 'Gestión General',
+              email: 'r.silva@hospital.com',
+              phone: '+54 11 1234-5678',
+              status: 'available',
+              level: 1,
+              skills: [{
+                  name: 'Liderazgo',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Gestión de Equipos',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Planificación',
+                  level: 'advanced'
+                }
+              ],
+              certifications: [{
+                  name: 'Gestión de Mantenimiento',
+                  status: 'completed',
+                  date: '2023-06-15'
+                },
+                {
+                  name: 'Seguridad Industrial',
+                  status: 'completed',
+                  date: '2023-08-20'
+                }
+              ],
+              workload: 85,
+              efficiency: 92
+            },
+            {
+              id: 2,
+              name: 'Carlos Méndez',
+              role: 'tecnico-senior',
+              roleTitle: 'Técnico Senior - Refrigeración',
+              specialty: 'refrigeracion',
+              specialtyTitle: 'Refrigeración',
+              email: 'c.mendez@hospital.com',
+              phone: '+54 11 2345-6789',
+              status: 'busy',
+              level: 2,
+              supervisor: 1,
+              skills: [{
+                  name: 'Sistemas de Refrigeración',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Diagnóstico de Fallas',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Mantenimiento Preventivo',
+                  level: 'intermediate'
+                }
+              ],
+              certifications: [{
+                  name: 'Refrigeración Industrial',
+                  status: 'completed',
+                  date: '2023-04-10'
+                },
+                {
+                  name: 'Gases Refrigerantes',
+                  status: 'in-progress',
+                  date: '2024-01-15'
+                }
+              ],
+              workload: 95,
+              efficiency: 88
+            },
+            {
+              id: 3,
+              name: 'Ana García',
+              role: 'tecnico-senior',
+              roleTitle: 'Técnico Senior - Electricidad',
+              specialty: 'electricidad',
+              specialtyTitle: 'Electricidad',
+              email: 'a.garcia@hospital.com',
+              phone: '+54 11 3456-7890',
+              status: 'available',
+              level: 2,
+              supervisor: 1,
+              skills: [{
+                  name: 'Instalaciones Eléctricas',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Tableros de Control',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Sistemas UPS',
+                  level: 'intermediate'
+                }
+              ],
+              certifications: [{
+                  name: 'Electricidad Industrial',
+                  status: 'completed',
+                  date: '2023-05-20'
+                },
+                {
+                  name: 'Seguridad Eléctrica',
+                  status: 'completed',
+                  date: '2023-07-10'
+                }
+              ],
+              workload: 75,
+              efficiency: 90
+            },
+            {
+              id: 4,
+              name: 'Luis Rodríguez',
+              role: 'tecnico',
+              roleTitle: 'Técnico - Calefacción',
+              specialty: 'calefaccion',
+              specialtyTitle: 'Calefacción',
+              email: 'l.rodriguez@hospital.com',
+              phone: '+54 11 4567-8901',
+              status: 'available',
+              level: 3,
+              supervisor: 2,
+              skills: [{
+                  name: 'Calderas',
+                  level: 'intermediate'
+                },
+                {
+                  name: 'Radiadores',
+                  level: 'intermediate'
+                },
+                {
+                  name: 'Termostatos',
+                  level: 'basic'
+                }
+              ],
+              certifications: [{
+                  name: 'Sistemas de Calefacción',
+                  status: 'completed',
+                  date: '2023-03-15'
+                },
+                {
+                  name: 'Eficiencia Energética',
+                  status: 'pending',
+                  date: '2024-02-01'
+                }
+              ],
+              workload: 60,
+              efficiency: 82
+            },
+            {
+              id: 5,
+              name: 'María González',
+              role: 'tecnico',
+              roleTitle: 'Técnico - Equipos Médicos',
+              specialty: 'medico',
+              specialtyTitle: 'Equipos Médicos',
+              email: 'm.gonzalez@hospital.com',
+              phone: '+54 11 5678-9012',
+              status: 'busy',
+              level: 3,
+              supervisor: 3,
+              skills: [{
+                  name: 'Equipos de Diagnóstico',
+                  level: 'advanced'
+                },
+                {
+                  name: 'Calibración',
+                  level: 'intermediate'
+                },
+                {
+                  name: 'Software Médico',
+                  level: 'intermediate'
+                }
+              ],
+              certifications: [{
+                  name: 'Bioingeniería Clínica',
+                  status: 'completed',
+                  date: '2023-09-12'
+                },
+                {
+                  name: 'Equipos de Rayos X',
+                  status: 'in-progress',
+                  date: '2024-01-20'
+                }
+              ],
+              workload: 88,
+              efficiency: 94
+            },
+            {
+              id: 6,
+              name: 'Jorge Herrera',
+              role: 'tecnico',
+              roleTitle: 'Técnico - General',
+              specialty: 'general',
+              specialtyTitle: 'Mantenimiento General',
+              email: 'j.herrera@hospital.com',
+              phone: '+54 11 6789-0123',
+              status: 'offline',
+              level: 3,
+              supervisor: 1,
+              skills: [{
+                  name: 'Plomería',
+                  level: 'intermediate'
+                },
+                {
+                  name: 'Carpintería',
+                  level: 'basic'
+                },
+                {
+                  name: 'Pintura',
+                  level: 'intermediate'
+                }
+              ],
+              certifications: [{
+                name: 'Mantenimiento General',
+                status: 'completed',
+                date: '2023-02-28'
+              }],
+              workload: 45,
+              efficiency: 78
+            }
+          ];
+
+          // Datos de capacitaciones
+          const trainingsData = [{
+              id: 1,
+              title: 'Nuevas Tecnologías en Refrigeración',
+              description: 'Curso sobre sistemas de refrigeración modernos y eficientes',
+              duration: '40 horas',
+              cost: 2500,
+              status: 'active',
+              participants: [2, 4],
+              startDate: '2024-02-01',
+              endDate: '2024-02-15'
+            },
+            {
+              id: 2,
+              title: 'Seguridad en Sistemas Eléctricos',
+              description: 'Protocolo de seguridad para trabajo con instalaciones eléctricas',
+              duration: '24 horas',
+              cost: 1800,
+              status: 'planned',
+              participants: [3, 5],
+              startDate: '2024-03-01',
+              endDate: '2024-03-08'
+            },
+            {
+              id: 3,
+              title: 'Liderazgo y Gestión de Equipos',
+              description: 'Desarrollo de habilidades de liderazgo para supervisores',
+              duration: '32 horas',
+              cost: 3200,
+              status: 'completed',
+              participants: [1],
+              startDate: '2023-11-01',
+              endDate: '2023-11-10'
+            }
+          ];
+
+          // Paletas de colores
+          const palettes = {
+            professional: {
+              '--color-primary': '#007bff',
+              '--color-secondary': '#6c757d',
+              '--color-background': '#f4f7f9',
+              '--color-card-background': '#ffffff',
+              '--color-text': '#343a40',
+              '--color-light-text': '#555',
+              '--color-border': '#dee2e6',
+              '--color-table-header-bg': '#f8f9fa',
+              '--color-hover-bg': '#e9ecef',
+              '--color-warning-light': '#fff3cd',
+              '--color-danger-light': '#f8d7da',
+            },
+            organic: {
+              '--color-primary': '#1a945b',
+              '--color-secondary': '#6f7a85',
+              '--color-background': '#fbfbfb',
+              '--color-card-background': '#ffffff',
+              '--color-text': '#2d3436',
+              '--color-light-text': '#5a6268',
+              '--color-border': '#e5e8e9',
+              '--color-table-header-bg': '#f0f2f5',
+              '--color-hover-bg': '#eaf0e6',
+              '--color-warning-light': '#fff9e6',
+              '--color-danger-light': '#fbe6e7',
+            }
+          };
+
+          function applyPalette(paletteName) {
+            const colors = palettes[paletteName];
+            for (const [key, value] of Object.entries(colors)) {
+              root.style.setProperty(key, value);
+            }
+            if (paletteName === 'organic') {
+              body.classList.add('organic-palette');
+            } else {
+              body.classList.remove('organic-palette');
+            }
+          }
+
+          paletteRadios.forEach(radio => {
+            radio.addEventListener('change', (event) => {
+              const selectedPalette = event.target.dataset.palette;
+              applyPalette(selectedPalette);
+            });
+          });
+
+          darkModeToggle.addEventListener('change', (event) => {
+            if (event.target.checked) {
+              body.classList.add('dark-mode');
+            } else {
+              body.classList.remove('dark-mode');
+            }
+          });
+
+          // Inicializar paleta
+          applyPalette('professional');
+
+          // Función para manejar tabs
+          navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+              const targetTab = tab.dataset.tab;
+
+              // Desactivar todos los tabs
+              navTabs.forEach(t => t.classList.remove('active'));
+              tabContents.forEach(content => content.classList.remove('active'));
+
+              // Activar el tab seleccionado
+              tab.classList.add('active');
+              document.getElementById(targetTab).classList.add('active');
+
+              // Cargar contenido específico del tab
+              loadTabContent(targetTab);
+            });
+          });
+
+          // Función para generar el organigrama
+          function generateOrganigrama() {
+            const orgChart = document.getElementById('orgChart');
+            orgChart.innerHTML = '';
+
+            // Filtrar empleados según filtros activos
+            let filteredEmployees = employeesData;
+
+            const roleFilter = document.getElementById('filterByRole').value;
+            const specialtyFilter = document.getElementById('filterBySpecialty').value;
+            const statusFilter = document.getElementById('filterByStatus').value;
+
+            if (roleFilter !== 'all') {
+              filteredEmployees = filteredEmployees.filter(emp => emp.role === roleFilter);
+            }
+            if (specialtyFilter !== 'all') {
+              filteredEmployees = filteredEmployees.filter(emp => emp.specialty === specialtyFilter);
+            }
+            if (statusFilter !== 'all') {
+              filteredEmployees = filteredEmployees.filter(emp => emp.status === statusFilter);
+            }
+
+            // Agrupar por niveles
+            const levels = {};
+            filteredEmployees.forEach(emp => {
+              if (!levels[emp.level]) {
+                levels[emp.level] = [];
+              }
+              levels[emp.level].push(emp);
+            });
+
+            // Generar cada nivel
+            Object.keys(levels).sort().forEach((level, index) => {
+              if (index > 0) {
+                const connector = document.createElement('div');
+                connector.className = 'org-connector';
+                orgChart.appendChild(connector);
+              }
+
+              const levelDiv = document.createElement('div');
+              levelDiv.className = 'org-level';
+
+              levels[level].forEach(employee => {
+                const node = createEmployeeNode(employee);
+                levelDiv.appendChild(node);
+              });
+
+              orgChart.appendChild(levelDiv);
+            });
+          }
+
+          // Función para crear nodo de empleado
+          function createEmployeeNode(employee) {
+            const node = document.createElement('div');
+            node.className = `org-node ${employee.role}`;
+            node.dataset.employeeId = employee.id;
+
+            const initials = employee.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            node.innerHTML = `
+                    <div class="node-status ${employee.status}"></div>
+                    <div class="node-avatar">${initials}</div>
+                    <div class="node-name">${employee.name}</div>
+                    <div class="node-role">${employee.roleTitle}</div>
+                    <div class="node-specialty">${employee.specialtyTitle}</div>
+                `;
+
+            node.addEventListener('click', () => openEmployeeProfile(employee));
+            return node;
+          }
+
+          // Función para abrir perfil de empleado
+          function openEmployeeProfile(employee) {
+            const modalContent = document.getElementById('modalContent');
+
+            const skillsHTML = employee.skills.map(skill =>
+              `<span class="skill-tag ${skill.level}">${skill.name} (${skill.level})</span>`
+            ).join('');
+
+            const certificationsHTML = employee.certifications.map(cert =>
+              `<div class="training-item">
+                        <div class="training-title">${cert.name} 
+                            <span class="training-status status-${cert.status}">${cert.status}</span>
+                        </div>
+                        <div class="training-details">Fecha: ${cert.date}</div>
+                    </div>`
+            ).join('');
+
+            modalContent.innerHTML = `
+                    <div class="profile-section">
+                        <div>
+                            <div class="profile-avatar">${employee.name.split(' ').map(n => n[0]).join('').toUpperCase()}</div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>${employee.name}</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <div class="info-label">Rol</div>
+                                    <div class="info-value">${employee.roleTitle}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Especialidad</div>
+                                    <div class="info-value">${employee.specialtyTitle}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Email</div>
+                                    <div class="info-value">${employee.email}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Teléfono</div>
+                                    <div class="info-value">${employee.phone}</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Carga de Trabajo</div>
+                                    <div class="info-value">${employee.workload}%</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">Eficiencia</div>
+                                    <div class="info-value">${employee.efficiency}%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Habilidades</h3>
+                    <div class="skills-container">
+                        ${skillsHTML}
+                    </div>
+                    
+                    <h3>Certificaciones</h3>
+                    <div>
+                        ${certificationsHTML}
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <button class="action-button">Editar Perfil</button>
+                        <button class="action-button">Asignar Capacitación</button>
+                        <button class="secondary-button">Ver Historial</button>
+                    </div>
+                `;
+
+            modal.style.display = 'block';
+          }
+
+          // Función para cargar contenido de tabs
+          function loadTabContent(tabName) {
+            switch (tabName) {
+              case 'organigrama':
+                generateOrganigrama();
+                break;
+              case 'perfiles':
+                generateEmployeesList();
+                break;
+              case 'capacitaciones':
+                generateTrainingPrograms();
+                break;
+              case 'analisis':
+                generateCollaborationMatrix();
+                break;
+            }
+          }
+
+          // Función para generar lista de empleados
+          function generateEmployeesList() {
+            const employeesList = document.getElementById('employeesList');
+            employeesList.innerHTML = '<h3>Lista de Personal</h3>';
+
+            employeesData.forEach(employee => {
+              const card = document.createElement('div');
+              card.className = 'training-item';
+              card.style.cursor = 'pointer';
+
+              const statusColor = {
+                'available': 'var(--color-success)',
+                'busy': 'var(--color-warning)',
+                'offline': 'var(--color-secondary)'
+              } [employee.status];
+
+              card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div class="training-title">${employee.name}</div>
+                                <div class="training-details">${employee.roleTitle} - ${employee.specialtyTitle}</div>
+                                <div class="training-details">Eficiencia: ${employee.efficiency}% | Carga: ${employee.workload}%</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="width: 20px; height: 20px; border-radius: 50%; background-color: ${statusColor}; margin: 0 auto 5px;"></div>
+                                <small style="color: var(--color-light-text);">${employee.status}</small>
+                            </div>
+                        </div>
+                    `;
+
+              card.addEventListener('click', () => openEmployeeProfile(employee));
+              employeesList.appendChild(card);
+            });
+          }
+
+          // Función para generar programas de capacitación
+          function generateTrainingPrograms() {
+            const trainingPrograms = document.getElementById('trainingPrograms');
+            trainingPrograms.innerHTML = '<h3>Programas de Capacitación</h3>';
+
+            trainingsData.forEach(training => {
+              const card = document.createElement('div');
+              card.className = 'training-item';
+
+              const participantNames = training.participants
+                .map(id => employeesData.find(emp => emp.id === id)?.name || 'Desconocido')
+                .join(', ');
+
+              const statusColors = {
+                'active': 'var(--color-info)',
+                'planned': 'var(--color-warning)',
+                'completed': 'var(--color-success)'
+              };
+
+              card.innerHTML = `
+                        <div class="training-title">${training.title}
+                            <span class="training-status" style="background-color: ${statusColors[training.status]}">${training.status}</span>
+                        </div>
+                        <div class="training-details">${training.description}</div>
+                        <div class="training-details">
+                            <strong>Duración:</strong> ${training.duration} | 
+                            <strong>Costo:</strong> ${training.cost} | 
+                            <strong>Participantes:</strong> ${participantNames}
+                        </div>
+                        <div class="training-details">
+                            <strong>Período:</strong> ${training.startDate} al ${training.endDate}
+                        </div>
+                    `;
+
+              trainingPrograms.appendChild(card);
+            });
+          }
+
+          // Función para generar matriz de colaboración
+          function generateCollaborationMatrix() {
+            const matrix = document.getElementById('collaborationMatrix');
+            matrix.innerHTML = '';
+
+            const teams = ['Refrigeración', 'Electricidad', 'Calefacción', 'Médicos', 'General'];
+
+            // Header row
+            const headerCell = document.createElement('div');
+            headerCell.className = 'matrix-cell matrix-header';
+            headerCell.textContent = 'Equipos';
+            matrix.appendChild(headerCell);
+
+            teams.forEach(team => {
+              const cell = document.createElement('div');
+              cell.className = 'matrix-cell matrix-header';
+              cell.textContent = team;
+              matrix.appendChild(cell);
+            });
+
+            // Data rows
+            teams.forEach(rowTeam => {
+              const rowHeader = document.createElement('div');
+              rowHeader.className = 'matrix-cell matrix-header';
+              rowHeader.textContent = rowTeam;
+              matrix.appendChild(rowHeader);
+
+              teams.forEach(colTeam => {
+                const cell = document.createElement('div');
+                cell.className = 'matrix-cell matrix-value';
+
+                if (rowTeam === colTeam) {
+                  cell.textContent = '-';
+                  cell.style.backgroundColor = 'var(--color-table-header-bg)';
+                } else {
+                  const value = Math.random() * 5;
+                  cell.textContent = value.toFixed(1);
+
+                  if (value >= 4) cell.classList.add('high');
+                  else if (value >= 2.5) cell.classList.add('medium');
+                  else cell.classList.add('low');
+                }
+
+                matrix.appendChild(cell);
+              });
+            });
+          }
+
+          // Event listeners para filtros
+          document.getElementById('filterByRole').addEventListener('change', generateOrganigrama);
+          document.getElementById('filterBySpecialty').addEventListener('change', generateOrganigrama);
+          document.getElementById('filterByStatus').addEventListener('change', generateOrganigrama);
+
+          // Event listeners para modal
+          closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+          });
+
+          window.addEventListener('click', (event) => {
+            if (event.target == modal) {
+              modal.style.display = 'none';
+            }
+          });
+
+          // Event listeners para botones de acción
+          document.getElementById('addEmployeeBtn').addEventListener('click', () => {
+            alert('Función de agregar empleado - Por implementar');
+          });
+
+          document.getElementById('addTrainingBtn').addEventListener('click', () => {
+            alert('Función de agregar capacitación - Por implementar');
+          });
+
+          document.getElementById('exportOrgBtn').addEventListener('click', () => {
+            alert('Exportando organigrama... (Funcionalidad simulada)');
+          });
+
+          // Inicializar contenido
+          generateOrganigrama();
+        });
+      </script>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Mantenimiento</title>
+  <% if(navData.titulo!='Reportes' ){ %>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+  <% }else{ %>
+
+
+  <% } %>
+  <link rel="stylesheet" href="/css/style2.css">
+</head>
+
+<body>
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+
+    <div class="nav-logo">
+      <% if(navData.icono!='home' ){ %>
+      <a href="./dashboard">
+        <span class="material-symbols-outlined">
+          arrow_left_alt
+        </span>
+      </a>
+      <% } %>
+
+
+      <span class="material-symbols-outlined">
+        <%= navData.icono %>
+      </span>
+      <span>
+        <%= navData.titulo %>
+      </span>
+    </div>
+
+
+  </nav>
+
+  <%- body %>
+
+
+  <script src="/js/api-client.js"></script>
+  <script>
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    const paletteButtons = document.querySelectorAll('.palette-btn');
+    const profileButton = document.getElementById('profileButton');
+    const profileDropdown = document.getElementById('profileDropdown');
+    const body = document.body;
+
+    // Estado en memoria
+    let preferences = {
+      darkMode: false,
+      palette: 'professional'
+    };
+    if (profileButton) {
+      // Toggle menú de perfil
+      profileButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileButton.classList.toggle('active');
+        profileDropdown.classList.toggle('active');
+      });
+
+      // Cerrar menú al hacer clic fuera
+      document.addEventListener('click', (e) => {
+        if (!profileButton.contains(e.target) && !profileDropdown.contains(e.target)) {
+          profileButton.classList.remove('active');
+          profileDropdown.classList.remove('active');
+        }
+      });
+      // Prevenir cierre al hacer clic dentro del dropdown
+      profileDropdown.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+    }
+
+
+
+    // Aplicar paleta
+    function applyPalette(paletteName) {
+      body.className = '';
+
+      if (preferences.darkMode) {
+        body.classList.add('dark-mode');
+      }
+
+      if (paletteName === 'organic') {
+        body.classList.add('organic-palette');
+      }
+
+      paletteButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.palette === paletteName);
+      });
+
+      preferences.palette = paletteName;
+    }
+
+    // Toggle modo oscuro
+    /*  darkModeToggle.addEventListener('change', (e) => {
+         preferences.darkMode = e.target.checked;
+         body.classList.toggle('dark-mode', preferences.darkMode);
+     }); */
+
+    // Cambiar paleta
+    paletteButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyPalette(btn.dataset.palette);
+      });
+    });
+
+    // Animación de entrada de tarjetas
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+      card.style.animation = `fadeIn 0.6s ease ${index * 0.05}s both`;
+    });
+
+    // Inicializar
+    applyPalette('professional');
+  </script>
+</body>
+
+</html>

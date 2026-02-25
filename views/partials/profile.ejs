@@ -1,0 +1,68 @@
+<div class="profile-menu-container">
+
+
+  <div class="notification-container">
+    <button class="notification-btn">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="notification-badge" id="notificationBadge">0</span>
+    </button>
+    <div class="notification-dropdown" id="notificationDropdown">
+      <div class="notification-header">
+        <span class="notification-title">Notificaciones</span>
+        <span class="notification-clear">
+          Marcar todas como leídas
+        </span>
+      </div>
+      <div class="notification-list" id="notificationList"></div>
+    </div>
+  </div>
+
+  <div class="profile-button" id="profileButton">
+    <!-- Toggle Modo Oscuro - Usando JS vanilla -->
+
+    <div class="profile-avatar">JD</div>
+    <div class="profile-info">
+      <div class="profile-name">
+        Administrador de sistema
+      </div>
+      <div class="profile-role">
+        Admin
+      </div>
+    </div>
+    <span class="material-symbols-outlined profile-chevron">expand_more</span>
+  </div>
+
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">
+      <div class="dropdown-avatar">JD</div>
+      <div class="dropdown-name">Juan Pérez</div>
+      <div class="dropdown-email">juan.perez@mantenimiento.com</div>
+    </div>
+
+    <div class="dropdown-menu">
+      <a href="#" class="dropdown-item">
+        <span class="material-symbols-outlined">person</span>
+        <span>Mi Perfil</span>
+      </a>
+      <a href="#" class="dropdown-item">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Configuración</span>
+      </a>
+      <a href="#" class="dropdown-item">
+        <span class="material-symbols-outlined">notifications</span>
+        <span>Notificaciones</span>
+      </a>
+      <a href="#" class="dropdown-item">
+        <span class="material-symbols-outlined">help</span>
+        <span>Ayuda y Soporte</span>
+      </a>
+
+      <div class="dropdown-divider"></div>
+
+      <a href="/logout" class="dropdown-item logout">
+        <span class="material-symbols-outlined">logout</span>
+        <span>Cerrar Sesión</span>
+      </a>
+    </div>
+  </div>
+</div>

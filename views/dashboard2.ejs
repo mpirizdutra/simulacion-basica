@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SIGHI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="shortcut icon" href="/img/favicon.png" type="image/x-icon">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">🏥 SIGHI</div>
+    <!--   <div class="navbar-user">
+      <span>
+        < %= user.nombre %>
+          < %= user.apellido %>
+      </span>
+      <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+    </div> -->
+    <div class="navbar-user">
+      <span>
+        <%= user.nombre %>
+          <%= user.apellido %>
+      </span>
+
+      <!-- NUEVO: Campanita de notificaciones -->
+      <div class="notifications-container">
+        <button class="btn-notifications" onclick="toggleNotifications()">
+          🔔
+          <span class="notification-badge" id="notifCount">0</span>
+        </button>
+
+        <!-- Dropdown de notificaciones -->
+        <div class="notifications-dropdown" id="notificationsDropdown">
+          <div class="notifications-header">
+            <h4>Notificaciones</h4>
+            <button onclick="marcarTodasLeidas()">Marcar todas leídas</button>
+          </div>
+          <div class="notifications-list" id="notificationsList">
+            <!-- Se llena con JS -->
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="welcome">
+      <h1>👋 Bienvenido al Sistema SIGHI</h1>
+      <p>Sistema de Gestión de Infraestructura Hospitalaria</p>
+    </div>
+
+    <div class="user-info">
+      <h3>Información de Usuario</h3>
+      <div class="user-details">
+        <div class="user-detail">
+          <strong>Nombre</strong>
+          <span>
+            <%= user.nombre %>
+              <%= user.apellido %>
+          </span>
+        </div>
+        <div class="user-detail">
+          <strong>Email</strong>
+          <span>
+            <%= user.email %>
+          </span>
+        </div>
+        <div class="user-detail">
+          <strong>Cargo</strong>
+          <span>
+            <%= user.cargo || '-' %>
+          </span>
+        </div>
+        <div class="user-detail">
+          <strong>Rol</strong>
+          <span>
+            <%= user.rolNombre || user.role %>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-bottom: 20px;">📋 Módulos del Sistema</h2>
+    <div class="modules">
+
+      <!-- Módulo Organigrama -->
+      <% let permisoOrg=user.permisos['organigrama']; let isLockedOrg=!permisoOrg || permisoOrg==='DENY' ; %>
+        <a href="<%= isLockedOrg ? '#' : '/empleados' %>" class="module-card <%= isLockedOrg ? 'locked' : '' %>"
+          <%=isLockedOrg ? 'onclick="return false;"' : '' %>>
+          <div class="module-icon">👥</div>
+          <div class="module-title">Empleados</div>
+          <div class="module-desc">Gestión de empleados y organigrama</div>
+          <% if (!permisoOrg || permisoOrg==='DENY' ) { %>
+            <span class="module-permission permission-deny">🔒 Sin acceso</span>
+            <% } else if (permisoOrg==='WRITE' ) { %>
+              <span class="module-permission permission-write">✏️ Lectura/Escritura</span>
+              <% } else if (permisoOrg==='READ' ) { %>
+                <span class="module-permission permission-read">👁️ Solo lectura</span>
+                <% } %>
+        </a>
+
+        <!-- Módulo Dependencias -->
+        <% let permisoDep=user.permisos['dependencias']; let isLockedDep=!permisoDep || permisoDep==='DENY' ; %>
+          <a href="<%= isLockedDep ? '#' : '#' %>" class="module-card <%= isLockedDep ? 'locked' : '' %>" <%=isLockedDep
+            ? 'onclick="return false;"' : '' %>>
+            <div class="module-icon">🏢</div>
+            <div class="module-title">Dependencias</div>
+            <div class="module-desc">Gestión de hospitales y centros de salud</div>
+            <% if (!permisoDep || permisoDep==='DENY' ) { %>
+              <span class="module-permission permission-deny">🔒 Sin acceso</span>
+              <% } else if (permisoDep==='WRITE' ) { %>
+                <span class="module-permission permission-write">✏️ Lectura/Escritura</span>
+                <% } else if (permisoDep==='READ' ) { %>
+                  <span class="module-permission permission-read">👁️ Solo lectura</span>
+                  <% } %>
+          </a>
+
+          <!-- Módulo Equipamiento -->
+          <% let permisoEq=user.permisos['equipamiento']; let isLockedEq=!permisoEq || permisoEq==='DENY' ; %>
+            <a href="<%= isLockedEq ? '#' : '#' %>" class="module-card <%= isLockedEq ? 'locked' : '' %>" <%=isLockedEq
+              ? 'onclick="return false;"' : '' %>>
+              <div class="module-icon">🔧</div>
+              <div class="module-title">Equipamiento</div>
+              <div class="module-desc">Gestión de equipos médicos</div>
+              <% if (!permisoEq || permisoEq==='DENY' ) { %>
+                <span class="module-permission permission-deny">🔒 Sin acceso</span>
+                <% } else if (permisoEq==='WRITE' ) { %>
+                  <span class="module-permission permission-write">✏️ Lectura/Escritura</span>
+                  <% } else if (permisoEq==='READ' ) { %>
+                    <span class="module-permission permission-read">👁️ Solo lectura</span>
+                    <% } %>
+            </a>
+
+            <!-- Módulo Procedimientos -->
+            <% let permisoProc=user.permisos['procedimientos']; let isLockedProc=!permisoProc || permisoProc==='DENY' ;
+              %>
+              <a href="<%= isLockedProc ? '#' : '#' %>" class="module-card <%= isLockedProc ? 'locked' : '' %>"
+                <%=isLockedProc ? 'onclick="return false;"' : '' %>>
+                <div class="module-icon">📝</div>
+                <div class="module-title">Procedimientos</div>
+                <div class="module-desc">Gestión de procedimientos y protocolos</div>
+                <% if (!permisoProc || permisoProc==='DENY' ) { %>
+                  <span class="module-permission permission-deny">🔒 Sin acceso</span>
+                  <% } else if (permisoProc==='WRITE' ) { %>
+                    <span class="module-permission permission-write">✏️ Lectura/Escritura</span>
+                    <% } else if (permisoProc==='READ' ) { %>
+                      <span class="module-permission permission-read">👁️ Solo lectura</span>
+                      <% } %>
+              </a>
+
+              <!-- Módulo Inventario -->
+              <% let permisoInv=user.permisos['inventario']; let isLockedInv=!permisoInv || permisoInv==='DENY' ; %>
+                <a href="<%= isLockedInv ? '#' : '#' %>" class="module-card <%= isLockedInv ? 'locked' : '' %>"
+                  <%=isLockedInv ? 'onclick="return false;"' : '' %>>
+                  <div class="module-icon">📦</div>
+                  <div class="module-title">Inventario</div>
+                  <div class="module-desc">Control de inventario y stock</div>
+                  <% if (!permisoInv || permisoInv==='DENY' ) { %>
+                    <span class="module-permission permission-deny">🔒 Sin acceso</span>
+                    <% } else if (permisoInv==='WRITE' ) { %>
+                      <span class="module-permission permission-write">✏️ Lectura/Escritura</span>
+                      <% } else if (permisoInv==='READ' ) { %>
+                        <span class="module-permission permission-read">👁️ Solo lectura</span>
+                        <% } %>
+                </a>
+
+                <!-- Módulo Estadísticas -->
+                <% let permisoEst=user.permisos['estadistica']; let isLockedEst=!permisoEst || permisoEst==='DENY' ; %>
+                  <a href="<%= isLockedEst ? '#' : '#' %>" class="module-card <%= isLockedEst ? 'locked' : '' %>"
+                    <%=isLockedEst ? 'onclick="return false;"' : '' %>>
+                    <div class="module-icon">📊</div>
+                    <div class="module-title">Estadísticas</div>
+                    <div class="module-desc">Reportes y análisis de datos</div>
+                    <% if (!permisoEst || permisoEst==='DENY' ) { %>
+                      <span class="module-permission permission-deny">🔒 Sin acceso</span>
+                      <% } else if (permisoEst==='WRITE' ) { %>
+                        <span class="module-permission permission-write">✏️ Lectura/Escritura</span>
+                        <% } else if (permisoEst==='READ' ) { %>
+                          <span class="module-permission permission-read">👁️ Solo lectura</span>
+                          <% } %>
+                  </a>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Externo Común -->
+  <script src="js/common.js"></script>
+</body>
+
+</html>

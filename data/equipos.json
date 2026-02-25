@@ -1,0 +1,31 @@
+{
+  "equipos": [
+    {
+      "id": 1,
+      "nombre": "Tomógrafo Computarizado",
+      "codigo": "TOM-2024-001",
+      "hospital_id": 1,
+      "hospital": "Hospital San Luis",
+      "area": "Radiología",
+      "estado": "operativo"
+    },
+    {
+      "id": 2,
+      "nombre": "Resonador Magnético",
+      "codigo": "RES-2023-005",
+      "hospital_id": 1,
+      "hospital": "Hospital San Luis",
+      "area": "Radiología",
+      "estado": "operativo"
+    },
+    {
+      "id": 3,
+      "nombre": "Electrocardiografo",
+      "codigo": "ECG-2019-012",
+      "hospital_id": 1,
+      "hospital": "Hospital San Luis",
+      "area": "Cardiología",
+      "estado": "mantenimiento"
+    }
+  ]
+}

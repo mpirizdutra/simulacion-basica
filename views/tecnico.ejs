@@ -1,0 +1,1657 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --color-primary: #2563eb;
+        --color-success: #10b981;
+        --color-warning: #f59e0b;
+        --color-danger: #ef4444;
+        --color-info: #06b6d4;
+        --color-background: #f8fafc;
+        --color-card: #ffffff;
+        --color-text: #0f172a;
+        --color-text-light: #64748b;
+        --color-border: #e2e8f0;
+    }
+
+    body.dark-mode {
+        --color-background: #0f172a;
+        --color-card: #1e293b;
+        --color-text: #f1f5f9;
+        --color-text-light: #cbd5e1;
+        --color-border: #334155;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--color-background);
+        color: var(--color-text);
+        transition: all 0.3s ease;
+    }
+
+    .header {
+        background: var(--color-card);
+        padding: 20px 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .header-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        background: var(--color-background);
+        border-radius: 8px;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--color-primary), #3b82f6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+    }
+
+    .user-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .user-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .user-role {
+        font-size: 0.8rem;
+        color: var(--color-text-light);
+    }
+
+    .header-controls {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+    }
+
+    .btn-primary {
+        background: var(--color-primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-success {
+        background: var(--color-success);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #059669;
+    }
+
+    .btn-warning {
+        background: var(--color-warning);
+        color: white;
+    }
+
+    .btn-warning:hover {
+        background: #d97706;
+    }
+
+    .btn-danger {
+        background: var(--color-danger);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background: #dc2626;
+    }
+
+    .btn-info {
+        background: var(--color-info);
+        color: white;
+    }
+
+    .btn-secondary {
+        background: var(--color-card);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+        background: var(--color-background);
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    .stat-card {
+        background: var(--color-card);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid var(--color-primary);
+        transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 12px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: var(--color-text-light);
+    }
+
+    .tabs {
+        display: flex;
+        gap: 8px;
+        border-bottom: 2px solid var(--color-border);
+        margin-bottom: 24px;
+        background: var(--color-card);
+        padding: 20px 20px 0;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .tab {
+        padding: 12px 24px;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: var(--color-text-light);
+        font-weight: 500;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .tab.active {
+        color: var(--color-primary);
+        border-bottom-color: var(--color-primary);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .controls-bar {
+        background: var(--color-card);
+        padding: 20px;
+        border-radius: 0 0 12px 12px;
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        max-width: 400px;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 10px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-background);
+        color: var(--color-text);
+        font-size: 0.95rem;
+    }
+
+    .filter-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .filter-group select {
+        padding: 10px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-background);
+        color: var(--color-text);
+        cursor: pointer;
+    }
+
+    .orders-grid {
+        display: grid;
+        gap: 20px;
+    }
+
+    .order-card {
+        background: var(--color-card);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid var(--color-primary);
+        transition: all 0.2s;
+    }
+
+    .order-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 16px;
+    }
+
+    .order-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .order-id {
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+    }
+
+    .order-body {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .order-detail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .order-detail .material-symbols-outlined {
+        color: var(--color-text-light);
+        font-size: 1.2rem;
+    }
+
+    .order-detail-text {
+        flex: 1;
+    }
+
+    .order-detail-label {
+        font-size: 0.75rem;
+        color: var(--color-text-light);
+    }
+
+    .order-detail-value {
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .order-description {
+        background: var(--color-background);
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .order-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .badge-asignada {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge-en-proceso {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .badge-completada {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    body.dark-mode .badge-asignada {
+        background: #92400e;
+        color: #fef3c7;
+    }
+
+    body.dark-mode .badge-en-proceso {
+        background: #1e40af;
+        color: #dbeafe;
+    }
+
+    body.dark-mode .badge-completada {
+        background: #065f46;
+        color: #d1fae5;
+    }
+
+    .priority-badge {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .priority-baja {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .priority-media {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .priority-alta {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .priority-urgente {
+        background: #991b1b;
+        color: white;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal {
+        background: var(--color-card);
+        border-radius: 12px;
+        width: 90%;
+        max-width: 900px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.3s ease;
+        margin: auto;
+    }
+
+    .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: var(--color-card);
+        z-index: 10;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .close-modal {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--color-text-light);
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--color-text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-background);
+        color: var(--color-text);
+        font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .modal-footer {
+        padding: 24px;
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        position: sticky;
+        bottom: 0;
+        background: var(--color-card);
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider-switch {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--color-border);
+        transition: .3s;
+        border-radius: 24px;
+    }
+
+    .slider-switch:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .3s;
+        border-radius: 50%;
+    }
+
+    input:checked+.slider-switch {
+        background-color: var(--color-primary);
+    }
+
+    input:checked+.slider-switch:before {
+        transform: translateX(26px);
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline-item {
+        position: relative;
+        padding-bottom: 24px;
+    }
+
+    .timeline-item:before {
+        content: '';
+        position: absolute;
+        left: -22px;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        border: 3px solid var(--color-card);
+        box-shadow: 0 0 0 3px var(--color-border);
+    }
+
+    .timeline-item:after {
+        content: '';
+        position: absolute;
+        left: -17px;
+        top: 20px;
+        width: 2px;
+        height: calc(100% - 8px);
+        background: var(--color-border);
+    }
+
+    .timeline-item:last-child:after {
+        display: none;
+    }
+
+    .timeline-content {
+        background: var(--color-background);
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .timeline-date {
+        font-size: 0.8rem;
+        color: var(--color-text-light);
+        margin-bottom: 4px;
+    }
+
+    .timeline-text {
+        font-size: 0.9rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--color-text-light);
+    }
+
+    .empty-state .material-symbols-outlined {
+        font-size: 4rem;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+
+    .image-upload-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .image-upload-item {
+        position: relative;
+        width: 100%;
+        height: 150px;
+        border: 2px dashed var(--color-border);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: var(--color-background);
+        overflow: hidden;
+    }
+
+    .image-upload-item:hover {
+        border-color: var(--color-primary);
+    }
+
+    .image-upload-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .image-remove {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--color-danger);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+
+    .image-upload-item:hover .image-remove {
+        opacity: 1;
+    }
+
+    .info-section {
+        background: var(--color-background);
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .info-section h4 {
+        color: var(--color-primary);
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .order-body {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .controls-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box {
+            max-width: 100%;
+        }
+
+        .image-upload-grid {
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+    }
+</style>
+
+
+
+
+
+
+<div class="header" style="display: block;">
+    <!--  <div class="header-left">
+        <div class="header-title">
+            <span class="material-symbols-outlined">engineering</span>
+            Mis Órdenes de Trabajo
+        </div>
+        <div class="user-info">
+            <div class="user-avatar">JD</div>
+            <div class="user-details">
+                <div class="user-name">Juan Díaz</div>
+                <div class="user-role">Técnico de Mantenimiento</div>
+            </div>
+        </div>
+    </div>
+    <div class="header-controls">
+        <label class="switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider-switch"></span>
+        </label>
+        <a href="/dashboard" class="btn btn-secondary">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Volver
+        </a>
+    </div> -->
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card" style="border-left-color: var(--color-warning);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="asignadas">0</div>
+                    <div class="stat-label">Asignadas</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--color-warning);">
+                    <span class="material-symbols-outlined">assignment</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: var(--color-info);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="enProceso">0</div>
+                    <div class="stat-label">En Proceso</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: var(--color-info);">
+                    <span class="material-symbols-outlined">construction</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: var(--color-success);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="completadas">0</div>
+                    <div class="stat-label">Completadas</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--color-success);">
+                    <span class="material-symbols-outlined">check_circle</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: var(--color-danger);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="urgentes">0</div>
+                    <div class="stat-label">Urgentes</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--color-danger);">
+                    <span class="material-symbols-outlined">priority_high</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('activas')">
+            <span class="material-symbols-outlined">pending_actions</span>
+            Órdenes Activas
+        </button>
+        <button class="tab" onclick="switchTab('historial')">
+            <span class="material-symbols-outlined">history</span>
+            Historial Completadas
+        </button>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <span class="material-symbols-outlined" style="color: var(--color-text-light);">search</span>
+            <input type="text" id="searchInput" placeholder="Buscar por ID, equipo o hospital...">
+        </div>
+        <div class="filter-group">
+            <select id="estadoFilter">
+                <option value="all">Todos los estados</option>
+                <option value="asignada">Asignada</option>
+                <option value="en-proceso">En Proceso</option>
+            </select>
+            <select id="prioridadFilter">
+                <option value="all">Todas las prioridades</option>
+                <option value="urgente">Urgente</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Content Tabs -->
+    <div id="activasTab" class="tab-content active">
+        <div id="ordenesGrid" class="orders-grid"></div>
+    </div>
+
+    <div id="historialTab" class="tab-content">
+        <div id="historialGrid" class="orders-grid"></div>
+    </div>
+</div>
+
+<!-- Modal Ver Detalle -->
+<div class="modal-overlay" id="detalleModal" onclick="closeDetalleModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title" id="detalleModalTitle">Detalle de la Orden</h3>
+            <button class="close-modal" onclick="closeDetalleModal()">×</button>
+        </div>
+        <div class="modal-body" id="detalleContent"></div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeDetalleModal()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Iniciar Trabajo -->
+<div class="modal-overlay" id="iniciarModal" onclick="closeIniciarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title">Iniciar Trabajo</h3>
+            <button class="close-modal" onclick="closeIniciarModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="iniciarOrdenId">
+            <div class="info-section">
+                <h4>Información de la Orden</h4>
+                <div id="iniciarOrdenInfo"></div>
+            </div>
+            <form id="iniciarForm">
+                <div class="form-group">
+                    <label>Fecha y Hora de Inicio *</label>
+                    <input type="datetime-local" id="fechaInicioReal" required>
+                </div>
+                <div class="form-group">
+                    <label>Observaciones Iniciales</label>
+                    <textarea id="observacionesInicio"
+                        placeholder="Estado del equipo, herramientas necesarias, etc..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeIniciarModal()">Cancelar</button>
+            <button class="btn btn-success" onclick="confirmarInicio()">
+                <span class="material-symbols-outlined">play_arrow</span>
+                Iniciar Trabajo
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Finalizar Trabajo -->
+<div class="modal-overlay" id="finalizarModal" onclick="closeFinalizarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title">Finalizar Trabajo</h3>
+            <button class="close-modal" onclick="closeFinalizarModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="finalizarOrdenId">
+            <div class="info-section">
+                <h4>Información de la Orden</h4>
+                <div id="finalizarOrdenInfo"></div>
+            </div>
+            <form id="finalizarForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha y Hora de Finalización *</label>
+                        <input type="datetime-local" id="fechaFinReal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tiempo Total Trabajado (horas)</label>
+                        <input type="number" id="tiempoTrabajado" step="0.5" placeholder="Ej: 2.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Trabajo Realizado *</label>
+                    <textarea id="trabajoRealizado" required
+                        placeholder="Describa detalladamente el trabajo realizado..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Repuestos/Materiales Utilizados</label>
+                    <textarea id="repuestosUtilizados"
+                        placeholder="Liste los repuestos y materiales utilizados..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Observaciones y Recomendaciones</label>
+                    <textarea id="observacionesFin"
+                        placeholder="Recomendaciones para futuros mantenimientos, problemas detectados, etc..."></textarea>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label>Fotos del Trabajo (opcional)</label>
+                    <div class="image-upload-grid" id="imageUploadGrid">
+                        <div class="image-upload-item" onclick="document.getElementById('imageInput').click()">
+                            <span class="material-symbols-outlined"
+                                style="font-size: 2rem; color: var(--color-text-light);">add_photo_alternate</span>
+                        </div>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" multiple style="display: none;"
+                        onchange="handleImageUpload(event)">
+                </div>
+
+                <div class="form-group">
+                    <label>Estado del Equipo Post-Servicio *</label>
+                    <select id="estadoEquipo" required>
+                        <option value="">Seleccione el estado</option>
+                        <option value="operativo">Operativo</option>
+                        <option value="requiere-seguimiento">Requiere Seguimiento</option>
+                        <option value="fuera-servicio">Fuera de Servicio</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeFinalizarModal()">Cancelar</button>
+            <button class="btn btn-success" onclick="confirmarFinalizacion()">
+                <span class="material-symbols-outlined">check_circle</span>
+                Finalizar y Completar Orden
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const hospitales = [
+        { id: 1, nombre: 'Hospital San Luis' },
+        { id: 2, nombre: 'Hospital Villa Mercedes' },
+        { id: 3, nombre: 'CAP Juana Koslay' },
+        { id: 4, nombre: 'Hospital Merlo' },
+        { id: 5, nombre: 'Laboratorio Central' }
+    ];
+
+    const equipos = [
+        { id: 1, nombre: 'Tomógrafo Computarizado', codigo: 'TOM-2024-001', hospital_id: 1 },
+        { id: 2, nombre: 'Resonador Magnético', codigo: 'RES-2023-005', hospital_id: 1 },
+        { id: 3, nombre: 'Electrocardiografo', codigo: 'ECG-2019-012', hospital_id: 1 },
+        { id: 4, nombre: 'Rayos X Digital', codigo: 'RX-2022-008', hospital_id: 2 },
+        { id: 5, nombre: 'Desfibrilador Automático', codigo: 'DEF-2021-003', hospital_id: 3 },
+        { id: 6, nombre: 'Ecógrafo', codigo: 'ECO-2020-015', hospital_id: 4 }
+    ];
+
+    let ordenes = [
+        {
+            id: 1,
+            titulo: 'Mantenimiento Preventivo Tomógrafo',
+            descripcion: 'Realizar mantenimiento preventivo trimestral según protocolo del fabricante. Incluye calibración, limpieza profunda y actualización de software.',
+            hospital_id: 1,
+            equipo_id: 1,
+            prioridad: 'media',
+            estado: 'asignada',
+            tecnico: 'Juan Díaz',
+            fechaAsignacion: '2024-10-25',
+            fechaProgramada: '2024-10-30',
+            historial: [
+                { fecha: '2024-10-25 09:30', accion: 'Orden creada por Dr. Carlos Pérez' },
+                { fecha: '2024-10-25 10:15', accion: 'Asignada a Juan Díaz' }
+            ]
+        },
+        {
+            id: 2,
+            titulo: 'Reparación Electrocardiografo',
+            descripcion: 'El equipo presenta fallas en la lectura de derivaciones V4 y V5. Se requiere revisión del cable de electrodos y posible reemplazo.',
+            hospital_id: 1,
+            equipo_id: 3,
+            prioridad: 'alta',
+            estado: 'en-proceso',
+            tecnico: 'Juan Díaz',
+            fechaAsignacion: '2024-10-24',
+            fechaProgramada: '2024-10-28',
+            fechaInicioReal: '2024-10-26T08:30',
+            observacionesInicio: 'Se verificó el problema, cable de electrodos defectuoso confirmado',
+            historial: [
+                { fecha: '2024-10-24 14:20', accion: 'Orden creada por Dra. Ana López' },
+                { fecha: '2024-10-24 15:00', accion: 'Asignada a Juan Díaz' },
+                { fecha: '2024-10-26 08:30', accion: 'Trabajo iniciado por Juan Díaz' }
+            ]
+        },
+        {
+            id: 3,
+            titulo: 'Reemplazo de Batería Desfibrilador',
+            descripcion: 'La batería del desfibrilador ha alcanzado su vida útil según indicador del equipo. Reemplazo urgente requerido.',
+            hospital_id: 3,
+            equipo_id: 5,
+            prioridad: 'urgente',
+            estado: 'asignada',
+            tecnico: 'Juan Díaz',
+            fechaAsignacion: '2024-10-27',
+            fechaProgramada: '2024-10-28',
+            historial: [
+                { fecha: '2024-10-27 16:45', accion: 'Orden creada automáticamente por sistema de monitoreo' },
+                { fecha: '2024-10-27 17:00', accion: 'Asignada a Juan Díaz con prioridad URGENTE' }
+            ]
+        },
+        {
+            id: 4,
+            titulo: 'Actualización Software Resonador',
+            descripcion: 'Actualización del software del resonador magnético a la versión 8.5. Incluye nuevos protocolos de imagen y mejoras de seguridad.',
+            hospital_id: 1,
+            equipo_id: 2,
+            prioridad: 'baja',
+            estado: 'completada',
+            tecnico: 'Juan Díaz',
+            fechaAsignacion: '2024-10-20',
+            fechaProgramada: '2024-10-23',
+            fechaInicioReal: '2024-10-22T08:00',
+            fechaFinReal: '2024-10-23T10:00',
+            tiempoTrabajado: 4,
+            trabajoRealizado: 'Actualización completada exitosamente. Se instaló versión 8.5 sin incidentes. Se realizaron pruebas de funcionamiento con todos los protocolos.',
+            repuestosUtilizados: 'Ninguno',
+            observacionesFin: 'Equipo funcionando correctamente. Se recomienda capacitación al personal sobre nuevos protocolos.',
+            estadoEquipo: 'operativo',
+            fotos: [],
+            historial: [
+                { fecha: '2024-10-20 10:00', accion: 'Orden creada por Jefe de Mantenimiento' },
+                { fecha: '2024-10-20 10:30', accion: 'Asignada a Juan Díaz' },
+                { fecha: '2024-10-22 08:00', accion: 'Trabajo iniciado por Juan Díaz' },
+                { fecha: '2024-10-23 10:00', accion: 'Trabajo completado por Juan Díaz' }
+            ]
+        },
+        {
+            id: 5,
+            titulo: 'Calibración Rayos X Digital',
+            descripcion: 'Calibración anual del equipo de rayos X. Verificar niveles de radiación, alineación del haz y calidad de imagen.',
+            hospital_id: 2,
+            equipo_id: 4,
+            prioridad: 'media',
+            estado: 'completada',
+            tecnico: 'Juan Díaz',
+            fechaAsignacion: '2024-10-18',
+            fechaProgramada: '2024-10-21',
+            fechaInicioReal: '2024-10-20T14:00',
+            fechaFinReal: '2024-10-21T11:30',
+            tiempoTrabajado: 3.5,
+            trabajoRealizado: 'Calibración completa realizada con físico médico certificado. Niveles de radiación dentro de parámetros normales. Alineación del haz ajustada.',
+            repuestosUtilizados: 'Fantoma de calibración, detectores de radiación',
+            observacionesFin: 'Equipo calibrado correctamente. Próxima calibración programada en 12 meses.',
+            estadoEquipo: 'operativo',
+            fotos: [],
+            historial: [
+                { fecha: '2024-10-18 11:00', accion: 'Orden creada por Coordinador de Zona' },
+                { fecha: '2024-10-18 11:30', accion: 'Asignada a Juan Díaz' },
+                { fecha: '2024-10-20 14:00', accion: 'Trabajo iniciado por Juan Díaz' },
+                { fecha: '2024-10-21 11:30', accion: 'Trabajo completado por Juan Díaz' }
+            ]
+        }
+    ];
+
+    let currentTab = 'activas';
+    let uploadedImages = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderOrdenes();
+        updateStats();
+
+        document.getElementById('searchInput').addEventListener('input', renderOrdenes);
+        document.getElementById('estadoFilter').addEventListener('change', renderOrdenes);
+        document.getElementById('prioridadFilter').addEventListener('change', renderOrdenes);
+
+        /*  document.getElementById('darkModeToggle').addEventListener('change', (e) => {
+             document.body.classList.toggle('dark-mode', e.target.checked);
+         }); */
+
+        // Set fecha actual para modales
+        const now = new Date();
+        const dateTimeLocal = now.toISOString().slice(0, 16);
+        document.getElementById('fechaInicioReal').value = dateTimeLocal;
+        document.getElementById('fechaFinReal').value = dateTimeLocal;
+    });
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+
+        event.target.closest('.tab').classList.add('active');
+
+        if (tab === 'activas') {
+            document.getElementById('activasTab').classList.add('active');
+        } else {
+            document.getElementById('historialTab').classList.add('active');
+        }
+
+        renderOrdenes();
+    }
+
+    function renderOrdenes() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const estadoFilter = document.getElementById('estadoFilter').value;
+        const prioridadFilter = document.getElementById('prioridadFilter').value;
+
+        let filtered = ordenes.filter(orden => {
+            const hospital = hospitales.find(h => h.id === orden.hospital_id);
+            const equipo = equipos.find(e => e.id === orden.equipo_id);
+
+            const matchSearch = orden.titulo.toLowerCase().includes(searchTerm) ||
+                orden.descripcion.toLowerCase().includes(searchTerm) ||
+                hospital.nombre.toLowerCase().includes(searchTerm) ||
+                equipo.nombre.toLowerCase().includes(searchTerm) ||
+                orden.id.toString().includes(searchTerm);
+
+            const matchEstado = estadoFilter === 'all' || orden.estado === estadoFilter;
+            const matchPrioridad = prioridadFilter === 'all' || orden.prioridad === prioridadFilter;
+
+            return matchSearch && matchEstado && matchPrioridad;
+        });
+
+        if (currentTab === 'activas') {
+            filtered = filtered.filter(o => o.estado !== 'completada');
+        } else {
+            filtered = filtered.filter(o => o.estado === 'completada');
+        }
+
+        const gridId = currentTab === 'activas' ? 'ordenesGrid' : 'historialGrid';
+        const grid = document.getElementById(gridId);
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">inbox</span>
+                        <p>No tienes órdenes ${currentTab === 'activas' ? 'activas' : 'completadas'}</p>
+                    </div>
+                `;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(orden => {
+            const hospital = hospitales.find(h => h.id === orden.hospital_id);
+            const equipo = equipos.find(e => e.id === orden.equipo_id);
+            return createOrdenCard(orden, hospital, equipo);
+        }).join('');
+    }
+
+    function createOrdenCard(orden, hospital, equipo) {
+        const estadoClass = `badge-${orden.estado}`;
+        const prioridadClass = `priority-${orden.prioridad}`;
+        const borderColor = getPriorityColor(orden.prioridad);
+
+        return `
+                <div class="order-card" style="border-left-color: ${borderColor};">
+                    <div class="order-header">
+                        <div>
+                            <div class="order-title">${orden.titulo}</div>
+                            <div class="order-id">Orden #${orden.id} - Asignada: ${formatDate(orden.fechaAsignacion)}</div>
+                        </div>
+                        <span class="priority-badge ${prioridadClass}">${capitalizeFirst(orden.prioridad)}</span>
+                    </div>
+
+                    <div class="order-body">
+                        <div class="order-detail">
+                            <span class="material-symbols-outlined">local_hospital</span>
+                            <div class="order-detail-text">
+                                <div class="order-detail-label">Hospital</div>
+                                <div class="order-detail-value">${hospital.nombre}</div>
+                            </div>
+                        </div>
+
+                        <div class="order-detail">
+                            <span class="material-symbols-outlined">medical_services</span>
+                            <div class="order-detail-text">
+                                <div class="order-detail-label">Equipo</div>
+                                <div class="order-detail-value">${equipo.nombre}</div>
+                            </div>
+                        </div>
+
+                        <div class="order-detail">
+                            <span class="material-symbols-outlined">event</span>
+                            <div class="order-detail-text">
+                                <div class="order-detail-label">Fecha Programada</div>
+                                <div class="order-detail-value">${formatDate(orden.fechaProgramada)}</div>
+                            </div>
+                        </div>
+
+                        ${orden.estado === 'en-proceso' ? `
+                        <div class="order-detail">
+                            <span class="material-symbols-outlined">schedule</span>
+                            <div class="order-detail-text">
+                                <div class="order-detail-label">Iniciado</div>
+                                <div class="order-detail-value">${formatDateTime(orden.fechaInicioReal)}</div>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="order-description">
+                        ${orden.descripcion.length > 150 ? orden.descripcion.substring(0, 150) + '...' : orden.descripcion}
+                    </div>
+
+                    <div class="order-footer">
+                        <span class="badge ${estadoClass}">${formatEstado(orden.estado)}</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-info btn-sm" onclick="openDetalleModal(${orden.id})" title="Ver Detalle">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </button>
+                            ${orden.estado === 'asignada' ? `
+                                <button class="btn btn-success btn-sm" onclick="openIniciarModal(${orden.id})" title="Iniciar Trabajo">
+                                    <span class="material-symbols-outlined">play_arrow</span>
+                                    Iniciar
+                                </button>
+                            ` : ''}
+                            ${orden.estado === 'en-proceso' ? `
+                                <button class="btn btn-warning btn-sm" onclick="openFinalizarModal(${orden.id})" title="Finalizar Trabajo">
+                                    <span class="material-symbols-outlined">check_circle</span>
+                                    Finalizar
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+    }
+
+    function updateStats() {
+        const asignadas = ordenes.filter(o => o.estado === 'asignada').length;
+        const enProceso = ordenes.filter(o => o.estado === 'en-proceso').length;
+        const completadas = ordenes.filter(o => o.estado === 'completada').length;
+        const urgentes = ordenes.filter(o => o.prioridad === 'urgente' && o.estado !== 'completada').length;
+
+        document.getElementById('asignadas').textContent = asignadas;
+        document.getElementById('enProceso').textContent = enProceso;
+        document.getElementById('completadas').textContent = completadas;
+        document.getElementById('urgentes').textContent = urgentes;
+    }
+
+    // Modal Iniciar
+    function openIniciarModal(id) {
+        const orden = ordenes.find(o => o.id === id);
+        const hospital = hospitales.find(h => h.id === orden.hospital_id);
+        const equipo = equipos.find(e => e.id === orden.equipo_id);
+
+        document.getElementById('iniciarOrdenId').value = id;
+        document.getElementById('iniciarOrdenInfo').innerHTML = `
+                <p><strong>Orden #${orden.id}:</strong> ${orden.titulo}</p>
+                <p><strong>Hospital:</strong> ${hospital.nombre}</p>
+                <p><strong>Equipo:</strong> ${equipo.nombre} (${equipo.codigo})</p>
+                <p><strong>Prioridad:</strong> <span class="priority-badge priority-${orden.prioridad}">${capitalizeFirst(orden.prioridad)}</span></p>
+            `;
+
+        document.getElementById('iniciarModal').classList.add('active');
+    }
+
+    function closeIniciarModal() {
+        document.getElementById('iniciarModal').classList.remove('active');
+        document.getElementById('iniciarForm').reset();
+    }
+
+    function confirmarInicio() {
+        const form = document.getElementById('iniciarForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const id = parseInt(document.getElementById('iniciarOrdenId').value);
+        const orden = ordenes.find(o => o.id === id);
+
+        orden.estado = 'en-proceso';
+        orden.fechaInicioReal = document.getElementById('fechaInicioReal').value;
+        orden.observacionesInicio = document.getElementById('observacionesInicio').value;
+        orden.historial.push({
+            fecha: new Date().toLocaleString('es-AR'),
+            accion: `Trabajo iniciado por ${orden.tecnico}`
+        });
+
+        closeIniciarModal();
+        renderOrdenes();
+        updateStats();
+    }
+
+    // Modal Finalizar
+    function openFinalizarModal(id) {
+        const orden = ordenes.find(o => o.id === id);
+        const hospital = hospitales.find(h => h.id === orden.hospital_id);
+        const equipo = equipos.find(e => e.id === orden.equipo_id);
+
+        document.getElementById('finalizarOrdenId').value = id;
+        document.getElementById('finalizarOrdenInfo').innerHTML = `
+                <p><strong>Orden #${orden.id}:</strong> ${orden.titulo}</p>
+                <p><strong>Hospital:</strong> ${hospital.nombre}</p>
+                <p><strong>Equipo:</strong> ${equipo.nombre} (${equipo.codigo})</p>
+                <p><strong>Iniciado:</strong> ${formatDateTime(orden.fechaInicioReal)}</p>
+            `;
+
+        uploadedImages = [];
+        renderImageGrid();
+        document.getElementById('finalizarModal').classList.add('active');
+    }
+
+    function closeFinalizarModal() {
+        document.getElementById('finalizarModal').classList.remove('active');
+        document.getElementById('finalizarForm').reset();
+        uploadedImages = [];
+    }
+
+    function handleImageUpload(event) {
+        const files = event.target.files;
+        for (let file of files) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImages.push(e.target.result);
+                renderImageGrid();
+            };
+            reader.readAsDataURL(file);
+        }
+        event.target.value = '';
+    }
+
+    function renderImageGrid() {
+        const grid = document.getElementById('imageUploadGrid');
+        grid.innerHTML = uploadedImages.map((img, index) => `
+                <div class="image-upload-item">
+                    <img src="${img}" alt="Foto ${index + 1}">
+                    <button class="image-remove" onclick="removeImage(${index})">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+            `).join('') + `
+                <div class="image-upload-item" onclick="document.getElementById('imageInput').click()">
+                    <span class="material-symbols-outlined" style="font-size: 2rem; color: var(--color-text-light);">add_photo_alternate</span>
+                </div>
+            `;
+    }
+
+    function removeImage(index) {
+        uploadedImages.splice(index, 1);
+        renderImageGrid();
+    }
+
+    function confirmarFinalizacion() {
+        const form = document.getElementById('finalizarForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const id = parseInt(document.getElementById('finalizarOrdenId').value);
+        const orden = ordenes.find(o => o.id === id);
+
+        orden.estado = 'completada';
+        orden.fechaFinReal = document.getElementById('fechaFinReal').value;
+        orden.tiempoTrabajado = parseFloat(document.getElementById('tiempoTrabajado').value) || 0;
+        orden.trabajoRealizado = document.getElementById('trabajoRealizado').value;
+        orden.repuestosUtilizados = document.getElementById('repuestosUtilizados').value;
+        orden.observacionesFin = document.getElementById('observacionesFin').value;
+        orden.estadoEquipo = document.getElementById('estadoEquipo').value;
+        orden.fotos = [...uploadedImages];
+        orden.historial.push({
+            fecha: new Date().toLocaleString('es-AR'),
+            accion: `Trabajo completado por ${orden.tecnico}`
+        });
+
+        closeFinalizarModal();
+        renderOrdenes();
+        updateStats();
+    }
+
+    // Modal Detalle
+    function openDetalleModal(id) {
+        const orden = ordenes.find(o => o.id === id);
+        const hospital = hospitales.find(h => h.id === orden.hospital_id);
+        const equipo = equipos.find(e => e.id === orden.equipo_id);
+
+        document.getElementById('detalleModalTitle').textContent = `Orden #${orden.id} - ${orden.titulo}`;
+
+        let content = `
+                <div style="display: grid; gap: 20px;">
+                    <div class="info-section">
+                        <h4>Información General</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Hospital</div>
+                                <div style="font-weight: 600;">${hospital.nombre}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Equipo</div>
+                                <div style="font-weight: 600;">${equipo.nombre} (${equipo.codigo})</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Técnico</div>
+                                <div style="font-weight: 600;">${orden.tecnico}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Estado</div>
+                                <div>${formatEstadoBadge(orden.estado)}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Prioridad</div>
+                                <div><span class="priority-badge priority-${orden.prioridad}">${capitalizeFirst(orden.prioridad)}</span></div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha Programada</div>
+                                <div style="font-weight: 600;">${formatDate(orden.fechaProgramada)}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Descripción del Trabajo</h4>
+                        <div style="line-height: 1.6;">${orden.descripcion}</div>
+                    </div>
+            `;
+
+        if (orden.estado === 'en-proceso' || orden.estado === 'completada') {
+            content += `
+                    <div class="info-section">
+                        <h4>Datos de Ejecución</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Inicio Real</div>
+                                <div style="font-weight: 600;">${formatDateTime(orden.fechaInicioReal)}</div>
+                            </div>
+                            ${orden.fechaFinReal ? `
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fin Real</div>
+                                <div style="font-weight: 600;">${formatDateTime(orden.fechaFinReal)}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Tiempo Trabajado</div>
+                                <div style="font-weight: 600;">${orden.tiempoTrabajado} horas</div>
+                            </div>
+                            ` : ''}
+                        </div>
+                        ${orden.observacionesInicio ? `
+                        <div style="margin-top: 12px;">
+                            <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Observaciones Iniciales</div>
+                            <div style="line-height: 1.6;">${orden.observacionesInicio}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+        }
+
+        if (orden.estado === 'completada') {
+            content += `
+                    <div class="info-section">
+                        <h4>Trabajo Realizado</h4>
+                        <div style="line-height: 1.6; margin-bottom: 12px;">${orden.trabajoRealizado}</div>
+                        ${orden.repuestosUtilizados ? `
+                        <div>
+                            <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px;">Repuestos/Materiales Utilizados:</div>
+                            <div style="line-height: 1.6;">${orden.repuestosUtilizados}</div>
+                        </div>
+                        ` : ''}
+                        ${orden.observacionesFin ? `
+                        <div style="margin-top: 12px;">
+                            <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px;">Observaciones y Recomendaciones:</div>
+                            <div style="line-height: 1.6;">${orden.observacionesFin}</div>
+                        </div>
+                        ` : ''}
+                        <div style="margin-top: 12px;">
+                            <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 8px;">Estado del Equipo Post-Servicio:</div>
+                            <div style="font-weight: 600; color: var(--color-success);">${capitalizeFirst(orden.estadoEquipo)}</div>
+                        </div>
+                    </div>
+                `;
+
+            if (orden.fotos && orden.fotos.length > 0) {
+                content += `
+                        <div class="info-section">
+                            <h4>Fotos del Trabajo</h4>
+                                ${orden.fotos.map(foto => `
+                                    <div class="image-upload-item">
+                                        <img src="${foto}" alt="Foto del trabajo" onclick="window.open(this.src)">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+            }
+        }
+
+        content += `
+                    <div class="info-section">
+                        <h4>Historial de Acciones</h4>
+                        <div class="timeline">
+                            ${orden.historial.map(h => `
+                                <div class="timeline-item">
+                                    <div class="timeline-content">
+                                        <div class="timeline-date">${h.fecha}</div>
+                                        <div class="timeline-text">${h.accion}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        document.getElementById('detalleContent').innerHTML = content;
+        document.getElementById('detalleModal').classList.add('active');
+    }
+
+    function closeDetalleModal() {
+        document.getElementById('detalleModal').classList.remove('active');
+    }
+
+    // Utilidades
+    function formatDate(dateStr) {
+        if (!dateStr) return 'N/A';
+        const date = new Date(dateStr + 'T00:00:00');
+        return date.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatDateTime(dateTimeStr) {
+        if (!dateTimeStr) return 'N/A';
+        const date = new Date(dateTimeStr);
+        return date.toLocaleString('es-AR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function formatEstado(estado) {
+        const estados = {
+            'asignada': 'Asignada',
+            'en-proceso': 'En Proceso',
+            'completada': 'Completada'
+        };
+        return estados[estado] || estado;
+    }
+
+    function formatEstadoBadge(estado) {
+        return `<span class="badge badge-${estado}">${formatEstado(estado)}</span>`;
+    }
+
+    function capitalizeFirst(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1).replace('-', ' ');
+    }
+
+    function getPriorityColor(priority) {
+        const colors = {
+            'baja': '#6366f1',
+            'media': '#f59e0b',
+            'alta': '#ef4444',
+            'urgente': '#dc2626'
+        };
+        return colors[priority] || '#2563eb';
+    }
+</script>

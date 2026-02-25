@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Solicitante</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #2563eb;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --color-info: #06b6d4;
+            --color-background: #f8fafc;
+            --color-card: #ffffff;
+            --color-text: #0f172a;
+            --color-text-light: #64748b;
+            --color-border: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --color-background: #0f172a;
+            --color-card: #1e293b;
+            --color-text: #f1f5f9;
+            --color-text-light: #cbd5e1;
+            --color-border: #334155;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--color-background);
+            color: var(--color-text);
+            transition: all 0.3s ease;
+        }
+
+        .header {
+            background: var(--color-card);
+            padding: 20px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: var(--color-background);
+            border-radius: 8px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-success {
+            background: var(--color-success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-secondary {
+            background: var(--color-card);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-background);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-icon {
+            padding: 10px;
+            width: 44px;
+            height: 44px;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--color-card);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--color-primary);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .controls-bar {
+            background: var(--color-card);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: var(--color-background);
+            color: var(--color-text);
+            font-size: 0.95rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .filter-group select {
+            padding: 10px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: var(--color-background);
+            color: var(--color-text);
+            cursor: pointer;
+        }
+
+        .requests-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .request-card {
+            background: var(--color-card);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--color-primary);
+            transition: all 0.2s;
+        }
+
+        .request-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+
+        .request-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .request-id {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .request-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .request-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .request-detail .material-symbols-outlined {
+            color: var(--color-text-light);
+            font-size: 1.2rem;
+        }
+
+        .request-detail-text {
+            flex: 1;
+        }
+
+        .request-detail-label {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+        }
+
+        .request-detail-value {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .request-description {
+            background: var(--color-background);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .request-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-aprobada {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-en-proceso {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .badge-completada {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-rechazada {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        body.dark-mode .badge-pendiente {
+            background: #92400e;
+            color: #fef3c7;
+        }
+
+        body.dark-mode .badge-aprobada {
+            background: #1e40af;
+            color: #dbeafe;
+        }
+
+        body.dark-mode .badge-en-proceso {
+            background: #3730a3;
+            color: #e0e7ff;
+        }
+
+        body.dark-mode .badge-completada {
+            background: #065f46;
+            color: #d1fae5;
+        }
+
+        body.dark-mode .badge-rechazada {
+            background: #991b1b;
+            color: #fee2e2;
+        }
+
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .priority-baja {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .priority-media {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-alta {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .priority-urgente {
+            background: #991b1b;
+            color: white;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--color-card);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+            margin: auto;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--color-card);
+            z-index: 10;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-text-light);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background: var(--color-background);
+            color: var(--color-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .modal-footer {
+            padding: 24px;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            position: sticky;
+            bottom: 0;
+            background: var(--color-card);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider-switch {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-border);
+            transition: .3s;
+            border-radius: 24px;
+        }
+
+        .slider-switch:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider-switch {
+            background-color: var(--color-primary);
+        }
+
+        input:checked+.slider-switch:before {
+            transform: translateX(26px);
+        }
+
+        .equipment-search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .equipment-search-box input {
+            flex: 1;
+        }
+
+        .equipment-result {
+            background: var(--color-background);
+            padding: 16px;
+            border-radius: 8px;
+            border: 2px solid var(--color-success);
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .equipment-result.active {
+            display: block;
+        }
+
+        .equipment-result h4 {
+            color: var(--color-success);
+            margin-bottom: 12px;
+        }
+
+        .equipment-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .equipment-info-item {
+            font-size: 0.9rem;
+        }
+
+        .equipment-info-label {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            margin-bottom: 4px;
+        }
+
+        .equipment-info-value {
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--color-text-light);
+        }
+
+        .empty-state .material-symbols-outlined {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .info-section {
+            background: var(--color-background);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-section h4 {
+            color: var(--color-primary);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .request-body {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="header-title">
+                <span class="material-symbols-outlined">rate_review</span>
+                Mis Solicitudes de Reparación
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">MP</div>
+                <div class="user-details">
+                    <div class="user-name">Dr. María Pérez</div>
+                    <div class="user-role">Hospital San Luis - Radiología</div>
+                </div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider-switch"></span>
+            </label>
+            <a href="/dashboard" class="btn btn-secondary">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card" style="border-left-color: var(--color-warning);">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="pendientes">0</div>
+                        <div class="stat-label">Pendientes</div>
+                    </div>
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--color-warning);">
+                        <span class="material-symbols-outlined">pending</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card" style="border-left-color: var(--color-info);">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="enProceso">0</div>
+                        <div class="stat-label">En Proceso</div>
+                    </div>
+                    <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: var(--color-info);">
+                        <span class="material-symbols-outlined">construction</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card" style="border-left-color: var(--color-success);">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="completadas">0</div>
+                        <div class="stat-label">Completadas</div>
+                    </div>
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--color-success);">
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card" style="border-left-color: var(--color-primary);">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-value" id="total">0</div>
+                        <div class="stat-label">Total Solicitudes</div>
+                    </div>
+                    <div class="stat-icon" style="background: rgba(37, 99, 235, 0.1); color: var(--color-primary);">
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="openSolicitudModal()">
+                <span class="material-symbols-outlined">add</span>
+                Nueva Solicitud (Manual)
+            </button>
+            <button class="btn btn-success" onclick="openSolicitudModal(true)">
+                <span class="material-symbols-outlined">qr_code_scanner</span>
+                Nueva Solicitud (Escanear QR)
+            </button>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <span class="material-symbols-outlined" style="color: var(--color-text-light);">search</span>
+                <input type="text" id="searchInput" placeholder="Buscar por ID, equipo o descripción...">
+            </div>
+            <div class="filter-group">
+                <select id="estadoFilter">
+                    <option value="all">Todos los estados</option>
+                    <option value="pendiente">Pendiente</option>
+                    <option value="aprobada">Aprobada</option>
+                    <option value="en-proceso">En Proceso</option>
+                    <option value="completada">Completada</option>
+                    <option value="rechazada">Rechazada</option>
+                </select>
+                <select id="prioridadFilter">
+                    <option value="all">Todas las prioridades</option>
+                    <option value="urgente">Urgente</option>
+                    <option value="alta">Alta</option>
+                    <option value="media">Media</option>
+                    <option value="baja">Baja</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Requests Grid -->
+        <div id="requestsGrid" class="requests-grid"></div>
+    </div>
+
+    <!-- Modal Nueva Solicitud -->
+    <div class="modal-overlay" id="solicitudModal" onclick="closeSolicitudModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" id="solicitudModalTitle">Nueva Solicitud de Reparación</h3>
+                <button class="close-modal" onclick="closeSolicitudModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="solicitudId">
+                <input type="hidden" id="equipoIdSeleccionado">
+
+                <div id="busquedaSection">
+                    <h4 style="margin-bottom: 16px;">Buscar Equipo</h4>
+                    <div class="equipment-search-box">
+                        <input type="text" id="codigoEquipo" placeholder="Ingrese código QR o código del equipo">
+                        <button class="btn btn-primary" onclick="buscarEquipo()">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <button class="btn btn-success btn-icon" onclick="escanearQR()" title="Escanear QR">
+                            <span class="material-symbols-outlined">qr_code_scanner</span>
+                        </button>
+                    </div>
+
+                    <div class="equipment-result" id="equipmentResult">
+                        <h4>✓ Equipo Encontrado</h4>
+                        <div class="equipment-info-grid" id="equipmentInfo"></div>
+                    </div>
+                </div>
+
+                <form id="solicitudForm">
+                    <div class="form-group">
+                        <label>Título de la Solicitud *</label>
+                        <input type="text" id="titulo" required placeholder="Ej: Falla en equipo de rayos X">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción del Problema *</label>
+                        <textarea id="descripcion" required
+                            placeholder="Describa detalladamente el problema o falla del equipo..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Prioridad *</label>
+                            <select id="prioridad" required>
+                                <option value="">Seleccione prioridad</option>
+                                <option value="baja">Baja</option>
+                                <option value="media" selected>Media</option>
+                                <option value="alta">Alta</option>
+                                <option value="urgente">Urgente</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Área/Servicio</label>
+                            <input type="text" id="area" placeholder="Ej: Radiología, Laboratorio">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Observaciones Adicionales</label>
+                        <textarea id="observaciones"
+                            placeholder="Cualquier información adicional relevante..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSolicitudModal()">Cancelar</button>
+                <button class="btn btn-success" onclick="guardarSolicitud()">
+                    <span class="material-symbols-outlined">send</span>
+                    Enviar Solicitud
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ver Detalle -->
+    <div class="modal-overlay" id="detalleModal" onclick="closeDetalleModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" id="detalleModalTitle">Detalle de la Solicitud</h3>
+                <button class="close-modal" onclick="closeDetalleModal()">×</button>
+            </div>
+            <div class="modal-body" id="detalleContent"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDetalleModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const equipos = [
+            { id: 1, nombre: 'Tomógrafo Computarizado', codigo: 'TOM-2024-001', hospital: 'Hospital San Luis', area: 'Radiología' },
+            { id: 2, nombre: 'Resonador Magnético', codigo: 'RES-2023-005', hospital: 'Hospital San Luis', area: 'Radiología' },
+            { id: 3, nombre: 'Electrocardiografo', codigo: 'ECG-2019-012', hospital: 'Hospital San Luis', area: 'Cardiología' },
+            { id: 4, nombre: 'Rayos X Digital', codigo: 'RX-2022-008', hospital: 'Hospital Villa Mercedes', area: 'Radiología' },
+            { id: 5, nombre: 'Desfibrilador Automático', codigo: 'DEF-2021-003', hospital: 'CAP Juana Koslay', area: 'Emergencias' },
+            { id: 6, nombre: 'Ecógrafo', codigo: 'ECO-2020-015', hospital: 'Hospital Merlo', area: 'Diagnóstico por Imágenes' },
+            { id: 7, nombre: 'Analizador Bioquímico', codigo: 'ANB-2023-007', hospital: 'Laboratorio Central', area: 'Laboratorio' }
+        ];
+
+        let solicitudes = [
+            {
+                id: 1,
+                equipo_id: 1,
+                titulo: 'Tomógrafo no enciende',
+                descripcion: 'El equipo no responde al presionar el botón de encendido. Se escucha un pitido intermitente.',
+                prioridad: 'alta',
+                estado: 'en-proceso',
+                area: 'Radiología',
+                solicitante: 'Dr. María Pérez',
+                fechaSolicitud: '2024-10-24',
+                observaciones: 'Equipo crítico, muchos pacientes en espera',
+                fechaCreacion: '2024-10-24T10:30'
+            },
+            {
+                id: 2,
+                equipo_id: 3,
+                titulo: 'Falla en lectura de derivaciones',
+                descripcion: 'El electrocardiografo no lee correctamente las derivaciones V4 y V5. Cable de electrodos aparentemente dañado.',
+                prioridad: 'media',
+                estado: 'completada',
+                area: 'Cardiología',
+                solicitante: 'Dr. María Pérez',
+                fechaSolicitud: '2024-10-20',
+                observaciones: '',
+                fechaCreacion: '2024-10-20T14:15',
+                fechaCompletada: '2024-10-23'
+            },
+            {
+                id: 3,
+                equipo_id: 2,
+                titulo: 'Resonador requiere actualización',
+                descripcion: 'El software del resonador está desactualizado y no permite utilizar los nuevos protocolos de imagen.',
+                prioridad: 'baja',
+                estado: 'pendiente',
+                area: 'Radiología',
+                solicitante: 'Dr. María Pérez',
+                fechaSolicitud: '2024-10-27',
+                observaciones: 'No es urgente pero necesario para mejorar calidad de imágenes',
+                fechaCreacion: '2024-10-27T09:00'
+            }
+        ];
+
+        let nextSolicitudId = 4;
+        let equipoSeleccionado = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSolicitudes();
+            updateStats();
+            checkURLParams();
+
+            document.getElementById('searchInput').addEventListener('input', renderSolicitudes);
+            document.getElementById('estadoFilter').addEventListener('change', renderSolicitudes);
+            document.getElementById('prioridadFilter').addEventListener('change', renderSolicitudes);
+
+            document.getElementById('darkModeToggle').addEventListener('change', (e) => {
+                document.body.classList.toggle('dark-mode', e.target.checked);
+            });
+        });
+
+        // Función para leer parámetros GET (para QR)
+        function checkURLParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const codigoQR = urlParams.get('qr');
+
+            if (codigoQR) {
+                openSolicitudModal(true);
+                document.getElementById('codigoEquipo').value = codigoQR;
+                buscarEquipo();
+            }
+        }
+
+        function renderSolicitudes() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const estadoFilter = document.getElementById('estadoFilter').value;
+            const prioridadFilter = document.getElementById('prioridadFilter').value;
+
+            let filtered = solicitudes.filter(sol => {
+                const equipo = equipos.find(e => e.id === sol.equipo_id);
+
+                const matchSearch = sol.titulo.toLowerCase().includes(searchTerm) ||
+                    sol.descripcion.toLowerCase().includes(searchTerm) ||
+                    equipo.nombre.toLowerCase().includes(searchTerm) ||
+                    sol.id.toString().includes(searchTerm);
+
+                const matchEstado = estadoFilter === 'all' || sol.estado === estadoFilter;
+                const matchPrioridad = prioridadFilter === 'all' || sol.prioridad === prioridadFilter;
+
+                return matchSearch && matchEstado && matchPrioridad;
+            });
+
+            const grid = document.getElementById('requestsGrid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">inbox</span>
+                        <p>No se encontraron solicitudes</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(sol => {
+                const equipo = equipos.find(e => e.id === sol.equipo_id);
+                return createSolicitudCard(sol, equipo);
+            }).join('');
+        }
+
+        function createSolicitudCard(sol, equipo) {
+            const estadoClass = `badge-${sol.estado}`;
+            const prioridadClass = `priority-${sol.prioridad}`;
+            const borderColor = getPriorityColor(sol.prioridad);
+
+            return `
+                <div class="request-card" style="border-left-color: ${borderColor};">
+                    <div class="request-header">
+                        <div>
+                            <div class="request-title">${sol.titulo}</div>
+                            <div class="request-id">Solicitud #${sol.id} - ${formatDateTime(sol.fechaCreacion)}</div>
+                        </div>
+                        <span class="priority-badge ${prioridadClass}">${capitalizeFirst(sol.prioridad)}</span>
+                    </div>
+
+                    <div class="request-body">
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">medical_services</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Equipo</div>
+                                <div class="request-detail-value">${equipo.nombre}</div>
+                            </div>
+                        </div>
+
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">qr_code</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Código</div>
+                                <div class="request-detail-value">${equipo.codigo}</div>
+                            </div>
+                        </div>
+
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">local_hospital</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Hospital</div>
+                                <div class="request-detail-value">${equipo.hospital}</div>
+                            </div>
+                        </div>
+
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">domain</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Área</div>
+                                <div class="request-detail-value">${sol.area}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="request-description">
+                        ${sol.descripcion.length > 150 ? sol.descripcion.substring(0, 150) + '...' : sol.descripcion}
+                    </div>
+
+                    <div class="request-footer">
+                        <span class="badge ${estadoClass}">${formatEstado(sol.estado)}</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-primary btn-sm" onclick="openDetalleModal(${sol.id})" title="Ver Detalle">
+                                <span class="material-symbols-outlined">visibility</span>
+                                Ver Detalle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateStats() {
+            const pendientes = solicitudes.filter(s => s.estado === 'pendiente').length;
+            const enProceso = solicitudes.filter(s => s.estado === 'en-proceso' || s.estado === 'aprobada').length;
+            const completadas = solicitudes.filter(s => s.estado === 'completada').length;
+
+            document.getElementById('pendientes').textContent = pendientes;
+            document.getElementById('enProceso').textContent = enProceso;
+            document.getElementById('completadas').textContent = completadas;
+            document.getElementById('total').textContent = solicitudes.length;
+        }
+
+        // Modal Nueva Solicitud
+        function openSolicitudModal(escanearQR = false) {
+            document.getElementById('solicitudModal').classList.add('active');
+            equipoSeleccionado = null;
+            document.getElementById('equipmentResult').classList.remove('active');
+
+            if (escanearQR) {
+                document.getElementById('solicitudModalTitle').textContent = 'Nueva Solicitud (Escanear QR)';
+            } else {
+                document.getElementById('solicitudModalTitle').textContent = 'Nueva Solicitud (Manual)';
+            }
+        }
+
+        function closeSolicitudModal() {
+            document.getElementById('solicitudModal').classList.remove('active');
+            document.getElementById('solicitudForm').reset();
+            document.getElementById('codigoEquipo').value = '';
+            document.getElementById('equipmentResult').classList.remove('active');
+            equipoSeleccionado = null;
+        }
+
+        function buscarEquipo() {
+            const codigo = document.getElementById('codigoEquipo').value.trim();
+
+            if (!codigo) {
+                alert('Por favor ingrese un código de equipo');
+                return;
+            }
+
+            const equipo = equipos.find(e => e.codigo.toLowerCase() === codigo.toLowerCase());
+
+            if (equipo) {
+                equipoSeleccionado = equipo;
+                mostrarEquipoEncontrado(equipo);
+            } else {
+                alert('Equipo no encontrado. Verifique el código ingresado.');
+                document.getElementById('equipmentResult').classList.remove('active');
+            }
+        }
+
+        function mostrarEquipoEncontrado(equipo) {
+            document.getElementById('equipoIdSeleccionado').value = equipo.id;
+            document.getElementById('equipmentInfo').innerHTML = `
+                <div class="equipment-info-item">
+                    <div class="equipment-info-label">Equipo</div>
+                    <div class="equipment-info-value">${equipo.nombre}</div>
+                </div>
+                <div class="equipment-info-item">
+                    <div class="equipment-info-label">Código</div>
+                    <div class="equipment-info-value">${equipo.codigo}</div>
+                </div>
+                <div class="equipment-info-item">
+                    <div class="equipment-info-label">Hospital</div>
+                    <div class="equipment-info-value">${equipo.hospital}</div>
+                </div>
+                <div class="equipment-info-item">
+                    <div class="equipment-info-label">Área</div>
+                    <div class="equipment-info-value">${equipo.area}</div>
+                </div>
+            `;
+            document.getElementById('equipmentResult').classList.add('active');
+            document.getElementById('area').value = equipo.area;
+        }
+
+        function escanearQR() {
+            // Simulación de escaneo QR
+            const codigosEjemplo = ['TOM-2024-001', 'RES-2023-005', 'ECG-2019-012', 'RX-2022-008'];
+            const codigoAleatorio = codigosEjemplo[Math.floor(Math.random() * codigosEjemplo.length)];
+
+            document.getElementById('codigoEquipo').value = codigoAleatorio;
+            buscarEquipo();
+        }
+
+        function guardarSolicitud() {
+            const form = document.getElementById('solicitudForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            if (!equipoSeleccionado) {
+                alert('Por favor busque y seleccione un equipo primero');
+                return;
+            }
+
+            const nuevaSolicitud = {
+                id: nextSolicitudId++,
+                equipo_id: equipoSeleccionado.id,
+                titulo: document.getElementById('titulo').value,
+                descripcion: document.getElementById('descripcion').value,
+                prioridad: document.getElementById('prioridad').value,
+                estado: 'pendiente',
+                area: document.getElementById('area').value,
+                solicitante: 'Dr. María Pérez',
+                fechaSolicitud: new Date().toISOString().split('T')[0],
+                observaciones: document.getElementById('observaciones').value,
+                fechaCreacion: new Date().toISOString()
+            };
+
+            solicitudes.unshift(nuevaSolicitud);
+            closeSolicitudModal();
+            renderSolicitudes();
+            updateStats();
+
+            alert('¡Solicitud enviada exitosamente! Se notificará al coordinador para su revisión.');
+        }
+
+        // Modal Detalle
+        function openDetalleModal(id) {
+            const sol = solicitudes.find(s => s.id === id);
+            const equipo = equipos.find(e => e.id === sol.equipo_id);
+
+            document.getElementById('detalleModalTitle').textContent = `Solicitud #${sol.id}`;
+
+            let content = `
+                <div style="display: grid; gap: 20px;">
+                    <div class="info-section">
+                        <h4>Información General</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Título</div>
+                                <div style="font-weight: 600;">${sol.titulo}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Estado</div>
+                                <div>${formatEstadoBadge(sol.estado)}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Prioridad</div>
+                                <div><span class="priority-badge priority-${sol.prioridad}">${capitalizeFirst(sol.prioridad)}</span></div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha de Solicitud</div>
+                                <div style="font-weight: 600;">${formatDate(sol.fechaSolicitud)}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Solicitante</div>
+                                <div style="font-weight: 600;">${sol.solicitante}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Área</div>
+                                <div style="font-weight: 600;">${sol.area}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Información del Equipo</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Equipo</div>
+                                <div style="font-weight: 600;">${equipo.nombre}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Código</div>
+                                <div style="font-weight: 600;">${equipo.codigo}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Hospital</div>
+                                <div style="font-weight: 600;">${equipo.hospital}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Área del Equipo</div>
+                                <div style="font-weight: 600;">${equipo.area}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Descripción del Problema</h4>
+                        <div style="line-height: 1.6;">${sol.descripcion}</div>
+                    </div>
+
+                    ${sol.observaciones ? `
+                    <div class="info-section">
+                        <h4>Observaciones Adicionales</h4>
+                        <div style="line-height: 1.6;">${sol.observaciones}</div>
+                    </div>
+                    ` : ''}
+
+                    ${sol.fechaCompletada ? `
+                    <div class="info-section">
+                        <h4>Información de Finalización</h4>
+                        <div>
+                            <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha Completada</div>
+                            <div style="font-weight: 600;">${formatDate(sol.fechaCompletada)}</div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            document.getElementById('detalleContent').innerHTML = content;
+            document.getElementById('detalleModal').classList.add('active');
+        }
+
+        function closeDetalleModal() {
+            document.getElementById('detalleModal').classList.remove('active');
+        }
+
+        // Utilidades
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function formatDateTime(dateTimeStr) {
+            if (!dateTimeStr) return 'N/A';
+            const date = new Date(dateTimeStr);
+            return date.toLocaleString('es-AR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function formatEstado(estado) {
+            const estados = {
+                'pendiente': 'Pendiente',
+                'aprobada': 'Aprobada',
+                'en-proceso': 'En Proceso',
+                'completada': 'Completada',
+                'rechazada': 'Rechazada'
+            };
+            return estados[estado] || estado;
+        }
+
+        function formatEstadoBadge(estado) {
+            return `<span class="badge badge-${estado}">${formatEstado(estado)}</span>`;
+        }
+
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function getPriorityColor(priority) {
+            const colors = {
+                'baja': '#6366f1',
+                'media': '#f59e0b',
+                'alta': '#ef4444',
+                'urgente': '#dc2626'
+            };
+            return colors[priority] || '#2563eb';
+        }
+    </script>
+</body>
+
+</html>

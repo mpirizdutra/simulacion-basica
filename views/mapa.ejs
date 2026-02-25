@@ -1,0 +1,1385 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --color-primary: #2563eb;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-background: #f8fafc;
+    --color-card: #ffffff;
+    --color-text: #0f172a;
+    --color-text-light: #64748b;
+    --color-border: #e2e8f0;
+  }
+
+
+
+
+  .header {
+    background: var(--color-card);
+    padding: 16px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .header-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #1e40af;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-background);
+  }
+
+  .main-container {
+    display: flex;
+    height: calc(100vh - 72px);
+  }
+
+  .sidebar {
+    width: 320px;
+    background: var(--color-card);
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+    width: 0;
+  }
+
+  .sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sidebar-header h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+  }
+
+  .filter-group {
+    margin-bottom: 16px;
+  }
+
+  .filter-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--color-text-light);
+  }
+
+  .filter-group select,
+  .filter-group input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .stat-card {
+    padding: 16px;
+    background: var(--color-background);
+    border-radius: 8px;
+    border-left: 3px solid var(--color-primary);
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-top: 4px;
+  }
+
+  .departments-list {
+    padding: 20px;
+  }
+
+  .department-item {
+    padding: 16px;
+    background: var(--color-background);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .department-item:hover {
+    border-color: var(--color-primary);
+    transform: translateX(4px);
+  }
+
+  .department-item.active {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .department-name {
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .department-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+  }
+
+  .department-item.active .department-stats {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .map-container {
+    flex: 1;
+    position: relative;
+  }
+
+  #map {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .toggle-sidebar-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1000;
+    background: var(--color-card);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .legend {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    background: var(--color-card);
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+  }
+
+  .legend-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+
+  .legend-color {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    color: white;
+    font-size: 1.2rem;
+  }
+
+  .loading-overlay.hidden {
+    display: none;
+  }
+
+  /* Dialog Styles */
+  .department-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-card);
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    display: none;
+  }
+
+  .department-dialog.active {
+    display: block;
+    animation: slideIn 0.3s ease;
+  }
+
+  .dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none;
+  }
+
+  .dialog-overlay.active {
+    display: block;
+  }
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .dialog-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .close-dialog {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+  }
+
+  .dialog-content {
+    display: grid;
+    gap: 16px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    background: var(--color-background);
+    border-radius: 6px;
+  }
+
+  .info-label {
+    font-weight: 500;
+    color: var(--color-text-light);
+  }
+
+  .info-value {
+    font-weight: 600;
+  }
+
+  .coordinator-info {
+    padding: 16px;
+    background: linear-gradient(135deg, var(--color-primary), #3b82f6);
+    color: white;
+    border-radius: 8px;
+    margin-top: 8px;
+  }
+
+  .coordinator-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -45%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .custom-popup h4 {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .custom-popup p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-border);
+    transition: .3s;
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+  }
+
+  input:checked+.slider {
+    background-color: var(--color-primary);
+  }
+
+  input:checked+.slider:before {
+    transform: translateX(26px);
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      position: absolute;
+      z-index: 2000;
+      height: 100%;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="loading-overlay" id="loadingOverlay">
+    <div>
+      <div style="text-align: center;">
+        <div style="font-size: 2rem; margin-bottom: 16px;">🗺️</div>
+        <div>Cargando mapa y departamentos...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header" style="visibility:hidden">
+    <div class="header-title">
+      <span class="material-symbols-outlined">map</span>
+      Mapa de Hospitales - San Luis
+    </div>
+    <div class="header-controls">
+      <label class="switch">
+        <input type="checkbox" id="darkModeToggle">
+        <span class="slider"></span>
+      </label>
+      <a href="/dashboard" class="btn btn-secondary">
+        <span class="material-symbols-outlined">arrow_back</span>
+        Volver
+      </a>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>Filtros y Estadísticas</h3>
+
+        <div class="filter-group">
+          <label>Estado de Hospitales</label>
+          <select id="statusFilter">
+            <option value="all">Todos los estados</option>
+            <option value="ok">Sin problemas (Verde)</option>
+            <option value="pending">Pendientes (Amarillo)</option>
+            <option value="critical">Críticos (Rojo)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label>Tipo de Centro</label>
+          <select id="typeFilter">
+            <option value="all">Todos los tipos</option>
+            <option value="Hospital">Hospitales</option>
+            <option value="CAPs">CAPs</option>
+            <option value="Laboratorio">Laboratorios</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="resetView()">
+          <span class="material-symbols-outlined">refresh</span>
+          Restablecer Vista
+        </button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="totalHospitals">0</div>
+          <div class="stat-label">Total Centros</div>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--color-success);">
+          <div class="stat-value" id="okCount">0</div>
+          <div class="stat-label">Sin Problemas</div>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--color-warning);">
+          <div class="stat-value" id="pendingCount">0</div>
+          <div class="stat-label">Pendientes</div>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--color-danger);">
+          <div class="stat-value" id="criticalCount">0</div>
+          <div class="stat-label">Críticos</div>
+        </div>
+      </div>
+
+      <div class="departments-list">
+        <h4 style="margin-bottom: 16px;">Departamentos</h4>
+        <div id="departmentsList"></div>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <button class="toggle-sidebar-btn" onclick="toggleSidebar()">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <div id="map"></div>
+
+      <div class="legend">
+        <div class="legend-title">Estado de Hospitales</div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #10b981;">🏥</div>
+          <span>Sin problemas</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f59e0b;">🏥</div>
+          <span>1-2 pendientes</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #ef4444;">🏥</div>
+          <span>3+ críticos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog-overlay" id="dialogOverlay" onclick="closeDialog()"></div>
+  <div class="department-dialog" id="departmentDialog">
+    <div class="dialog-header">
+      <h3 class="dialog-title" id="dialogTitle"></h3>
+      <button class="close-dialog" onclick="closeDialog()">×</button>
+    </div>
+    <div class="dialog-content" id="dialogContent"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+    // GeoJSON simplificado de San Luis (coordenadas reales aproximadas)
+
+    const sanLuisGeoJSON = {
+      "type": "FeatureCollection",
+      "features": [{
+          "type": "Feature",
+          "properties": {
+            "departamento": "Capital",
+            "id": "capital"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-66.45, -33.18],
+                [-66.15, -33.18],
+                [-66.15, -33.42],
+                [-66.45, -33.42],
+                [-66.45, -33.18]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Pringles",
+            "id": "pringles"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-66.15, -33.18],
+                [-65.80, -33.18],
+                [-65.80, -33.45],
+                [-66.15, -33.45],
+                [-66.15, -33.18]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Pedernera",
+            "id": "pedernera"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-65.80, -33.45],
+                [-65.30, -33.45],
+                [-65.30, -33.90],
+                [-65.80, -33.90],
+                [-65.80, -33.45]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Junín",
+            "id": "junin"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-65.60, -32.70],
+                [-65.00, -32.70],
+                [-65.00, -33.30],
+                [-65.60, -33.30],
+                [-65.60, -32.70]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Ayacucho",
+            "id": "ayacucho"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-66.8, -31.8], // 1. Noroeste (Longitud Oeste, Latitud menos negativa = Más al Norte)
+                [-66.2, -31.8], // 2. Noreste
+                [-66.2, -33.0], // 3. Sureste
+                [-66.8, -33.0], // 4. Suroeste
+                [-66.8, -31.8] // 5. Cierre
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Belgrano",
+            "id": "belgrano"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-66.80, -33.50],
+                [-66.25, -33.50],
+                [-66.25, -34.05],
+                [-66.80, -34.05],
+                [-66.80, -33.50]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Libertador Gral. San Martín",
+            "id": "libertador"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-66.50, -33.75],
+                [-65.75, -33.75],
+                [-65.75, -34.50],
+                [-66.50, -34.50],
+                [-66.50, -33.75]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Chacabuco",
+            "id": "chacabuco"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-67.10, -34.15],
+                [-66.15, -34.15],
+                [-66.15, -34.90],
+                [-67.10, -34.90],
+                [-67.10, -34.15]
+              ]
+            ]
+          }
+        },
+        {
+          "type": "Feature",
+          "properties": {
+            "departamento": "Coronel Pringles",
+            "id": "coronel-pringles"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-66.45, -32.60],
+                [-65.85, -32.60],
+                [-65.85, -33.18],
+                [-66.45, -33.18],
+                [-66.45, -32.60]
+              ]
+            ]
+          }
+        }
+      ]
+    };
+    const GEOJSON_URL = './mapa_prueba.json' // './sanluis_departamentos_reales.json';
+    // Información de departamentos
+    /*     const departmentsInfo = {
+                'capital': { name: 'Capital', coordinator: 'Dr. Juan Pérez', population: 204186, area: 1072, color: '#3b82f6' },
+                'pringles': { name: 'Pringles', coordinator: 'Dra. María González', population: 3454, area: 5650, color: '#8b5cf6' },
+                'pedernera': { name: 'Pedernera', coordinator: 'Dr. Fernando Castro', population: 115665, area: 7928, color: '#6366f1' },
+                'junin': { name: 'Junín', coordinator: 'Dra. Ana López', population: 17157, area: 6445, color: '#f59e0b' },
+                'ayacucho': { name: 'Ayacucho', coordinator: 'Dr. Roberto Martínez', population: 20562, area: 9936, color: '#10b981' },
+                'belgrano': { name: 'Belgrano', coordinator: 'Dra. Laura Díaz', population: 5048, area: 8013, color: '#14b8a6' },
+                'libertador': { name: 'Libertador Gral. San Martín', coordinator: 'Dra. Patricia Sánchez', population: 53754, area: 14184, color: '#06b6d4' },
+                'chacabuco': { name: 'Chacabuco', coordinator: 'Dr. Miguel Ruiz', population: 7235, area: 16384, color: '#f97316' },
+                'coronel-pringles': { name: 'Coronel Pringles', coordinator: 'Dr. Alberto Gómez', population: 8956, area: 4520, color: '#ec4899' },
+                'dupuy': { name: 'Gober. Dupuy', coordinator: 'Lic. Paula Ríos', population: 14710, area: 49496, color: '#7e22ce' } // ID: 'dupuy'
+    
+            }; */
+
+    const departmentsInfo = {
+      'zona_1': {
+        name: 'Zona 1',
+        coordinator: 'Dr. Juan Pérez',
+        population: 204186,
+        area: 1072,
+        color: '#3b82f6'
+      },
+      'zona_2': {
+        name: 'Zona 2',
+        coordinator: 'Dra. María González',
+        population: 3454,
+        area: 5650,
+        color: '#8b5cf6'
+      },
+      'zona_3': {
+        name: 'Zona 3',
+        coordinator: 'Dr. Fernando Castro',
+        population: 115665,
+        area: 7928,
+        color: '#6366f1'
+      },
+      'zona_4': {
+        name: 'Zona 4',
+        coordinator: 'Dra. Ana López',
+        population: 17157,
+        area: 6445,
+        color: '#f59e0b'
+      },
+      'zona_7': {
+        name: 'Zona 7',
+        coordinator: 'Dr. Roberto Martínez',
+        population: 20562,
+        area: 9936,
+        color: '#10b981'
+      },
+      'APS_vm': {
+        name: 'APS Villa mercedes',
+        coordinator: 'Dra. Laura Díaz',
+        population: 5048,
+        area: 8013,
+        color: '#14b8a6'
+      },
+      'APS_sl': {
+        name: 'APS San Luis',
+        coordinator: 'Dra. Patricia Sánchez',
+        population: 53754,
+        area: 14184,
+        color: '#06b6d4'
+      }
+
+    };
+
+
+    // Datos de hospitales con ubicaciones reales
+    const hospitalsData = [{
+        id: 1,
+        department: 'APS_sl',
+        name: 'Hospital San Luis',
+        type: 'Hospital',
+        maintenanceCount: 2,
+        lat: -33.3069,
+        lng: -66.3377
+      },
+      {
+        id: 2,
+        department: 'APS_sl',
+        name: 'Laboratorio Central',
+        type: 'Laboratorio',
+        maintenanceCount: 0,
+        lat: -33.2850,
+        lng: -66.3300
+      },
+      {
+        id: 3,
+        department: 'APS_sl',
+        name: 'CAP Juana Koslay',
+        type: 'CAPs',
+        maintenanceCount: 5,
+        lat: -33.2700,
+        lng: -66.2900
+      },
+      {
+        id: 4,
+        department: 'APS_sl',
+        name: 'Hospital Privado San Luis',
+        type: 'Hospital',
+        maintenanceCount: 1,
+        lat: -33.3100,
+        lng: -66.3200
+      },
+      {
+        id: 5,
+        department: 'zona_1',
+        name: 'Hospital Villa Mercedes',
+        type: 'Hospital',
+        maintenanceCount: 3,
+        lat: -33.6753,
+        lng: -65.4628
+      },
+      {
+        id: 6,
+        department: 'zona_1',
+        name: 'CAP Villa Mercedes Norte',
+        type: 'CAPs',
+        maintenanceCount: 0,
+        lat: -33.6600,
+        lng: -65.4500
+      },
+      {
+        id: 7,
+        department: 'zona_2',
+        name: 'Hospital Santa Rosa del Conlara',
+        type: 'Hospital',
+        maintenanceCount: 4,
+        lat: -32.3421,
+        lng: -65.2028
+      },
+      {
+        id: 8,
+        department: 'zona_3',
+        name: 'Hospital La Toma',
+        type: 'Hospital',
+        maintenanceCount: 1,
+        lat: -33.0500,
+        lng: -65.6300
+      },
+      {
+        id: 9,
+        department: 'zona_4',
+        name: 'CAP Merlo',
+        type: 'CAPs',
+        maintenanceCount: 2,
+        lat: -32.3400,
+        lng: -65.0200
+      },
+      {
+        id: 10,
+        department: 'zona_7',
+        name: 'Hospital Luján',
+        type: 'Hospital',
+        maintenanceCount: 0,
+        lat: -32.3900,
+        lng: -66.3000
+      },
+      {
+        id: 11,
+        department: 'zona_7',
+        name: 'Hospital Concarán',
+        type: 'Hospital',
+        maintenanceCount: 3,
+        lat: -32.5700,
+        lng: -65.2400
+      },
+      {
+        id: 12,
+        department: 'zona_7',
+        name: 'Hospital Villa Larca',
+        type: 'Hospital',
+        maintenanceCount: 1,
+        lat: -33.7200,
+        lng: -66.6200
+      },
+      {
+        id: 13,
+        department: 'APS_vm',
+        name: 'CAP Nueva Galia',
+        type: 'CAPs',
+        maintenanceCount: 1,
+        lat: -34.7800,
+        lng: -65.3400
+      },
+      {
+        id: 14,
+        department: 'APS_vm',
+        name: 'Hospital Buenes Aires',
+        type: 'Hospital',
+        maintenanceCount: 0,
+        lat: -35.2500,
+        lng: -66.1100
+      }
+
+    ];
+
+    let map, currentView = 'overview';
+    let departmentLayers = {};
+    let hospitalMarkers = [];
+    let currentDepartment = null;
+    let geoJsonLayer = null;
+
+    function initMap() {
+      map = L.map('map').setView([-33.5, -66.0], 8);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(map);
+
+      loadGeoJSON();
+      addHospitalMarkers();
+      updateStats();
+      renderDepartmentsList();
+
+      setTimeout(() => {
+        map.invalidateSize();
+        document.getElementById('loadingOverlay').classList.add('hidden');
+      }, 500);
+    }
+
+    /* function loadGeoJSON() {
+        geoJsonLayer = L.geoJSON(sanLuisGeoJSON, {
+            style: function (feature) {
+                const deptId = feature.properties.id;
+                const info = departmentsInfo[deptId];
+                return {
+                    color: info ? info.color : '#3b82f6',
+                    fillColor: info ? info.color : '#3b82f6',
+                    fillOpacity: 0.2,
+                    weight: 2
+                };
+            },
+            onEachFeature: function (feature, layer) {
+                const deptId = feature.properties.id;
+                const info = departmentsInfo[deptId];
+
+                if (info) {
+                    departmentLayers[deptId] = layer;
+
+                    layer.on('click', () => showDepartmentDialog(deptId));
+                    layer.on('mouseover', function () {
+                        this.setStyle({ fillOpacity: 0.4 });
+                    });
+                    layer.on('mouseout', function () {
+                        this.setStyle({ fillOpacity: currentDepartment === deptId ? 0.3 : 0.2 });
+                    });
+
+                    const center = layer.getBounds().getCenter();
+                    L.marker(center, {
+                        icon: L.divIcon({
+                            className: 'department-label',
+                            html: `<div style="background: rgba(255,255,255,0.95); padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; color: ${info.color}; box-shadow: 0 2px 8px rgba(0,0,0,0.15); white-space: nowrap; border: 2px solid ${info.color};">${info.name}</div>`,
+                            iconSize: [120, 40]
+                        })
+                    }).addTo(map);
+                }
+            }
+        }).addTo(map);
+    } */
+    // Reemplaza esta función
+    function loadGeoJSON() {
+      // ELIMINA: geoJsonLayer = L.geoJSON(sanLuisGeoJSON, { ... })
+      // Y REEMPLAZA POR ESTO:
+
+      fetch(GEOJSON_URL)
+        .then(response => {
+          if (!response.ok) {
+            // Si la ruta es incorrecta (Error 404), verás este error
+            throw new Error(`Fallo en la carga HTTP: ${response.status}. ¿Está el archivo sanluis_departamentos_reales.json en la carpeta correcta?`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          // Ahora 'data' contiene el GeoJSON REAL
+          geoJsonLayer = L.geoJSON(data, {
+            style: function(feature) {
+              // El resto de tu lógica de estilo funciona igual
+              const deptId = feature.properties.id;
+              const info = departmentsInfo[deptId];
+              return {
+                color: info ? info.color : '#3b82f6',
+                fillColor: info ? info.color : '#3b82f6',
+                fillOpacity: 0.2,
+                weight: 2
+              };
+            },
+            onEachFeature: function(feature, layer) {
+              // El resto de tu lógica de interactividad también funciona
+              const deptId = feature.properties.id;
+              const info = departmentsInfo[deptId];
+
+              if (info) {
+                departmentLayers[deptId] = layer;
+
+                layer.on('click', () => showDepartmentDialog(deptId));
+                layer.on('mouseover', function() {
+                  this.setStyle({
+                    fillOpacity: 0.4
+                  });
+                });
+                layer.on('mouseout', function() {
+                  this.setStyle({
+                    fillOpacity: currentDepartment === deptId ? 0.3 : 0.2
+                  });
+                });
+
+                const center = layer.getBounds().getCenter();
+                L.marker(center, {
+                  icon: L.divIcon({
+                    className: 'department-label',
+                    html: `<div style="background: rgba(255,255,255,0.95); padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; color: ${info.color}; box-shadow: 0 2px 8px rgba(0,0,0,0.15); white-space: nowrap; border: 2px solid ${info.color};">${info.name}</div>`,
+                    iconSize: [120, 40]
+                  })
+                }).addTo(map);
+              }
+            }
+          }).addTo(map);
+        })
+        .catch(error => {
+          console.error('Error al cargar el GeoJSON REAL de San Luis:', error);
+        });
+    }
+
+    function addHospitalMarkers() {
+      hospitalsData.forEach(hospital => {
+        const icon = createHospitalIcon(hospital.type, hospital.maintenanceCount);
+        const marker = L.marker([hospital.lat, hospital.lng], {
+          icon
+        }).addTo(map);
+
+        const deptInfo = departmentsInfo[hospital.department];
+        const statusInfo = getStatusInfo(hospital.maintenanceCount);
+
+        marker.bindPopup(`
+                    <div class="custom-popup">
+                        <h4>${hospital.name}</h4>
+                        <p><strong>Tipo:</strong> ${hospital.type}</p>
+                        <p><strong>Departamento:</strong> ${deptInfo.name}</p>
+                        <p><strong>Coordinador:</strong> ${deptInfo.coordinator}</p>
+                        <p><strong>Estado:</strong> <span style="color: ${statusInfo.color}; font-weight: bold;">${statusInfo.text}</span></p>
+                        <p><small>${hospital.maintenanceCount} mantenimiento(s) pendiente(s)</small></p>
+                    </div>
+                `);
+
+        hospitalMarkers.push({
+          marker,
+          hospital
+        });
+      });
+    }
+
+    function createHospitalIcon(type, maintenanceCount) {
+      const statusInfo = getStatusInfo(maintenanceCount);
+      const icon = type === 'Hospital' ? '🏥' : type === 'CAPs' ? '🚑' : '🧪';
+
+      return L.divIcon({
+        html: `<div style="width: 40px; height: 40px; background: ${statusInfo.color}; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 3px solid white; box-shadow: 0 3px 10px rgba(0,0,0,0.3); cursor: pointer;">${icon}</div>`,
+        className: 'custom-marker',
+        iconSize: [40, 40],
+        iconAnchor: [20, 40],
+        popupAnchor: [0, -35]
+      });
+    }
+
+    function getStatusInfo(count) {
+      if (count === 0) return {
+        color: '#10b981',
+        text: 'Sin problemas',
+        status: 'ok'
+      };
+      if (count < 3) return {
+        color: '#f59e0b',
+        text: 'Pendiente',
+        status: 'pending'
+      };
+      return {
+        color: '#ef4444',
+        text: 'Crítico',
+        status: 'critical'
+      };
+    }
+
+    function showDepartmentDialog(deptId) {
+      const dept = departmentsInfo[deptId];
+      const hospitals = hospitalsData.filter(h => h.department === deptId);
+
+      let avgStatus = 0;
+      hospitals.forEach(h => avgStatus += h.maintenanceCount);
+      avgStatus = hospitals.length > 0 ? (avgStatus / hospitals.length).toFixed(1) : 0;
+
+      const statusCounts = {
+        ok: hospitals.filter(h => h.maintenanceCount === 0).length,
+        pending: hospitals.filter(h => h.maintenanceCount > 0 && h.maintenanceCount < 3).length,
+        critical: hospitals.filter(h => h.maintenanceCount >= 3).length
+      };
+
+      document.getElementById('dialogTitle').textContent = dept.name;
+      document.getElementById('dialogContent').innerHTML = `
+                <div class="info-row">
+                    <span class="info-label">Población</span>
+                    <span class="info-value">${dept.population.toLocaleString()} habitantes</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Área</span>
+                    <span class="info-value">${dept.area.toLocaleString()} km²</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Total Hospitales</span>
+                    <span class="info-value">${hospitals.length}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Sin problemas</span>
+                    <span class="info-value" style="color: var(--color-success);">${statusCounts.ok}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Pendientes</span>
+                    <span class="info-value" style="color: var(--color-warning);">${statusCounts.pending}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Críticos</span>
+                    <span class="info-value" style="color: var(--color-danger);">${statusCounts.critical}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Estado Promedio</span>
+                    <span class="info-value">${avgStatus} mantenimientos</span>
+                </div>
+                <div class="coordinator-info">
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Coordinador del Área</div>
+                    <div class="coordinator-name">${dept.coordinator}</div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="zoomToDepartment('${deptId}')">
+                    <span class="material-symbols-outlined">zoom_in</span>
+                    Ver Hospitales del Departamento
+                </button>
+            `;
+
+      document.getElementById('dialogOverlay').classList.add('active');
+      document.getElementById('departmentDialog').classList.add('active');
+    }
+
+    function closeDialog() {
+      document.getElementById('dialogOverlay').classList.remove('active');
+      document.getElementById('departmentDialog').classList.remove('active');
+    }
+
+    function zoomToDepartment(deptId) {
+      closeDialog();
+      currentDepartment = deptId;
+      currentView = 'department';
+
+      const layer = departmentLayers[deptId];
+      map.fitBounds(layer.getBounds(), {
+        padding: [50, 50]
+      });
+
+      Object.keys(departmentLayers).forEach(id => {
+        if (id !== deptId) {
+          departmentLayers[id].setStyle({
+            fillOpacity: 0.05,
+            opacity: 0.3
+          });
+        } else {
+          departmentLayers[id].setStyle({
+            fillOpacity: 0.3,
+            weight: 3
+          });
+        }
+      });
+
+      hospitalMarkers.forEach(({
+        marker,
+        hospital
+      }) => {
+        if (hospital.department !== deptId) {
+          map.removeLayer(marker);
+        } else {
+          if (!map.hasLayer(marker)) {
+            marker.addTo(map);
+          }
+        }
+      });
+
+      updateDepartmentsList();
+      updateStats();
+    }
+
+    function resetView() {
+      currentDepartment = null;
+      currentView = 'overview';
+
+      map.setView([-33.5, -66.0], 8);
+
+      Object.keys(departmentLayers).forEach(id => {
+        departmentLayers[id].setStyle({
+          fillOpacity: 0.2,
+          opacity: 1,
+          weight: 2
+        });
+      });
+
+      applyFilters();
+      updateDepartmentsList();
+    }
+
+    function renderDepartmentsList() {
+      const container = document.getElementById('departmentsList');
+      container.innerHTML = '';
+
+      Object.keys(departmentsInfo).forEach(deptId => {
+        const dept = departmentsInfo[deptId];
+        const hospitals = hospitalsData.filter(h => h.department === deptId);
+
+        const div = document.createElement('div');
+        div.className = 'department-item';
+        if (currentDepartment === deptId) div.classList.add('active');
+
+        div.innerHTML = `
+                    <div class="department-name">
+                        <span>${dept.name}</span>
+                        <span style="background: ${dept.color}; width: 20px; height: 20px; border-radius: 4px; display: inline-block;"></span>
+                    </div>
+                    <div class="department-stats">
+                        <span>🏥 ${hospitals.length}</span>
+                        <span>👥 ${(dept.population / 1000).toFixed(0)}k</span>
+                    </div>
+                `;
+
+        div.onclick = () => showDepartmentDialog(deptId);
+        container.appendChild(div);
+      });
+    }
+
+    function updateDepartmentsList() {
+      renderDepartmentsList();
+    }
+
+    function updateStats() {
+      const statusFilter = document.getElementById('statusFilter').value;
+      const typeFilter = document.getElementById('typeFilter').value;
+
+      let filtered = hospitalsData;
+
+      if (statusFilter !== 'all') {
+        filtered = filtered.filter(h => {
+          const status = getStatusInfo(h.maintenanceCount).status;
+          return status === statusFilter;
+        });
+      }
+
+      if (typeFilter !== 'all') {
+        filtered = filtered.filter(h => h.type === typeFilter);
+      }
+
+      if (currentDepartment) {
+        filtered = filtered.filter(h => h.department === currentDepartment);
+      }
+
+      const ok = filtered.filter(h => h.maintenanceCount === 0).length;
+      const pending = filtered.filter(h => h.maintenanceCount > 0 && h.maintenanceCount < 3).length;
+      const critical = filtered.filter(h => h.maintenanceCount >= 3).length;
+
+      document.getElementById('totalHospitals').textContent = filtered.length;
+      document.getElementById('okCount').textContent = ok;
+      document.getElementById('pendingCount').textContent = pending;
+      document.getElementById('criticalCount').textContent = critical;
+    }
+
+    function applyFilters() {
+      const statusFilter = document.getElementById('statusFilter').value;
+      const typeFilter = document.getElementById('typeFilter').value;
+
+      hospitalMarkers.forEach(({
+        marker,
+        hospital
+      }) => {
+        let show = true;
+
+        if (currentDepartment && hospital.department !== currentDepartment) {
+          show = false;
+        }
+
+        if (statusFilter !== 'all') {
+          const status = getStatusInfo(hospital.maintenanceCount).status;
+          if (status !== statusFilter) show = false;
+        }
+
+        if (typeFilter !== 'all') {
+          if (hospital.type !== typeFilter) show = false;
+        }
+
+        if (show) {
+          if (!map.hasLayer(marker)) marker.addTo(map);
+        } else {
+          map.removeLayer(marker);
+        }
+      });
+
+      updateStats();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+
+    document.getElementById('darkModeToggle').addEventListener('change', (e) => {
+      document.body.classList.toggle('dark-mode', e.target.checked);
+    });
+
+    document.getElementById('statusFilter').addEventListener('change', applyFilters);
+    document.getElementById('typeFilter').addEventListener('change', applyFilters);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof L !== 'undefined') {
+        initMap();
+      } else {
+        setTimeout(() => {
+          if (typeof L !== 'undefined') initMap();
+        }, 500);
+      }
+    });
+  </script>

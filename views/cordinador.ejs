@@ -1,0 +1,1908 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --color-primary: #2563eb;
+        --color-success: #10b981;
+        --color-warning: #f59e0b;
+        --color-danger: #ef4444;
+        --color-info: #06b6d4;
+        --color-background: #f8fafc;
+        --color-card: #ffffff;
+        --color-text: #0f172a;
+        --color-text-light: #64748b;
+        --color-border: #e2e8f0;
+    }
+
+    body.dark-mode {
+        --color-background: #0f172a;
+        --color-card: #1e293b;
+        --color-text: #f1f5f9;
+        --color-text-light: #cbd5e1;
+        --color-border: #334155;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--color-background);
+        color: var(--color-text);
+        transition: all 0.3s ease;
+    }
+
+    .header {
+        background: var(--color-card);
+        padding: 20px 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .header-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-primary);
+    }
+
+    .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 16px;
+        background: var(--color-background);
+        border-radius: 8px;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+    }
+
+    .user-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .user-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .user-role {
+        font-size: 0.8rem;
+        color: var(--color-text-light);
+    }
+
+    .header-controls {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+    }
+
+    .btn-primary {
+        background: var(--color-primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #1e40af;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-success {
+        background: var(--color-success);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #059669;
+    }
+
+    .btn-danger {
+        background: var(--color-danger);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background: #dc2626;
+    }
+
+    .btn-warning {
+        background: var(--color-warning);
+        color: white;
+    }
+
+    .btn-warning:hover {
+        background: #d97706;
+    }
+
+    .btn-secondary {
+        background: var(--color-card);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+        background: var(--color-background);
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+
+    .container {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 24px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    .stat-card {
+        background: var(--color-card);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid var(--color-primary);
+        transition: transform 0.2s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .stat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 12px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-text);
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: var(--color-text-light);
+    }
+
+    .controls-bar {
+        background: var(--color-card);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        max-width: 400px;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 10px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-background);
+        color: var(--color-text);
+        font-size: 0.95rem;
+    }
+
+    .filter-group {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .filter-group select {
+        padding: 10px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-background);
+        color: var(--color-text);
+        cursor: pointer;
+    }
+
+    .requests-grid {
+        display: grid;
+        gap: 20px;
+    }
+
+    .request-card {
+        background: var(--color-card);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid var(--color-primary);
+        transition: all 0.2s;
+    }
+
+    .request-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .request-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 16px;
+    }
+
+    .request-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .request-id {
+        font-size: 0.85rem;
+        color: var(--color-text-light);
+    }
+
+    .request-body {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .request-detail {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .request-detail .material-symbols-outlined {
+        color: var(--color-text-light);
+        font-size: 1.2rem;
+    }
+
+    .request-detail-text {
+        flex: 1;
+    }
+
+    .request-detail-label {
+        font-size: 0.75rem;
+        color: var(--color-text-light);
+    }
+
+    .request-detail-value {
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    .request-description {
+        background: var(--color-background);
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .request-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-border);
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .badge-pendiente {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge-aprobada {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .badge-en-proceso {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .badge-completada {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-rechazada {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    body.dark-mode .badge-pendiente {
+        background: #92400e;
+        color: #fef3c7;
+    }
+
+    body.dark-mode .badge-aprobada {
+        background: #1e40af;
+        color: #dbeafe;
+    }
+
+    body.dark-mode .badge-en-proceso {
+        background: #3730a3;
+        color: #e0e7ff;
+    }
+
+    body.dark-mode .badge-completada {
+        background: #065f46;
+        color: #d1fae5;
+    }
+
+    body.dark-mode .badge-rechazada {
+        background: #991b1b;
+        color: #fee2e2;
+    }
+
+    .priority-badge {
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .priority-baja {
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .priority-media {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .priority-alta {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .priority-urgente {
+        background: #991b1b;
+        color: white;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .modal-overlay.active {
+        display: flex;
+    }
+
+    .modal {
+        background: var(--color-card);
+        border-radius: 12px;
+        width: 90%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        animation: slideIn 0.3s ease;
+        margin: auto;
+    }
+
+    .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: var(--color-card);
+        z-index: 10;
+    }
+
+    .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .close-modal {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--color-text-light);
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--color-text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background: var(--color-background);
+        color: var(--color-text);
+        font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .modal-footer {
+        padding: 24px;
+        border-top: 1px solid var(--color-border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        position: sticky;
+        bottom: 0;
+        background: var(--color-card);
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider-switch {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--color-border);
+        transition: .3s;
+        border-radius: 24px;
+    }
+
+    .slider-switch:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .3s;
+        border-radius: 50%;
+    }
+
+    input:checked+.slider-switch {
+        background-color: var(--color-primary);
+    }
+
+    input:checked+.slider-switch:before {
+        transform: translateX(26px);
+    }
+
+    .info-section {
+        background: var(--color-background);
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .info-section h4 {
+        color: var(--color-primary);
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline-item {
+        position: relative;
+        padding-bottom: 24px;
+    }
+
+    .timeline-item:before {
+        content: '';
+        position: absolute;
+        left: -22px;
+        top: 8px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        border: 3px solid var(--color-card);
+        box-shadow: 0 0 0 3px var(--color-border);
+    }
+
+    .timeline-item:after {
+        content: '';
+        position: absolute;
+        left: -17px;
+        top: 20px;
+        width: 2px;
+        height: calc(100% - 8px);
+        background: var(--color-border);
+    }
+
+    .timeline-item:last-child:after {
+        display: none;
+    }
+
+    .timeline-content {
+        background: var(--color-background);
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .timeline-date {
+        font-size: 0.8rem;
+        color: var(--color-text-light);
+        margin-bottom: 4px;
+    }
+
+    .timeline-text {
+        font-size: 0.9rem;
+    }
+
+    .timeline-user {
+        font-size: 0.85rem;
+        color: var(--color-primary);
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--color-text-light);
+    }
+
+    .empty-state .material-symbols-outlined {
+        font-size: 4rem;
+        margin-bottom: 16px;
+        opacity: 0.5;
+    }
+
+    .alert {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .alert-warning {
+        background: rgba(245, 158, 11, 0.1);
+        border: 1px solid var(--color-warning);
+        color: var(--color-warning);
+    }
+
+    .alert-info {
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid var(--color-info);
+        color: var(--color-info);
+    }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .request-body {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .controls-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-box {
+            max-width: 100%;
+        }
+    }
+</style>
+
+
+
+
+
+<div class="header" style="display: block;">
+    <!-- <div class="header-left">
+            <div class="header-title">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
+                Panel del Coordinador
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">CR</div>
+                <div class="user-details">
+                    <div class="user-name">Carlos Rodríguez</div>
+                    <div class="user-role">Coordinador de Área - Zona 1</div>
+                </div>
+            </div>
+        </div>
+        <div class="header-controls">
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider-switch"></span>
+            </label>
+            <a href="/dashboard" class="btn btn-secondary">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Volver
+            </a>
+        </div> -->
+    <div class="stats-grid">
+        <div class="stat-card" style="border-left-color: var(--color-warning);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="pendientes">0</div>
+                    <div class="stat-label">Pendientes de Aprobar</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--color-warning);">
+                    <span class="material-symbols-outlined">pending</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: var(--color-info);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="aprobadas">0</div>
+                    <div class="stat-label">Aprobadas</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(6, 182, 212, 0.1); color: var(--color-info);">
+                    <span class="material-symbols-outlined">task_alt</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: var(--color-primary);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="enProceso">0</div>
+                    <div class="stat-label">En Proceso</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(37, 99, 235, 0.1); color: var(--color-primary);">
+                    <span class="material-symbols-outlined">construction</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-left-color: var(--color-success);">
+            <div class="stat-header">
+                <div>
+                    <div class="stat-value" id="completadas">0</div>
+                    <div class="stat-label">Completadas</div>
+                </div>
+                <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--color-success);">
+                    <span class="material-symbols-outlined">check_circle</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Stats -->
+
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="search-box">
+            <span class="material-symbols-outlined" style="color: var(--color-text-light);">search</span>
+            <input type="text" id="searchInput" placeholder="Buscar por ID, equipo, solicitante...">
+        </div>
+        <div class="filter-group">
+            <select id="estadoFilter">
+                <option value="all">Todos los estados</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="aprobada">Aprobada</option>
+                <option value="en-proceso">En Proceso</option>
+                <option value="completada">Completada</option>
+                <option value="rechazada">Rechazada</option>
+            </select>
+            <select id="prioridadFilter">
+                <option value="all">Todas las prioridades</option>
+                <option value="urgente">Urgente</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Requests Grid -->
+    <div id="requestsGrid" class="requests-grid"></div>
+</div>
+
+<!-- Modal Aprobar/Asignar -->
+<div class="modal-overlay" id="aprobarModal" onclick="closeAprobarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title">Aprobar y Asignar Técnico</h3>
+            <button class="close-modal" onclick="closeAprobarModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="aprobarSolicitudId">
+
+            <div class="info-section" id="solicitudInfo"></div>
+
+            <form id="aprobarForm">
+                <div class="form-group">
+                    <label>Técnico Asignado *</label>
+                    <select id="tecnicoAsignado" required>
+                        <option value="">Seleccione un técnico</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha de Visita Programada *</label>
+                        <input type="date" id="fechaVisita" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hora Aproximada</label>
+                        <input type="time" id="horaVisita">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Observaciones para el Técnico</label>
+                    <textarea id="observacionesTecnico"
+                        placeholder="Instrucciones especiales, materiales necesarios, etc..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeAprobarModal()">Cancelar</button>
+            <button class="btn btn-success" onclick="confirmarAprobacion()">
+                <span class="material-symbols-outlined">check_circle</span>
+                Aprobar y Asignar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Rechazar -->
+<div class="modal-overlay" id="rechazarModal" onclick="closeRechazarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title">Rechazar Solicitud</h3>
+            <button class="close-modal" onclick="closeRechazarModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="rechazarSolicitudId">
+
+            <div class="alert alert-warning">
+                <span class="material-symbols-outlined">warning</span>
+                <span>Esta acción notificará al solicitante sobre el rechazo.</span>
+            </div>
+
+            <form id="rechazarForm">
+                <div class="form-group">
+                    <label>Motivo del Rechazo *</label>
+                    <textarea id="motivoRechazo" required
+                        placeholder="Explique por qué se rechaza esta solicitud..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeRechazarModal()">Cancelar</button>
+            <button class="btn btn-danger" onclick="confirmarRechazo()">
+                <span class="material-symbols-outlined">cancel</span>
+                Rechazar Solicitud
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar/Modificar -->
+<div class="modal-overlay" id="editarModal" onclick="closeEditarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title">Editar Solicitud</h3>
+            <button class="close-modal" onclick="closeEditarModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editarSolicitudId">
+
+            <div class="alert alert-info">
+                <span class="material-symbols-outlined">info</span>
+                <span>Los cambios quedarán registrados en el historial.</span>
+            </div>
+
+            <form id="editarForm">
+                <div class="form-group">
+                    <label>Título *</label>
+                    <input type="text" id="editTitulo" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción *</label>
+                    <textarea id="editDescripcion" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prioridad *</label>
+                        <select id="editPrioridad" required>
+                            <option value="baja">Baja</option>
+                            <option value="media">Media</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Estado *</label>
+                        <select id="editEstado" required>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="aprobada">Aprobada</option>
+                            <option value="en-proceso">En Proceso</option>
+                            <option value="completada">Completada</option>
+                            <option value="rechazada">Rechazada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" id="tecnicoGroup" style="display: none;">
+                    <label>Técnico Asignado</label>
+                    <select id="editTecnico">
+                        <option value="">Sin asignar</option>
+                    </select>
+                </div>
+
+                <div class="form-row" id="fechasGroup" style="display: none;">
+                    <div class="form-group">
+                        <label>Fecha de Visita</label>
+                        <input type="date" id="editFechaVisita">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <input type="time" id="editHoraVisita">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Motivo de la Modificación *</label>
+                    <textarea id="motivoModificacion" required
+                        placeholder="Explique por qué se modifica esta solicitud..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeEditarModal()">Cancelar</button>
+            <button class="btn btn-warning" onclick="confirmarEdicion()">
+                <span class="material-symbols-outlined">save</span>
+                Guardar Cambios
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Reprogramar -->
+<div class="modal-overlay" id="reprogramarModal" onclick="closeReprogramarModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title">Reprogramar Visita</h3>
+            <button class="close-modal" onclick="closeReprogramarModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="reprogramarSolicitudId">
+
+            <div class="info-section" id="reprogramarInfo"></div>
+
+            <form id="reprogramarForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nueva Fecha de Visita *</label>
+                        <input type="date" id="nuevaFechaVisita" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nueva Hora</label>
+                        <input type="time" id="nuevaHoraVisita">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Motivo de la Reprogramación *</label>
+                    <textarea id="motivoReprogramacion" required
+                        placeholder="Explique el motivo del cambio de fecha..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeReprogramarModal()">Cancelar</button>
+            <button class="btn btn-warning" onclick="confirmarReprogramacion()">
+                <span class="material-symbols-outlined">event</span>
+                Reprogramar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Detalle -->
+<div class="modal-overlay" id="detalleModal" onclick="closeDetalleModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 class="modal-title" id="detalleModalTitle">Detalle de la Solicitud</h3>
+            <button class="close-modal" onclick="closeDetalleModal()">×</button>
+        </div>
+        <div class="modal-body" id="detalleContent"></div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeDetalleModal()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    /*  const equipos = [
+         { id: 1, nombre: 'Tomógrafo Computarizado', codigo: 'TOM-2024-001', hospital: 'Hospital San Luis', area: 'Radiología' },
+         { id: 2, nombre: 'Resonador Magnético', codigo: 'RES-2023-005', hospital: 'Hospital San Luis', area: 'Radiología' },
+         { id: 3, nombre: 'Electrocardiografo', codigo: 'ECG-2019-012', hospital: 'Hospital San Luis', area: 'Cardiología' },
+         { id: 4, nombre: 'Rayos X Digital', codigo: 'RX-2022-008', hospital: 'Hospital Villa Mercedes', area: 'Radiología' },
+         { id: 5, nombre: 'Desfibrilador Automático', codigo: 'DEF-2021-003', hospital: 'CAP Juana Koslay', area: 'Emergencias' },
+         { id: 6, nombre: 'Ecógrafo', codigo: 'ECO-2020-015', hospital: 'Hospital Merlo', area: 'Diagnóstico por Imágenes' },
+         { id: 7, nombre: 'Analizador Bioquímico', codigo: 'ANB-2023-007', hospital: 'Laboratorio Central', area: 'Laboratorio' }
+     ];
+ 
+     const tecnicos = [
+         { id: 1, nombre: 'Juan Díaz', especialidad: 'Equipos de Diagnóstico por Imágenes' },
+         { id: 2, nombre: 'María González', especialidad: 'Equipos de Laboratorio' },
+         { id: 3, nombre: 'Pedro Ramírez', especialidad: 'Equipos Médicos Generales' },
+         { id: 4, nombre: 'Ana Martínez', especialidad: 'Equipos Electrónicos' }
+     ];
+ 
+     let solicitudes = [
+         {
+             id: 1,
+             equipo_id: 1,
+             titulo: 'Tomógrafo no enciende',
+             descripcion: 'El equipo no responde al presionar el botón de encendido. Se escucha un pitido intermitente.',
+             prioridad: 'alta',
+             estado: 'pendiente',
+             area: 'Radiología',
+             solicitante: 'Dr. María Pérez',
+             fechaSolicitud: '2024-10-24',
+             observaciones: 'Equipo crítico, muchos pacientes en espera',
+             fechaCreacion: '2024-10-24T10:30',
+             historial: [
+                 { fecha: '2024-10-24 10:30', usuario: 'Dr. María Pérez', accion: 'Solicitud creada' }
+             ]
+         },
+         {
+             id: 2,
+             equipo_id: 3,
+             titulo: 'Falla en lectura de derivaciones',
+             descripcion: 'El electrocardiografo no lee correctamente las derivaciones V4 y V5. Cable de electrodos aparentemente dañado.',
+             prioridad: 'media',
+             estado: 'en-proceso',
+             area: 'Cardiología',
+             solicitante: 'Dr. María Pérez',
+             fechaSolicitud: '2024-10-20',
+             observaciones: '',
+             fechaCreacion: '2024-10-20T14:15',
+             tecnico_id: 1,
+             fechaAprobacion: '2024-10-21',
+             fechaVisita: '2024-10-26',
+             horaVisita: '08:30',
+             historial: [
+                 { fecha: '2024-10-20 14:15', usuario: 'Dr. María Pérez', accion: 'Solicitud creada' },
+                 { fecha: '2024-10-21 09:00', usuario: 'Carlos Rodríguez (Coordinador)', accion: 'Solicitud aprobada y asignada a Juan Díaz' },
+                 { fecha: '2024-10-26 08:30', usuario: 'Juan Díaz (Técnico)', accion: 'Trabajo iniciado' }
+             ]
+         },
+         {
+             id: 3,
+             equipo_id: 2,
+             titulo: 'Resonador requiere actualización',
+             descripcion: 'El software del resonador está desactualizado y no permite utilizar los nuevos protocolos de imagen.',
+             prioridad: 'baja',
+             estado: 'aprobada',
+             area: 'Radiología',
+             solicitante: 'Dr. María Pérez',
+             fechaSolicitud: '2024-10-27',
+             observaciones: 'No es urgente pero necesario para mejorar calidad de imágenes',
+             fechaCreacion: '2024-10-27T09:00',
+             tecnico_id: 1,
+             fechaAprobacion: '2024-10-27',
+             fechaVisita: '2024-11-02',
+             horaVisita: '14:00',
+             historial: [
+                 { fecha: '2024-10-27 09:00', usuario: 'Dr. María Pérez', accion: 'Solicitud creada' },
+                 { fecha: '2024-10-27 10:30', usuario: 'Carlos Rodríguez (Coordinador)', accion: 'Solicitud aprobada y asignada a Juan Díaz para el 02/11/2024' }
+             ]
+         },
+         {
+             id: 4,
+             equipo_id: 5,
+             titulo: 'Desfibrilador no carga',
+             descripcion: 'El desfibrilador no mantiene la carga de la batería. Se descarga completamente en menos de 1 hora.',
+             prioridad: 'urgente',
+             estado: 'completada',
+             area: 'Emergencias',
+             solicitante: 'Enf. Roberto López',
+             fechaSolicitud: '2024-10-18',
+             observaciones: 'Equipo de emergencia crítico',
+             fechaCreacion: '2024-10-18T16:00',
+             tecnico_id: 3,
+             fechaAprobacion: '2024-10-18',
+             fechaVisita: '2024-10-19',
+             horaVisita: '08:00',
+             fechaCompletada: '2024-10-19',
+             historial: [
+                 { fecha: '2024-10-18 16:00', usuario: 'Enf. Roberto López', accion: 'Solicitud creada' },
+                 { fecha: '2024-10-18 16:15', usuario: 'Carlos Rodríguez (Coordinador)', accion: 'Solicitud aprobada urgente y asignada a Pedro Ramírez' },
+                 { fecha: '2024-10-19 08:00', usuario: 'Pedro Ramírez (Técnico)', accion: 'Trabajo iniciado' },
+                 { fecha: '2024-10-19 11:30', usuario: 'Pedro Ramírez (Técnico)', accion: 'Trabajo completado - Batería reemplazada' }
+             ]
+         }
+     ];
+  */
+    // --- 1. ENTIDAD EQUIPOS (Más diversa) ---
+    const equipos = [
+        // Equipos Médicos (Originales)
+        { id: 1, nombre: 'Tomógrafo Computarizado', codigo: 'TOM-2024-001', hospital: 'Hospital San Luis', area: 'Radiología', tipo: 'Médico' },
+        { id: 2, nombre: 'Resonador Magnético', codigo: 'RES-2023-005', hospital: 'Hospital San Luis', area: 'Radiología', tipo: 'Médico' },
+        { id: 3, nombre: 'Electrocardiografo', codigo: 'ECG-2019-012', hospital: 'Hospital San Luis', area: 'Cardiología', tipo: 'Médico' },
+        { id: 4, nombre: 'Desfibrilador Automático', codigo: 'DEF-2021-003', hospital: 'CAP Juana Koslay', area: 'Emergencias', tipo: 'Médico' },
+
+        // Equipos de Climatización
+        { id: 5, nombre: 'Unidad Central de Aire Acondicionado', codigo: 'AC-2022-010', hospital: 'Hospital San Luis', area: 'Azotea/Mecánica', tipo: 'Climatización' },
+        { id: 6, nombre: 'Caldera a Gas', codigo: 'CAL-2021-003', hospital: 'Hospital Villa Mercedes', area: 'Sótano/Térmica', tipo: 'Infraestructura' },
+
+        // Equipos de Informática
+        { id: 7, nombre: 'Servidor Principal de Aplicaciones', codigo: 'SRV-2023-002', hospital: 'Data Center Central', area: 'Sistemas', tipo: 'Informática' },
+        { id: 8, nombre: 'Desktop Estación de Enfermería', codigo: 'PC-2024-055', hospital: 'Hospital San Luis', area: 'Enfermería', tipo: 'Informática' },
+
+        // Otro Equipo de Infraestructura
+        { id: 9, nombre: 'Sistema de Bombeo de Agua', codigo: 'BOM-2020-007', hospital: 'Hospital Merlo', area: 'Servicios Generales', tipo: 'Infraestructura' }
+    ];
+
+    // --- 2. ENTIDAD TÉCNICOS (Especialidades ajustadas) ---
+    const tecnicos = [
+        { id: 1, nombre: 'Juan Díaz', especialidad: 'Diagnóstico e Imágenes', contacto: 'juan.diaz@tec.com' },
+        { id: 2, nombre: 'María González', especialidad: 'HVAC y Sistemas Térmicos', contacto: 'm.gonzalez@tec.com' },
+        { id: 3, nombre: 'Pedro Ramírez', especialidad: 'Electrónica y Equipos Generales', contacto: 'p.ramirez@tec.com' },
+        { id: 4, nombre: 'Ana Martínez', especialidad: 'Redes y Hardware de PC/Servidores', contacto: 'a.martinez@tec.com' }
+    ];
+
+    let solicitudes = [
+        // Solicitudes originales (IDs 1 a 4) - Se mantienen para contexto
+        {
+            id: 1, equipo_id: 1, 
+            titulo: 'Tomógrafo no enciende', 
+            descripcion: 'El equipo no responde al presionar el botón de encendido. Se escucha un pitido intermitente.',
+            prioridad: 'alta', 
+            estado: 'pendiente', 
+            area: 'Radiología', 
+            solicitante: 'Dr. María Pérez', 
+            fechaSolicitud: '2024-10-24', 
+            observaciones: 'Equipo crítico, muchos pacientes en espera',
+            fechaCreacion: '2024-10-24T10:30', historial: [{ fecha: '2024-10-24 10:30', usuario: 'Dr. María Pérez', accion: 'Solicitud creada' }]
+        },
+        {
+            id: 2, equipo_id: 3, 
+            titulo: 'Falla en lectura de derivaciones', 
+            descripcion: 'El electrocardiografo no lee correctamente las derivaciones V4 y V5. Cable de electrodos aparentemente dañado.',
+            prioridad: 'media', estado: 'en-proceso', area: 'Cardiología', solicitante: 'Dr. María Pérez', fechaSolicitud: '2024-10-20', observaciones: '',
+            fechaCreacion: '2024-10-20T14:15', tecnico_id: 1, fechaAprobacion: '2024-10-21', fechaVisita: '2024-10-26', horaVisita: '08:30',
+            historial: [
+                { fecha: '2024-10-20 14:15', usuario: 'Dr. María Pérez', accion: 'Solicitud creada' },
+                { fecha: '2024-10-21 09:00', usuario: 'Carlos Rodríguez (Coordinador)', accion: 'Solicitud aprobada y asignada a Juan Díaz' },
+                { fecha: '2024-10-26 08:30', usuario: 'Juan Díaz (Técnico)', accion: 'Trabajo iniciado' }
+            ]
+        },
+        {
+            id: 3, equipo_id: 2, titulo: 'Resonador requiere actualización', descripcion: 'El software del resonador está desactualizado y no permite utilizar los nuevos protocolos de imagen.',
+            prioridad: 'baja', estado: 'aprobada', area: 'Radiología', solicitante: 'Dr. María Pérez', fechaSolicitud: '2024-10-27', observaciones: 'No es urgente pero necesario para mejorar calidad de imágenes',
+            fechaCreacion: '2024-10-27T09:00', tecnico_id: 1, fechaAprobacion: '2024-10-27', fechaVisita: '2024-11-02', horaVisita: '14:00',
+            historial: [
+                { fecha: '2024-10-27 09:00', usuario: 'Dr. María Pérez', accion: 'Solicitud creada' },
+                { fecha: '2024-10-27 10:30', usuario: 'Carlos Rodríguez (Coordinador)', accion: 'Solicitud aprobada y asignada a Juan Díaz para el 02/11/2024' }
+            ]
+        },
+        {
+            id: 4, equipo_id: 4, titulo: 'Desfibrilador no carga', descripcion: 'El desfibrilador no mantiene la carga de la batería. Se descarga completamente en menos de 1 hora.',
+            prioridad: 'urgente', estado: 'completada', area: 'Emergencias', solicitante: 'Enf. Roberto López', fechaSolicitud: '2024-10-18', observaciones: 'Equipo de emergencia crítico',
+            fechaCreacion: '2024-10-18T16:00', tecnico_id: 3, fechaAprobacion: '2024-10-18', fechaVisita: '2024-10-19', horaVisita: '08:00', fechaCompletada: '2024-10-19',
+            historial: [
+                { fecha: '2024-10-18 16:00', usuario: 'Enf. Roberto López', accion: 'Solicitud creada' },
+                { fecha: '2024-10-18 16:15', usuario: 'Carlos Rodríguez (Coordinador)', accion: 'Solicitud aprobada urgente y asignada a Pedro Ramírez' },
+                { fecha: '2024-10-19 08:00', usuario: 'Pedro Ramírez (Técnico)', accion: 'Trabajo iniciado' },
+                { fecha: '2024-10-19 11:30', usuario: 'Pedro Ramírez (Técnico)', accion: 'Trabajo completado - Batería reemplazada' }
+            ]
+        },
+
+        // --- Nuevas Solicitudes con Equipos de Infraestructura, Informática y Climatización ---
+
+        // 5. Solicitud de Informática (Servidor)
+        {
+            id: 5, equipo_id: 7, titulo: 'Fallo de disco duro en Servidor', descripcion: 'El sistema reporta fallo en el disco secundario (RAID 1). Necesita reemplazo inmediato.',
+            prioridad: 'urgente', estado: 'en-proceso', area: 'Sistemas', solicitante: 'Ing. Javier Castro', fechaSolicitud: '2025-01-10', observaciones: 'Crítico para el sistema H.I.S.',
+            fechaCreacion: '2025-01-10T11:00', tecnico_id: 4, fechaAprobacion: '2025-01-10', fechaVisita: '2025-01-10', horaVisita: '13:00',
+            historial: [
+                { fecha: '2025-01-10 11:00', usuario: 'Ing. Javier Castro', accion: 'Solicitud creada' },
+                { fecha: '2025-01-10 12:00', usuario: 'Coord. Sistemas', accion: 'Asignada a Ana Martínez' }
+            ]
+        },
+        // 6. Solicitud de Climatización (Mantenimiento preventivo de AC)
+        {
+            id: 6, equipo_id: 5, 
+            titulo: 'Mantenimiento preventivo de UCA', 
+            descripcion: 'Limpieza de filtros y chequeo de niveles de refrigerante en la Unidad Central de Aire Acondicionado.',
+            prioridad: 'baja',
+            estado: 'aprobada',
+            area: 'Azotea/Mecánica', 
+            solicitante: 'Ing. Laura Gómez', 
+            fechaSolicitud: '2025-02-15', 
+            observaciones: 'Programar para fin de semana para no interferir.',
+            fechaCreacion: '2025-02-15T09:30', 
+            tecnico_id: 2, fechaAprobacion: '2025-02-16', fechaVisita: '2025-03-01', horaVisita: '09:00',
+            historial: [
+                { fecha: '2025-02-15 09:30', usuario: 'Ing. Laura Gómez', accion: 'Solicitud creada' },
+                { fecha: '2025-02-16 10:00', usuario: 'Coord. Mantenimiento', accion: 'Aprobada y asignada a María González' }
+            ]
+        },
+        // 7. Solicitud de Infraestructura (Caldera)
+        {
+            id: 7, equipo_id: 6, titulo: 'Fuga de agua en Caldera', descripcion: 'Se detectó una pequeña fuga de agua en una de las válvulas de la caldera. Se necesita inspección urgente.',
+            prioridad: 'alta', estado: 'pendiente', area: 'Sótano/Térmica', solicitante: 'Guardia de Mantenimiento', fechaSolicitud: '2025-03-20', observaciones: 'Cerrada la válvula de corte temporalmente.',
+            fechaCreacion: '2025-03-20T21:45',
+            historial: [
+                { fecha: '2025-03-20 21:45', usuario: 'Guardia de Mantenimiento', accion: 'Solicitud creada' }
+            ]
+        },
+        // 8. Solicitud de Médico (General)
+        {
+            id: 8, equipo_id: 4, titulo: 'Revisión y calibración de Desfibrilador', descripcion: 'Mantenimiento preventivo anual según protocolo del fabricante.',
+            prioridad: 'media', estado: 'completada', area: 'Emergencias', solicitante: 'Jefe de Servicio', fechaSolicitud: '2025-04-01', observaciones: 'Trabajo de rutina.',
+            fechaCreacion: '2025-04-01T08:00', tecnico_id: 3, fechaAprobacion: '2025-04-01', fechaVisita: '2025-04-02', horaVisita: '10:00', fechaCompletada: '2025-04-02',
+            historial: [
+                { fecha: '2025-04-01 08:00', usuario: 'Jefe de Servicio', accion: 'Solicitud creada' },
+                { fecha: '2025-04-01 08:30', usuario: 'Coord. Mantenimiento', accion: 'Asignada a Pedro Ramírez' },
+                { fecha: '2025-04-02 12:30', usuario: 'Pedro Ramírez (Técnico)', accion: 'Trabajo completado - Calibración OK.' }
+            ]
+        }
+    ];
+    let nextSolicitudId = 5;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadTecnicos();
+        renderSolicitudes();
+        updateStats();
+
+        document.getElementById('searchInput').addEventListener('input', renderSolicitudes);
+        document.getElementById('estadoFilter').addEventListener('change', renderSolicitudes);
+        document.getElementById('prioridadFilter').addEventListener('change', renderSolicitudes);
+        document.getElementById('editEstado').addEventListener('change', toggleEditFields);
+
+        /*   document.getElementById('darkModeToggle').addEventListener('change', (e) => {
+              document.body.classList.toggle('dark-mode', e.target.checked);
+          }); */
+    });
+
+    function loadTecnicos() {
+        const selects = ['tecnicoAsignado', 'editTecnico'];
+        selects.forEach(selectId => {
+            const select = document.getElementById(selectId);
+            tecnicos.forEach(t => {
+                const option = document.createElement('option');
+                option.value = t.id;
+                option.textContent = `${t.nombre} - ${t.especialidad}`;
+                select.appendChild(option);
+            });
+        });
+    }
+
+    function toggleEditFields() {
+        const estado = document.getElementById('editEstado').value;
+        const tecnicoGroup = document.getElementById('tecnicoGroup');
+        const fechasGroup = document.getElementById('fechasGroup');
+
+        if (estado === 'aprobada' || estado === 'en-proceso') {
+            tecnicoGroup.style.display = 'block';
+            fechasGroup.style.display = 'grid';
+        } else {
+            tecnicoGroup.style.display = 'none';
+            fechasGroup.style.display = 'none';
+        }
+    }
+
+    function renderSolicitudes() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const estadoFilter = document.getElementById('estadoFilter').value;
+        const prioridadFilter = document.getElementById('prioridadFilter').value;
+
+        let filtered = solicitudes.filter(sol => {
+            const equipo = equipos.find(e => e.id === sol.equipo_id);
+            const tecnico = sol.tecnico_id ? tecnicos.find(t => t.id === sol.tecnico_id) : null;
+
+            const matchSearch = sol.titulo.toLowerCase().includes(searchTerm) ||
+                sol.descripcion.toLowerCase().includes(searchTerm) ||
+                equipo.nombre.toLowerCase().includes(searchTerm) ||
+                sol.solicitante.toLowerCase().includes(searchTerm) ||
+                (tecnico && tecnico.nombre.toLowerCase().includes(searchTerm)) ||
+                sol.id.toString().includes(searchTerm);
+
+            const matchEstado = estadoFilter === 'all' || sol.estado === estadoFilter;
+            const matchPrioridad = prioridadFilter === 'all' || sol.prioridad === prioridadFilter;
+
+            return matchSearch && matchEstado && matchPrioridad;
+        });
+
+        const grid = document.getElementById('requestsGrid');
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">inbox</span>
+                        <p>No se encontraron solicitudes</p>
+                    </div>
+                `;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(sol => {
+            const equipo = equipos.find(e => e.id === sol.equipo_id);
+            const tecnico = sol.tecnico_id ? tecnicos.find(t => t.id === sol.tecnico_id) : null;
+            return createSolicitudCard(sol, equipo, tecnico);
+        }).join('');
+    }
+
+    function createSolicitudCard(sol, equipo, tecnico) {
+        const estadoClass = `badge-${sol.estado}`;
+        const prioridadClass = `priority-${sol.prioridad}`;
+        const borderColor = getPriorityColor(sol.prioridad);
+
+        return `
+                <div class="request-card" style="border-left-color: ${borderColor};">
+                    <div class="request-header">
+                        <div>
+                            <div class="request-title">${sol.titulo}</div>
+                            <div class="request-id">Solicitud #${sol.id} - ${formatDateTime(sol.fechaCreacion)}</div>
+                        </div>
+                        <span class="priority-badge ${prioridadClass}">${capitalizeFirst(sol.prioridad)}</span>
+                    </div>
+
+                    <div class="request-body">
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">person</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Solicitante</div>
+                                <div class="request-detail-value">${sol.solicitante}</div>
+                            </div>
+                        </div>
+
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">medical_services</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Equipo</div>
+                                <div class="request-detail-value">${equipo.nombre}</div>
+                            </div>
+                        </div>
+
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">local_hospital</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Hospital</div>
+                                <div class="request-detail-value">${equipo.hospital}</div>
+                            </div>
+                        </div>
+
+                        ${tecnico ? `
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">engineering</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Técnico Asignado</div>
+                                <div class="request-detail-value">${tecnico.nombre}</div>
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        ${sol.fechaVisita ? `
+                        <div class="request-detail">
+                            <span class="material-symbols-outlined">event</span>
+                            <div class="request-detail-text">
+                                <div class="request-detail-label">Visita Programada</div>
+                                <div class="request-detail-value">${formatDate(sol.fechaVisita)} ${sol.horaVisita || ''}</div>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="request-description">
+                        ${sol.descripcion.length > 150 ? sol.descripcion.substring(0, 150) + '...' : sol.descripcion}
+                    </div>
+
+                    <div class="request-footer">
+                        <span class="badge ${estadoClass}">${formatEstado(sol.estado)}</span>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn btn-primary btn-sm" onclick="openDetalleModal(${sol.id})" title="Ver Detalle">
+                                <span class="material-symbols-outlined">visibility</span>
+                            </button>
+                            ${sol.estado === 'pendiente' ? `
+                                <button class="btn btn-success btn-sm" onclick="openAprobarModal(${sol.id})" title="Aprobar">
+                                    <span class="material-symbols-outlined">check_circle</span>
+                                    Aprobar
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="openRechazarModal(${sol.id})" title="Rechazar">
+                                    <span class="material-symbols-outlined">cancel</span>
+                                    Rechazar
+                                </button>
+                            ` : ''}
+                            ${(sol.estado === 'aprobada' || sol.estado === 'en-proceso') ? `
+                                <button class="btn btn-warning btn-sm" onclick="openReprogramarModal(${sol.id})" title="Reprogramar">
+                                    <span class="material-symbols-outlined">event</span>
+                                    Reprogramar
+                                </button>
+                            ` : ''}
+                            <button class="btn btn-secondary btn-sm" onclick="openEditarModal(${sol.id})" title="Editar">
+                                <span class="material-symbols-outlined">edit</span>
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+    }
+
+    function updateStats() {
+        const pendientes = solicitudes.filter(s => s.estado === 'pendiente').length;
+        const aprobadas = solicitudes.filter(s => s.estado === 'aprobada').length;
+        const enProceso = solicitudes.filter(s => s.estado === 'en-proceso').length;
+        const completadas = solicitudes.filter(s => s.estado === 'completada').length;
+
+        document.getElementById('pendientes').textContent = pendientes;
+        document.getElementById('aprobadas').textContent = aprobadas;
+        document.getElementById('enProceso').textContent = enProceso;
+        document.getElementById('completadas').textContent = completadas;
+    }
+
+    // Modal Aprobar
+    function openAprobarModal(id) {
+        const sol = solicitudes.find(s => s.id === id);
+        const equipo = equipos.find(e => e.id === sol.equipo_id);
+
+        document.getElementById('aprobarSolicitudId').value = id;
+        document.getElementById('solicitudInfo').innerHTML = `
+                <h4>Información de la Solicitud</h4>
+                <p><strong>Solicitud #${sol.id}:</strong> ${sol.titulo}</p>
+                <p><strong>Equipo:</strong> ${equipo.nombre} (${equipo.codigo})</p>
+                <p><strong>Hospital:</strong> ${equipo.hospital}</p>
+                <p><strong>Solicitante:</strong> ${sol.solicitante}</p>
+                <p><strong>Prioridad:</strong> <span class="priority-badge priority-${sol.prioridad}">${capitalizeFirst(sol.prioridad)}</span></p>
+            `;
+
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('fechaVisita').value = tomorrow.toISOString().split('T')[0];
+
+        document.getElementById('aprobarModal').classList.add('active');
+    }
+
+    function closeAprobarModal() {
+        document.getElementById('aprobarModal').classList.remove('active');
+        document.getElementById('aprobarForm').reset();
+    }
+
+    function confirmarAprobacion() {
+        const form = document.getElementById('aprobarForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const id = parseInt(document.getElementById('aprobarSolicitudId').value);
+        const sol = solicitudes.find(s => s.id === id);
+        const tecnicoId = parseInt(document.getElementById('tecnicoAsignado').value);
+        const tecnico = tecnicos.find(t => t.id === tecnicoId);
+
+        sol.estado = 'aprobada';
+        sol.tecnico_id = tecnicoId;
+        sol.fechaAprobacion = new Date().toISOString().split('T')[0];
+        sol.fechaVisita = document.getElementById('fechaVisita').value;
+        sol.horaVisita = document.getElementById('horaVisita').value;
+        sol.observacionesTecnico = document.getElementById('observacionesTecnico').value;
+        sol.historial.push({
+            fecha: new Date().toLocaleString('es-AR'),
+            usuario: 'Carlos Rodríguez (Coordinador)',
+            accion: `Solicitud aprobada y asignada a ${tecnico.nombre} para el ${formatDate(sol.fechaVisita)}`
+        });
+
+        closeAprobarModal();
+        renderSolicitudes();
+        updateStats();
+        alert('Solicitud aprobada y técnico asignado exitosamente');
+    }
+
+    // Modal Rechazar
+    function openRechazarModal(id) {
+        document.getElementById('rechazarSolicitudId').value = id;
+        document.getElementById('rechazarModal').classList.add('active');
+    }
+
+    function closeRechazarModal() {
+        document.getElementById('rechazarModal').classList.remove('active');
+        document.getElementById('rechazarForm').reset();
+    }
+
+    function confirmarRechazo() {
+        const form = document.getElementById('rechazarForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const id = parseInt(document.getElementById('rechazarSolicitudId').value);
+        const sol = solicitudes.find(s => s.id === id);
+        const motivo = document.getElementById('motivoRechazo').value;
+
+        sol.estado = 'rechazada';
+        sol.motivoRechazo = motivo;
+        sol.fechaRechazo = new Date().toISOString().split('T')[0];
+        sol.historial.push({
+            fecha: new Date().toLocaleString('es-AR'),
+            usuario: 'Carlos Rodríguez (Coordinador)',
+            accion: `Solicitud rechazada. Motivo: ${motivo}`
+        });
+
+        closeRechazarModal();
+        renderSolicitudes();
+        updateStats();
+        alert('Solicitud rechazada. El solicitante será notificado.');
+    }
+
+    // Modal Editar
+    function openEditarModal(id) {
+        const sol = solicitudes.find(s => s.id === id);
+
+        document.getElementById('editarSolicitudId').value = id;
+        document.getElementById('editTitulo').value = sol.titulo;
+        document.getElementById('editDescripcion').value = sol.descripcion;
+        document.getElementById('editPrioridad').value = sol.prioridad;
+        document.getElementById('editEstado').value = sol.estado;
+
+        if (sol.tecnico_id) {
+            document.getElementById('editTecnico').value = sol.tecnico_id;
+        }
+        if (sol.fechaVisita) {
+            document.getElementById('editFechaVisita').value = sol.fechaVisita;
+            document.getElementById('editHoraVisita').value = sol.horaVisita || '';
+        }
+
+        toggleEditFields();
+        document.getElementById('editarModal').classList.add('active');
+    }
+
+    function closeEditarModal() {
+        document.getElementById('editarModal').classList.remove('active');
+        document.getElementById('editarForm').reset();
+    }
+
+    function confirmarEdicion() {
+        const form = document.getElementById('editarForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const id = parseInt(document.getElementById('editarSolicitudId').value);
+        const sol = solicitudes.find(s => s.id === id);
+        const motivo = document.getElementById('motivoModificacion').value;
+
+        const cambios = [];
+        const nuevoTitulo = document.getElementById('editTitulo').value;
+        const nuevaDescripcion = document.getElementById('editDescripcion').value;
+        const nuevaPrioridad = document.getElementById('editPrioridad').value;
+        const nuevoEstado = document.getElementById('editEstado').value;
+
+        if (sol.titulo !== nuevoTitulo) cambios.push(`Título modificado`);
+        if (sol.descripcion !== nuevaDescripcion) cambios.push(`Descripción modificada`);
+        if (sol.prioridad !== nuevaPrioridad) cambios.push(`Prioridad cambiada de ${sol.prioridad} a ${nuevaPrioridad}`);
+        if (sol.estado !== nuevoEstado) cambios.push(`Estado cambiado de ${formatEstado(sol.estado)} a ${formatEstado(nuevoEstado)}`);
+
+        sol.titulo = nuevoTitulo;
+        sol.descripcion = nuevaDescripcion;
+        sol.prioridad = nuevaPrioridad;
+        sol.estado = nuevoEstado;
+
+        if (nuevoEstado === 'aprobada' || nuevoEstado === 'en-proceso') {
+            const tecnicoVal = document.getElementById('editTecnico').value;
+            if (tecnicoVal) {
+                sol.tecnico_id = parseInt(tecnicoVal);
+                sol.fechaVisita = document.getElementById('editFechaVisita').value;
+                sol.horaVisita = document.getElementById('editHoraVisita').value;
+            }
+        }
+
+        sol.historial.push({
+            fecha: new Date().toLocaleString('es-AR'),
+            usuario: 'Carlos Rodríguez (Coordinador)',
+            accion: `Solicitud modificada: ${cambios.join(', ')}. Motivo: ${motivo}`
+        });
+
+        closeEditarModal();
+        renderSolicitudes();
+        updateStats();
+        alert('Solicitud modificada exitosamente');
+    }
+
+    // Modal Reprogramar
+    function openReprogramarModal(id) {
+        const sol = solicitudes.find(s => s.id === id);
+        const tecnico = tecnicos.find(t => t.id === sol.tecnico_id);
+
+        document.getElementById('reprogramarSolicitudId').value = id;
+        document.getElementById('reprogramarInfo').innerHTML = `
+                <h4>Información Actual</h4>
+                <p><strong>Solicitud:</strong> ${sol.titulo}</p>
+                <p><strong>Técnico:</strong> ${tecnico.nombre}</p>
+                <p><strong>Fecha Actual:</strong> ${formatDate(sol.fechaVisita)} ${sol.horaVisita || ''}</p>
+            `;
+
+        document.getElementById('reprogramarModal').classList.add('active');
+    }
+
+    function closeReprogramarModal() {
+        document.getElementById('reprogramarModal').classList.remove('active');
+        document.getElementById('reprogramarForm').reset();
+    }
+
+    function confirmarReprogramacion() {
+        const form = document.getElementById('reprogramarForm');
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const id = parseInt(document.getElementById('reprogramarSolicitudId').value);
+        const sol = solicitudes.find(s => s.id === id);
+        const motivo = document.getElementById('motivoReprogramacion').value;
+        const fechaAnterior = sol.fechaVisita;
+        const nuevaFecha = document.getElementById('nuevaFechaVisita').value;
+        const nuevaHora = document.getElementById('nuevaHoraVisita').value;
+
+        sol.fechaVisita = nuevaFecha;
+        sol.horaVisita = nuevaHora;
+        sol.historial.push({
+            fecha: new Date().toLocaleString('es-AR'),
+            usuario: 'Carlos Rodríguez (Coordinador)',
+            accion: `Visita reprogramada de ${formatDate(fechaAnterior)} a ${formatDate(nuevaFecha)}. Motivo: ${motivo}`
+        });
+
+        closeReprogramarModal();
+        renderSolicitudes();
+        alert('Visita reprogramada exitosamente');
+    }
+
+    // Modal Detalle
+    function openDetalleModal(id) {
+        const sol = solicitudes.find(s => s.id === id);
+        const equipo = equipos.find(e => e.id === sol.equipo_id);
+        const tecnico = sol.tecnico_id ? tecnicos.find(t => t.id === sol.tecnico_id) : null;
+
+        document.getElementById('detalleModalTitle').textContent = `Solicitud #${sol.id}`;
+
+        let content = `
+                <div style="display: grid; gap: 20px;">
+                    <div class="info-section">
+                        <h4>Información General</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Título</div>
+                                <div style="font-weight: 600;">${sol.titulo}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Estado</div>
+                                <div>${formatEstadoBadge(sol.estado)}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Prioridad</div>
+                                <div><span class="priority-badge priority-${sol.prioridad}">${capitalizeFirst(sol.prioridad)}</span></div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha de Solicitud</div>
+                                <div style="font-weight: 600;">${formatDate(sol.fechaSolicitud)}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Solicitante</div>
+                                <div style="font-weight: 600;">${sol.solicitante}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Área</div>
+                                <div style="font-weight: 600;">${sol.area}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Información del Equipo</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Equipo</div>
+                                <div style="font-weight: 600;">${equipo.nombre}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Código</div>
+                                <div style="font-weight: 600;">${equipo.codigo}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Hospital</div>
+                                <div style="font-weight: 600;">${equipo.hospital}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Área del Equipo</div>
+                                <div style="font-weight: 600;">${equipo.area}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>Descripción del Problema</h4>
+                        <div style="line-height: 1.6;">${sol.descripcion}</div>
+                    </div>
+
+                    ${sol.observaciones ? `
+                    <div class="info-section">
+                        <h4>Observaciones del Solicitante</h4>
+                        <div style="line-height: 1.6;">${sol.observaciones}</div>
+                    </div>
+                    ` : ''}
+
+                    ${tecnico ? `
+                    <div class="info-section">
+                        <h4>Asignación</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Técnico Asignado</div>
+                                <div style="font-weight: 600;">${tecnico.nombre}</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Especialidad</div>
+                                <div style="font-weight: 600;">${tecnico.especialidad}</div>
+                            </div>
+                            ${sol.fechaVisita ? `
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha de Visita</div>
+                                <div style="font-weight: 600;">${formatDate(sol.fechaVisita)} ${sol.horaVisita || ''}</div>
+                            </div>
+                            ` : ''}
+                            ${sol.fechaAprobacion ? `
+                            <div>
+                                <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha de Aprobación</div>
+                                <div style="font-weight: 600;">${formatDate(sol.fechaAprobacion)}</div>
+                            </div>
+                            ` : ''}
+                        </div>
+                        ${sol.observacionesTecnico ? `
+                        <div style="margin-top: 12px;">
+                            <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Observaciones para el Técnico</div>
+                            <div style="line-height: 1.6;">${sol.observacionesTecnico}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    ` : ''}
+
+                    ${sol.estado === 'rechazada' && sol.motivoRechazo ? `
+                    <div class="info-section">
+                        <h4>Rechazo</h4>
+                        <div>
+                            <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Motivo del Rechazo</div>
+                            <div style="line-height: 1.6; color: var(--color-danger);">${sol.motivoRechazo}</div>
+                        </div>
+                        ${sol.fechaRechazo ? `
+                        <div style="margin-top: 12px;">
+                            <div style="font-size: 0.8rem; color: var(--color-text-light); margin-bottom: 4px;">Fecha de Rechazo</div>
+                            <div style="font-weight: 600;">${formatDate(sol.fechaRechazo)}</div>
+                        </div>
+                        ` : ''}
+                    </div>
+                    ` : ''}
+
+                    <div class="info-section">
+                        <h4>Historial de Cambios</h4>
+                        <div class="timeline">
+                            ${sol.historial.map(h => `
+                                <div class="timeline-item">
+                                    <div class="timeline-content">
+                                        <div class="timeline-date">${h.fecha}</div>
+                                        <div class="timeline-text">${h.accion}</div>
+                                        <div class="timeline-user">${h.usuario}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        document.getElementById('detalleContent').innerHTML = content;
+        document.getElementById('detalleModal').classList.add('active');
+    }
+
+    function closeDetalleModal() {
+        document.getElementById('detalleModal').classList.remove('active');
+    }
+
+    // Utilidades
+    function formatDate(dateStr) {
+        if (!dateStr) return 'N/A';
+        const date = new Date(dateStr + 'T00:00:00');
+        return date.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function formatDateTime(dateTimeStr) {
+        if (!dateTimeStr) return 'N/A';
+        const date = new Date(dateTimeStr);
+        return date.toLocaleString('es-AR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    function formatEstado(estado) {
+        const estados = {
+            'pendiente': 'Pendiente',
+            'aprobada': 'Aprobada',
+            'en-proceso': 'En Proceso',
+            'completada': 'Completada',
+            'rechazada': 'Rechazada'
+        };
+        return estados[estado] || estado;
+    }
+
+    function formatEstadoBadge(estado) {
+        return `<span class="badge badge-${estado}">${formatEstado(estado)}</span>`;
+    }
+
+    function capitalizeFirst(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function getPriorityColor(priority) {
+        const colors = {
+            'baja': '#6366f1',
+            'media': '#f59e0b',
+            'alta': '#ef4444',
+            'urgente': '#dc2626'
+        };
+        return colors[priority] || '#2563eb';
+    }
+</script>

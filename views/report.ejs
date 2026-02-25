@@ -1,0 +1,1242 @@
+ <script src="https://cdn.tailwindcss.com"></script>
+
+ <style>
+   /* Variables CSS (Definición inicial - Se actualizan con JS) */
+   :root {
+     --color-primary: #007bff;
+     --color-secondary: #6c757d;
+     --color-background: #f4f7f9;
+     --color-card-background: #ffffff;
+     --color-text: #343a40;
+     --color-light-text: #555;
+     --color-border: #dee2e6;
+     --color-table-header-bg: #f8f9fa;
+     --color-hover-bg: #e9ecef;
+
+     /* Colores de estado */
+     --color-success: #28a745;
+     --color-success-light: #d4edda;
+     --color-danger: #dc3545;
+     --color-danger-light: #f8d7da;
+     --color-warning: #ffc107;
+     --color-warning-light: #fff3cd;
+     --color-info: #17a2b8;
+     --color-info-light: #d1ecf1;
+   }
+
+
+
+   /* Modo Oscuro */
+   body.dark-mode {
+     --color-primary: #4e8eff;
+     --color-secondary: #adb5bd;
+     --color-background: #1e293b;
+     /* slate-800 */
+     --color-card-background: #334155;
+     /* slate-700 */
+     --color-text: #f1f5f9;
+     /* slate-100 */
+     --color-light-text: #94a3b8;
+     /* slate-400 */
+     --color-border: #475569;
+     /* slate-600 */
+     --color-table-header-bg: #37475d;
+     --color-hover-bg: #475569;
+
+     --color-success: #10b981;
+     /* emerald-500 */
+     --color-danger: #ef4444;
+     /* red-500 */
+     --color-warning: #f59e0b;
+     /* amber-500 */
+     --color-info: #3b82f6;
+     /* blue-500 */
+
+     /* Ajustar colores claros en modo oscuro para visibilidad */
+     --color-success-light: #064e3b;
+     --color-danger-light: #450a0a;
+     --color-warning-light: #4b3e0d;
+     --color-info-light: #1e3a8a;
+   }
+
+   /* Estilos del Dashboard (no Tailwind nativo) */
+   .card {
+     background-color: var(--color-card-background);
+     border: 1px solid var(--color-border);
+     transition: all 0.3s;
+   }
+
+   .metric-card {
+     padding: 1.5rem;
+     text-align: center;
+     border-left: 5px solid var(--color-primary);
+     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+     cursor: pointer;
+   }
+
+   /* Estilos para tarjetas de métricas específicas */
+   .metric-card.danger {
+     border-left-color: var(--color-danger);
+   }
+
+   .metric-card.danger .metric-icon {
+     color: var(--color-danger);
+   }
+
+   .metric-card.success {
+     border-left-color: var(--color-success);
+   }
+
+   .metric-card.success .metric-icon {
+     color: var(--color-success);
+   }
+
+   .metric-card.warning {
+     border-left-color: var(--color-warning);
+   }
+
+   .metric-card.warning .metric-icon {
+     color: var(--color-warning);
+   }
+
+   .metric-card.info {
+     border-left-color: var(--color-info);
+   }
+
+   .metric-card.info .metric-icon {
+     color: var(--color-info);
+   }
+
+   .metric-icon {
+     font-size: 2.5rem;
+     line-height: 1;
+     margin-bottom: 0.5rem;
+     transition: color 0.3s;
+   }
+
+   .metric-value {
+     font-size: 2.25rem;
+     font-weight: 700;
+     color: var(--color-text);
+   }
+
+   .metric-label {
+     color: var(--color-light-text);
+     font-size: 0.875rem;
+     text-transform: uppercase;
+   }
+
+   /* Estilos de tabla */
+   .report-table th {
+     background-color: var(--color-table-header-bg);
+     color: var(--color-text);
+     text-align: left;
+     padding: 0.75rem 1.5rem;
+     border-bottom: 2px solid var(--color-border);
+     font-weight: 600;
+   }
+
+   .report-table td {
+     padding: 0.75rem 1.5rem;
+     border-bottom: 1px solid var(--color-border);
+     vertical-align: middle;
+     color: var(--color-text);
+   }
+
+   .report-table tbody tr:hover {
+     background-color: var(--color-hover-bg);
+   }
+
+   /* Estilos de badges de estado */
+   .status-badge {
+     display: inline-block;
+     padding: 0.25em 0.6em;
+     font-size: 75%;
+     font-weight: 700;
+     line-height: 1;
+     text-align: center;
+     white-space: nowrap;
+     vertical-align: baseline;
+     border-radius: 0.5rem;
+   }
+
+   .status-completado,
+   .status-normal {
+     color: var(--color-success);
+     background-color: var(--color-success-light);
+   }
+
+   .status-en_proceso,
+   .status-bajo,
+   .status-media {
+     color: var(--color-warning);
+     background-color: var(--color-warning-light);
+   }
+
+   .status-pendiente,
+   .status-alta {
+     color: var(--color-info);
+     background-color: var(--color-info-light);
+   }
+
+   .status-urgente,
+   .status-critico {
+     color: var(--color-danger);
+     background-color: var(--color-danger-light);
+   }
+
+   .status-baja {
+     color: var(--color-secondary);
+     background-color: var(--color-hover-bg);
+   }
+
+   /* Estilos del Gráfico de Barras (Simple - HTML/CSS) */
+   .chart-container {
+     height: 250px;
+     display: flex;
+     align-items: flex-end;
+     padding: 10px;
+     gap: 10px;
+     border-left: 1px solid var(--color-border);
+     border-bottom: 1px solid var(--color-border);
+   }
+
+   .chart-bar {
+     flex-grow: 1;
+     background-color: var(--color-primary);
+     min-height: 5px;
+     /* Altura mínima para barras de valor 0 */
+     transition: height 0.5s ease;
+     position: relative;
+     border-radius: 0.25rem 0.25rem 0 0;
+   }
+
+   .chart-bar:hover {
+     opacity: 0.8;
+   }
+
+   .chart-bar::after {
+     content: attr(data-value);
+     position: absolute;
+     top: -20px;
+     left: 50%;
+     transform: translateX(-50%);
+     font-size: 0.8rem;
+     color: var(--color-text);
+     font-weight: 600;
+   }
+
+   .chart-labels {
+     display: flex;
+     justify-content: space-around;
+     text-align: center;
+     padding: 0 10px;
+     margin-top: 5px;
+     font-size: 0.875rem;
+     color: var(--color-light-text);
+   }
+
+   .chart-label {
+     flex-grow: 1;
+     padding: 0 5px;
+   }
+
+   /* Estilos de los checkboxes personalizados */
+   .checkbox-item {
+     display: flex;
+     align-items: center;
+     margin-bottom: 0.5rem;
+   }
+
+   .checkbox-item input[type="checkbox"] {
+     margin-right: 0.75rem;
+     accent-color: var(--color-primary);
+   }
+
+   .checkbox-item label {
+     cursor: pointer;
+     color: var(--color-text);
+   }
+
+   /* Estilo para notificaciones */
+   .custom-alert {
+     max-width: 300px;
+     animation: slide-in 0.3s forwards;
+     background-color: var(--color-card-background);
+     border-radius: 0.75rem;
+     border: 1px solid var(--color-border);
+   }
+
+   .custom-alert.alert-error {
+     border-left: 5px solid var(--color-danger);
+   }
+
+   .custom-alert.alert-info {
+     border-left: 5px solid var(--color-info);
+   }
+
+   .custom-alert.alert-success {
+     border-left: 5px solid var(--color-success);
+   }
+
+   @keyframes slide-in {
+     from {
+       transform: translateX(150%);
+     }
+
+     to {
+       transform: translateX(0);
+     }
+   }
+ </style>
+
+
+
+
+ <!-- Contenedor de Notificaciones (para reemplazar alerts) -->
+ <div id="notificationContainer" class="fixed bottom-4 right-4 z-50 flex flex-col items-end space-y-2"></div>
+
+ <header style='margin-top: 56px;' class="sticky top-0 z-10 bg-[var(--color-card-background)] shadow-md p-4 mb-4 rounded-b-xl sm:rounded-xl flex flex-wrap justify-between items-center transition-colors duration-300">
+
+
+   <!-- Controles de Tema -->
+   <div class="flex items-center space-x-4 mt-2 sm:mt-0 text-sm text-[var(--color-text)]">
+     <!-- Selector de Paleta -->
+     <div class="flex items-center space-x-2">
+       <label for="palette-professional" class="font-medium text-[var(--color-light-text)]">Paleta:</label>
+       <div class="flex space-x-3">
+         <label class="cursor-pointer">
+           <input type="radio" id="palette-professional" name="palette" data-palette="professional" checked class="hidden">
+           <span class="w-6 h-6 rounded-full inline-block border-2 border-[var(--color-primary)] transition-all duration-200" style="background-color: #007bff;" title="Profesional"></span>
+         </label>
+         <label class="cursor-pointer">
+           <input type="radio" id="palette-organic" name="palette" data-palette="organic" class="hidden">
+           <span class="w-6 h-6 rounded-full inline-block border-2 border-[var(--color-primary)] transition-all duration-200" style="background-color: #1a945b;" title="Orgánica"></span>
+         </label>
+       </div>
+     </div>
+     <!-- Toggle Modo Oscuro -->
+     <div class="flex items-center space-x-2">
+       <span class="material-symbols-outlined text-[var(--color-light-text)]">light_mode</span>
+       <label class="relative inline-flex items-center cursor-pointer">
+         <input type="checkbox" value="" id="dark-mode-toggle" class="sr-only peer">
+         <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[var(--color-primary)] rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-[var(--color-primary)]">
+         </div>
+       </label>
+       <span class="material-symbols-outlined text-[var(--color-light-text)]">dark_mode</span>
+     </div>
+   </div>
+ </header>
+
+ <!-- Contenido Principal -->
+ <main class="flex flex-col lg:flex-row gap-4 p-4 pt-0 sm:p-4 sm:pt-4">
+
+   <!-- Panel de Control (Izquierda) -->
+   <aside class="w-full lg:w-1/4">
+     <div class=" p-6 rounded-xl h-full shadow-lg">
+       <h2 class="text-xl font-semibold mb-6 border-b pb-2 border-[var(--color-border)]">Configuración del
+         Reporte</h2>
+
+       <!-- Selector Tipo de Reporte -->
+       <div class="mb-4">
+         <label for="reportType" class="block text-sm font-medium mb-1 text-[var(--color-text)]">Tipo de
+           Reporte:</label>
+         <select id="reportType" class="w-full p-2 border border-[var(--color-border)] rounded-lg bg-[var(--color-card-background)] text-[var(--color-text)] focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]">
+           <option value="solicitudes">Solicitudes de Mantenimiento</option>
+           <option value="ordenes">Órdenes de Trabajo (Simulado)</option>
+           <option value="equipamiento">Equipamiento (Simulado)</option>
+           <option value="personal">Desempeño del Personal</option>
+           <option value="materiales">Stock de Materiales</option>
+         </select>
+       </div>
+
+       <!-- Selector Rango de Fecha -->
+       <div class="mb-4">
+         <label for="dateRange" class="block text-sm font-medium mb-1 text-[var(--color-text)]">Rango de
+           Fecha:</label>
+         <select id="dateRange" class="w-full p-2 border border-[var(--color-border)] rounded-lg bg-[var(--color-card-background)] text-[var(--color-text)] focus:border-[var(--color-primary)] focus:ring-[var(--color-primary)]">
+           <option value="7">Última semana</option>
+           <option value="30" selected>Último mes</option>
+           <option value="90">Últimos 3 meses</option>
+           <option value="365">Último año</option>
+         </select>
+       </div>
+
+       <!-- Selector de Dependencias -->
+       <div class="mb-6">
+         <label class="block text-sm font-medium mb-2 text-[var(--color-text)]">Filtrar Dependencias:</label>
+         <div id="dependenciesCheckboxes" class="max-h-32 overflow-y-auto p-2 border border-[var(--color-border)] rounded-lg">
+           <!-- Checkboxes se insertan aquí con JS -->
+         </div>
+       </div>
+
+       <!-- Selector de Métricas -->
+       <div class="mb-6">
+         <label class="block text-sm font-medium mb-2 text-[var(--color-text)]">Seleccionar Métricas:</label>
+         <div id="metricsCheckboxes" class="max-h-32 overflow-y-auto p-2 border border-[var(--color-border)] rounded-lg">
+           <!-- Checkboxes se insertan aquí con JS -->
+         </div>
+       </div>
+
+       <!-- Botón Generar Reporte -->
+       <button id="generateReport" class="w-full bg-[var(--color-primary)] text-white p-3 rounded-xl font-bold hover:opacity-90 transition-opacity duration-200 shadow-md">
+         Generar Reporte
+         <span class="material-symbols-outlined text-base align-text-top ml-1">sync</span>
+       </button>
+
+       <div class="mt-6 border-t pt-4 border-[var(--color-border)]">
+         <button id="saveTemplate" class="w-full text-[var(--color-primary)] p-2 rounded-lg font-medium border border-[var(--color-primary)] hover:bg-[var(--color-hover-bg)] transition-colors duration-200">
+           Guardar Plantilla
+           <span class="material-symbols-outlined text-base align-text-top ml-1">save</span>
+         </button>
+       </div>
+
+     </div>
+   </aside>
+
+   <!-- Área de Reporte (Derecha) -->
+   <section class="w-full lg:w-3/4 space-y-4">
+     <!-- Encabezado del Reporte -->
+     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center card p-4 rounded-xl shadow-lg">
+       <h2 id="reportTitle" class="text-xl sm:text-2xl font-bold text-[var(--color-text)] mb-3 sm:mb-0">
+         Reporte Generado
+       </h2>
+       <div class="flex flex-wrap gap-2">
+         <button id="exportPDF" class="flex items-center text-sm p-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors duration-200 shadow-md">
+           <span class="material-symbols-outlined text-base mr-1">picture_as_pdf</span> PDF
+         </button>
+         <button id="exportExcel" class="flex items-center text-sm p-2 rounded-lg bg-green-600 text-white hover:bg-green-700 transition-colors duration-200 shadow-md">
+           <span class="material-symbols-outlined text-base mr-1">table_view</span> Excel
+         </button>
+         <button id="exportCSV" class="flex items-center text-sm p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors duration-200 shadow-md">
+           <span class="material-symbols-outlined text-base mr-1">list_alt</span> CSV
+         </button>
+       </div>
+     </div>
+
+     <!-- Grilla de Métricas -->
+     <div class="card p-4 rounded-xl shadow-lg">
+       <h3 class="text-lg font-semibold mb-4 text-[var(--color-text)]">Métricas Clave</h3>
+       <div id="metricsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+         <!-- Las tarjetas de métricas se insertan aquí con JS -->
+       </div>
+     </div>
+
+     <!-- Gráfico y Resumen -->
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+       <!-- Gráfico Simple de Barras -->
+       <div class="card p-4 rounded-xl shadow-lg">
+         <h3 class="text-lg font-semibold mb-4 text-[var(--color-text)]">Distribución por Estado</h3>
+         <div class="chart-container-wrapper">
+           <div id="simpleChart" class="chart-container">
+             <!-- Barras de gráfico se insertan aquí con JS -->
+           </div>
+           <div id="chartLabels" class="chart-labels">
+             <!-- Etiquetas del gráfico se insertan aquí con JS -->
+           </div>
+         </div>
+       </div>
+
+       <!-- Resumen/Recomendaciones (Simulado) -->
+       <div class="card p-4 rounded-xl shadow-lg">
+         <h3 class="text-lg font-semibold mb-4 text-[var(--color-text)]">Análisis Rápido</h3>
+         <div class="text-[var(--color-light-text)] space-y-3">
+           <p class="border-l-4 pl-3 border-[var(--color-danger)] bg-[var(--color-danger-light)] p-2 rounded-r-lg">
+             **Alerta:** Se registran 3 materiales con stock crítico. Priorizar orden de compra para
+             'Cable eléctrico'.
+           </p>
+           <p class="border-l-4 pl-3 border-[var(--color-success)] bg-[var(--color-success-light)] p-2 rounded-r-lg">
+             **Reconocimiento:** El Hospital Central tiene la tasa más alta de solicitudes completadas a
+             tiempo.
+           </p>
+           <p class="border-l-4 pl-3 border-[var(--color-info)] bg-[var(--color-info-light)] p-2 rounded-r-lg">
+             **Foco:** Las solicitudes de Urgencias (Hospital) muestran un tiempo promedio de resolución
+             de 3.5 días.
+           </p>
+         </div>
+       </div>
+     </div>
+
+
+     <!-- Tabla de Datos Detallados -->
+     <div class="card p-4 rounded-xl shadow-lg overflow-x-auto">
+       <h3 class="text-lg font-semibold mb-4 text-[var(--color-text)]">Detalle de Registros</h3>
+       <table class="report-table w-full border-collapse">
+         <thead id="statsTableHead">
+           <!-- Encabezados de tabla se insertan aquí con JS -->
+         </thead>
+         <tbody id="statsTableBody">
+           <!-- Filas de datos se insertan aquí con JS -->
+         </tbody>
+       </table>
+     </div>
+
+   </section>
+ </main>
+
+ <script>
+   document.addEventListener('DOMContentLoaded', () => {
+     // ==========================================================
+     // Funcionalidad de Notificaciones (Reemplazo de alert())
+     // ==========================================================
+     function showNotification(message, type = 'info') {
+       const notificationContainer = document.getElementById('notificationContainer');
+       const alertBox = document.createElement('div');
+       alertBox.className = `custom-alert alert-${type} shadow-lg rounded-xl p-4 mb-2 fixed right-4 z-50 transition-transform transform translate-x-full text-[var(--color-text)]`;
+       alertBox.textContent = message;
+       notificationContainer.prepend(alertBox); // Añadir al inicio para que las nuevas salgan arriba
+
+       // Animar entrada
+       setTimeout(() => {
+         alertBox.style.transform = 'translateX(0)';
+       }, 10);
+
+       // Animar salida y remover después de 4 segundos
+       setTimeout(() => {
+         alertBox.style.transform = 'translateX(150%)';
+         alertBox.style.opacity = '0';
+         alertBox.addEventListener('transitionend', () => alertBox.remove());
+       }, 4000);
+     }
+
+     // ==========================================================
+     // Variables y Configuración Global
+     // ==========================================================
+     const paletteRadios = document.querySelectorAll('input[name="palette"]');
+     const darkModeToggle = document.getElementById('dark-mode-toggle');
+     const root = document.documentElement;
+     const body = document.body;
+
+     // Datos de ejemplo basados en tu estructura de BD
+     const sampleData = {
+       dependencias: [{
+           id: 1,
+           nombre: 'Hospital Central',
+           tipo: 'Hospital',
+           ubicacion: 'Planta Baja'
+         },
+         {
+           id: 2,
+           nombre: 'CAPS Norte',
+           tipo: 'CAPS',
+           ubicacion: 'Zona Norte'
+         },
+         {
+           id: 3,
+           nombre: 'Laboratorio Principal',
+           tipo: 'Laboratorio',
+           ubicacion: 'Piso 2'
+         },
+         {
+           id: 4,
+           nombre: 'Urgencias',
+           tipo: 'Hospital',
+           ubicacion: 'Planta Baja'
+         },
+         {
+           id: 5,
+           nombre: 'CAPS Sur',
+           tipo: 'CAPS',
+           ubicacion: 'Zona Sur'
+         },
+         {
+           id: 6,
+           nombre: 'Laboratorio Secundario',
+           tipo: 'Laboratorio',
+           ubicacion: 'Piso 1'
+         }
+       ],
+
+       solicitudes: [{
+           id: 1,
+           grado_urgencia: 'Alta',
+           identificacion_equipo: 'AC-001',
+           descripcion_problema: 'No enfría correctamente',
+           estado: 'Completado',
+           fecha_solicitud: '2024-09-20',
+           id_dependencia: 1
+         },
+         {
+           id: 2,
+           grado_urgencia: 'Media',
+           identificacion_equipo: 'CAL-005',
+           descripcion_problema: 'Ruido extraño',
+           estado: 'En Proceso',
+           fecha_solicitud: '2024-09-22',
+           id_dependencia: 2
+         },
+         {
+           id: 3,
+           grado_urgencia: 'Urgente',
+           identificacion_equipo: 'EQ-MED-10',
+           descripcion_problema: 'Pantalla no funciona',
+           estado: 'Pendiente',
+           fecha_solicitud: '2024-09-25',
+           id_dependencia: 3
+         },
+         {
+           id: 4,
+           grado_urgencia: 'Baja',
+           identificacion_equipo: 'LUZ-020',
+           descripcion_problema: 'Luminarias intermitentes',
+           estado: 'Completado',
+           fecha_solicitud: '2024-09-18',
+           id_dependencia: 1
+         },
+         {
+           id: 5,
+           grado_urgencia: 'Alta',
+           identificacion_equipo: 'REFRI-003',
+           descripcion_problema: 'Temperatura irregular',
+           estado: 'En Proceso',
+           fecha_solicitud: '2024-09-24',
+           id_dependencia: 4
+         }
+       ],
+
+       personal: [{
+           id: 1,
+           nombre: 'Carlos Méndez',
+           rol: 'Técnico Senior',
+           especialidad: 'Refrigeración',
+           email: 'carlos@hospital.com'
+         },
+         {
+           id: 2,
+           nombre: 'Ana García',
+           rol: 'Técnico Junior',
+           especialidad: 'Electricidad',
+           email: 'ana@hospital.com'
+         },
+         {
+           id: 3,
+           nombre: 'Luis Rodríguez',
+           rol: 'Supervisor',
+           especialidad: 'General',
+           email: 'luis@hospital.com'
+         }
+       ],
+
+       materiales: [{
+           id: 1,
+           nombre: 'Filtro de aire',
+           cantidad_en_stock: 15,
+           stock_minimo: 5
+         },
+         {
+           id: 2,
+           nombre: 'Termostato',
+           cantidad_en_stock: 3,
+           stock_minimo: 2
+         },
+         {
+           id: 3,
+           nombre: 'Cable eléctrico',
+           cantidad_en_stock: 2,
+           stock_minimo: 5
+         } /* Crítico */
+       ]
+     };
+
+     // Configuraciones de reportes disponibles
+     const reportConfigs = {
+       solicitudes: {
+         title: 'Solicitudes de Mantenimiento',
+         metrics: [{
+             id: 'total_solicitudes',
+             label: 'Total Solicitudes',
+             icon: 'assignment'
+           },
+           {
+             id: 'urgentes',
+             label: 'Urgentes',
+             icon: 'priority_high'
+           },
+           {
+             id: 'completadas',
+             label: 'Completadas',
+             icon: 'check_circle'
+           },
+           {
+             id: 'tiempo_promedio',
+             label: 'Tiempo Promedio (días)',
+             icon: 'schedule'
+           }
+         ],
+         tableHeaders: ['ID', 'Equipo', 'Urgencia', 'Estado', 'Dependencia', 'Fecha']
+       },
+       ordenes: {
+         title: 'Órdenes de Trabajo',
+         metrics: [{
+             id: 'total_ordenes',
+             label: 'Total Órdenes',
+             icon: 'work'
+           },
+           {
+             id: 'asignadas',
+             label: 'Asignadas',
+             icon: 'assignment_ind'
+           },
+           {
+             id: 'en_progreso',
+             label: 'En Progreso',
+             icon: 'hourglass_empty'
+           },
+           {
+             id: 'finalizadas',
+             label: 'Finalizadas',
+             icon: 'task_alt'
+           }
+         ],
+         tableHeaders: ['ID', 'Solicitud', 'Técnico', 'Estado', 'Fecha Asignación']
+       },
+       equipamiento: {
+         title: 'Equipamiento por Dependencia',
+         metrics: [{
+             id: 'total_equipos',
+             label: 'Total Equipos',
+             icon: 'precision_manufacturing'
+           },
+           {
+             id: 'operativos',
+             label: 'Operativos',
+             icon: 'settings'
+           },
+           {
+             id: 'mantenimiento',
+             label: 'En Mantenimiento',
+             icon: 'build'
+           },
+           {
+             id: 'criticos',
+             label: 'Críticos',
+             icon: 'warning'
+           }
+         ],
+         tableHeaders: ['Equipo', 'Tipo', 'Dependencia', 'Fecha Instalación', 'Estado']
+       },
+       personal: {
+         title: 'Desempeño del Personal',
+         metrics: [{
+             id: 'total_tecnicos',
+             label: 'Total Técnicos',
+             icon: 'engineering'
+           },
+           {
+             id: 'activos',
+             label: 'Activos',
+             icon: 'person'
+           },
+           {
+             id: 'ordenes_asignadas',
+             label: 'Órdenes Asignadas',
+             icon: 'assignment'
+           },
+           {
+             id: 'eficiencia',
+             label: 'Eficiencia %',
+             icon: 'trending_up'
+           }
+         ],
+         tableHeaders: ['Nombre', 'Rol', 'Especialidad', 'Órdenes Completadas', 'Eficiencia']
+       },
+       materiales: {
+         title: 'Stock de Materiales',
+         metrics: [{
+             id: 'total_materiales',
+             label: 'Total Materiales',
+             icon: 'inventory'
+           },
+           {
+             id: 'stock_bajo',
+             label: 'Stock Bajo',
+             icon: 'inventory_2'
+           },
+           {
+             id: 'stock_critico',
+             label: 'Stock Crítico',
+             icon: 'warning'
+           },
+           {
+             id: 'valor_inventario',
+             label: 'Valor Inventario $',
+             icon: 'attach_money'
+           }
+         ],
+         tableHeaders: ['Material', 'Stock Actual', 'Stock Mínimo', 'Estado', 'Proveedor']
+       }
+     };
+
+     // Paletas de colores (idéntico al provisto por el usuario)
+     const palettes = {
+       professional: {
+         '--color-primary': '#007bff',
+         '--color-secondary': '#6c757d',
+         '--color-background': '#f4f7f9',
+         '--color-card-background': '#ffffff',
+         '--color-text': '#343a40',
+         '--color-light-text': '#555',
+         '--color-border': '#dee2e6',
+         '--color-table-header-bg': '#f8f9fa',
+         '--color-hover-bg': '#e9ecef',
+         '--color-warning-light': '#fff3cd',
+         '--color-danger-light': '#f8d7da',
+         '--color-success-light': '#d4edda',
+         '--color-info-light': '#d1ecf1',
+         '--color-success': '#28a745',
+         '--color-danger': '#dc3545',
+         '--color-warning': '#ffc107',
+         '--color-info': '#17a2b8',
+       },
+       organic: {
+         '--color-primary': '#1a945b',
+         '--color-secondary': '#6f7a85',
+         '--color-background': '#fbfbfb',
+         '--color-card-background': '#ffffff',
+         '--color-text': '#2d3436',
+         '--color-light-text': '#5a6268',
+         '--color-border': '#e5e8e9',
+         '--color-table-header-bg': '#f0f2f5',
+         '--color-hover-bg': '#eaf0e6',
+         '--color-warning-light': '#fff9e6',
+         '--color-danger-light': '#fbe6e7',
+         '--color-success-light': '#e9f7ef',
+         '--color-info-light': '#e6f0ff',
+         '--color-success': '#00b894',
+         '--color-danger': '#d63031',
+         '--color-warning': '#fdcb6e',
+         '--color-info': '#0984e3',
+       }
+     };
+
+     // ==========================================================
+     // Lógica de Temas
+     // ==========================================================
+     function applyPalette(paletteName) {
+       const colors = palettes[paletteName];
+       for (const [key, value] of Object.entries(colors)) {
+         root.style.setProperty(key, value);
+       }
+       // Nota: body.classList.add('organic-palette') no se usa ya que el CSS es solo con variables.
+     }
+
+     paletteRadios.forEach(radio => {
+       radio.addEventListener('change', (event) => {
+         const selectedPalette = event.target.dataset.palette;
+         applyPalette(selectedPalette);
+       });
+     });
+
+     darkModeToggle.addEventListener('change', (event) => {
+       if (event.target.checked) {
+         body.classList.add('dark-mode');
+       } else {
+         body.classList.remove('dark-mode');
+       }
+     });
+
+     // Inicializar paleta
+     applyPalette('professional');
+
+     // ==========================================================
+     // Lógica de Inicialización y Generación de Reportes
+     // ==========================================================
+
+     // Función para inicializar los checkboxes de dependencias
+     function initializeDependencies() {
+       const container = document.getElementById('dependenciesCheckboxes');
+       container.innerHTML = '';
+
+       sampleData.dependencias.forEach(dep => {
+         const div = document.createElement('div');
+         div.className = 'checkbox-item';
+         div.innerHTML = `
+                        <input type="checkbox" id="dep_${dep.id}" value="${dep.id}" checked>
+                        <label for="dep_${dep.id}">${dep.nombre} (${dep.tipo})</label>
+                    `;
+         container.appendChild(div);
+       });
+     }
+
+     // Función para inicializar los checkboxes de métricas
+     function initializeMetrics() {
+       const container = document.getElementById('metricsCheckboxes');
+       const reportType = document.getElementById('reportType').value;
+       const config = reportConfigs[reportType];
+
+       container.innerHTML = '';
+       config.metrics.forEach(metric => {
+         const div = document.createElement('div');
+         div.className = 'checkbox-item';
+         div.innerHTML = `
+                        <input type="checkbox" id="metric_${metric.id}" value="${metric.id}" checked>
+                        <label for="metric_${metric.id}">${metric.label}</label>
+                    `;
+         container.appendChild(div);
+       });
+     }
+
+     // Función para generar datos estadísticos
+     function generateStatistics(reportType, selectedDependencies, dateRange) {
+       // Simulación más avanzada de estadísticas. El parámetro dateRange se simula
+       let stats = {};
+
+       switch (reportType) {
+         case 'solicitudes':
+           const filteredSolicitudes = sampleData.solicitudes.filter(sol =>
+             selectedDependencies.includes(sol.id_dependencia.toString())
+           );
+
+           stats = {
+             total_solicitudes: filteredSolicitudes.length,
+             urgentes: filteredSolicitudes.filter(s => s.grado_urgencia === 'Urgente' || s.grado_urgencia === 'Alta').length,
+             completadas: filteredSolicitudes.filter(s => s.estado === 'Completado').length,
+             tiempo_promedio: Math.round(Math.random() * 5 + 2) // Simulado
+           };
+           break;
+
+         case 'ordenes':
+           // Simulación de órdenes de trabajo para las dependencias seleccionadas
+           const numBaseOrders = selectedDependencies.length * 5;
+           stats = {
+             total_ordenes: numBaseOrders + Math.floor(Math.random() * 10),
+             asignadas: Math.floor(numBaseOrders * 0.4),
+             en_progreso: Math.floor(numBaseOrders * 0.3),
+             finalizadas: Math.floor(numBaseOrders * 0.7)
+           };
+           break;
+
+         case 'equipamiento':
+           // Simulación basada en la cantidad de dependencias
+           const totalEquipos = selectedDependencies.length * 20;
+           const criticos = Math.floor(Math.random() * selectedDependencies.length * 2 + 1);
+           const mantenimiento = Math.floor(Math.random() * selectedDependencies.length * 3 + 2);
+
+           stats = {
+             total_equipos: totalEquipos,
+             operativos: totalEquipos - mantenimiento - criticos,
+             mantenimiento: mantenimiento,
+             criticos: criticos
+           };
+           break;
+
+         case 'personal':
+           stats = {
+             total_tecnicos: sampleData.personal.length,
+             activos: sampleData.personal.length,
+             ordenes_asignadas: Math.floor(Math.random() * 25 + 10),
+             eficiencia: Math.floor(Math.random() * 20 + 75)
+           };
+           break;
+
+         case 'materiales':
+           const stockBajo = sampleData.materiales.filter(m => m.cantidad_en_stock <= m.stock_minimo).length;
+           const stockCritico = sampleData.materiales.filter(m => m.cantidad_en_stock < m.stock_minimo).length;
+
+           stats = {
+             total_materiales: sampleData.materiales.length,
+             stock_bajo: stockBajo,
+             stock_critico: stockCritico,
+             valor_inventario: (Math.floor(Math.random() * 50000 + 25000)).toLocaleString('es-AR')
+           };
+           break;
+       }
+
+       return stats;
+     }
+
+     // Función para renderizar las métricas
+     function renderMetrics(reportType, stats, selectedMetrics) {
+       const container = document.getElementById('metricsGrid');
+       const config = reportConfigs[reportType];
+
+       container.innerHTML = '';
+
+       config.metrics.forEach(metric => {
+         if (selectedMetrics.includes(metric.id)) {
+           const card = document.createElement('div');
+           let cardClass = 'metric-card card rounded-xl';
+           let displayValue = stats[metric.id] || 0;
+
+           // Asignar colores según el tipo de métrica
+           if (metric.id.includes('urgente') || metric.id.includes('critico')) {
+             cardClass += ' danger';
+           } else if (metric.id.includes('completada') || metric.id.includes('operativo') || metric.id.includes('eficiencia')) {
+             cardClass += ' success';
+           } else if (metric.id.includes('proceso') || metric.id.includes('bajo') || metric.id.includes('asignada')) {
+             cardClass += ' warning';
+           } else {
+             cardClass += ' info';
+           }
+
+           // Formato especial para % y $
+           if (metric.id.includes('eficiencia')) displayValue += '%';
+           if (metric.id.includes('valor_inventario')) displayValue = `$${displayValue}`;
+
+           card.className = cardClass;
+           card.innerHTML = `
+                            <span class="metric-icon material-symbols-outlined">${metric.icon}</span>
+                            <div class="metric-value">${displayValue}</div>
+                            <div class="metric-label">${metric.label}</div>
+                        `;
+           container.appendChild(card);
+         }
+       });
+     }
+
+     // Función para renderizar el gráfico simple
+     function renderChart(reportType, stats) {
+       const chartContainer = document.getElementById('simpleChart');
+       const labelsContainer = document.getElementById('chartLabels');
+
+       let chartData = [];
+       let labels = [];
+
+       switch (reportType) {
+         case 'solicitudes':
+           // Evitar números negativos en la simulación
+           const enProceso = (stats.total_solicitudes - stats.completadas - stats.urgentes);
+           chartData = [
+             stats.completadas || 0,
+             enProceso > 0 ? enProceso : 0,
+             stats.urgentes || 0
+           ];
+           labels = ['Completadas', 'En Proceso', 'Urgentes'];
+           break;
+         case 'equipamiento':
+           chartData = [
+             stats.operativos || 0,
+             stats.mantenimiento || 0,
+             stats.criticos || 0
+           ];
+           labels = ['Operativos', 'Mantenimiento', 'Críticos'];
+           break;
+         default:
+           // Datos genéricos para otros reportes
+           chartData = [
+             stats.total_solicitudes || 10,
+             Math.floor(Math.random() * (stats.total_solicitudes || 15) + 5),
+             Math.floor(Math.random() * (stats.total_solicitudes || 10) + 3)
+           ];
+           labels = ['General A', 'General B', 'General C'];
+       }
+
+       const maxValue = Math.max(...chartData, 1); // Evitar división por cero
+
+       chartContainer.innerHTML = '';
+       labelsContainer.innerHTML = '';
+
+       chartData.forEach((value, index) => {
+         const bar = document.createElement('div');
+         bar.className = 'chart-bar';
+         bar.style.height = `${(value / maxValue) * 90 + 10}%`; // +10% de altura mínima
+         bar.setAttribute('data-value', value);
+
+         // Asignar color diferente a cada barra (Simulación de color de estado)
+         let barColor = 'var(--color-info)';
+         if (labels[index].includes('Completad') || labels[index].includes('Operativo')) {
+           barColor = 'var(--color-success)';
+         } else if (labels[index].includes('Urgente') || labels[index].includes('Crítico')) {
+           barColor = 'var(--color-danger)';
+         } else if (labels[index].includes('Proceso') || labels[index].includes('Mantenimiento')) {
+           barColor = 'var(--color-warning)';
+         }
+         bar.style.backgroundColor = barColor;
+
+         chartContainer.appendChild(bar);
+
+         const label = document.createElement('div');
+         label.className = 'chart-label';
+         label.textContent = labels[index];
+         labelsContainer.appendChild(label);
+       });
+     }
+
+     // Función para renderizar la tabla de datos
+     function renderTable(reportType, selectedDependencies) {
+       const tableHead = document.getElementById('statsTableHead');
+       const tableBody = document.getElementById('statsTableBody');
+       const config = reportConfigs[reportType];
+
+       // Limpiar tabla
+       tableHead.innerHTML = '';
+       tableBody.innerHTML = '';
+
+       // Crear headers
+       const headerRow = document.createElement('tr');
+       config.tableHeaders.forEach(header => {
+         const th = document.createElement('th');
+         th.textContent = header;
+         headerRow.appendChild(th);
+       });
+       tableHead.appendChild(headerRow);
+
+       // Crear filas de datos
+       switch (reportType) {
+         case 'solicitudes':
+           const filteredSolicitudes = sampleData.solicitudes.filter(sol =>
+             selectedDependencies.includes(sol.id_dependencia.toString())
+           );
+
+           filteredSolicitudes.forEach(solicitud => {
+             const dependencia = sampleData.dependencias.find(d => d.id === solicitud.id_dependencia);
+             const row = document.createElement('tr');
+             row.innerHTML = `
+                                <td>${solicitud.id}</td>
+                                <td>${solicitud.identificacion_equipo} - <span class="text-[var(--color-light-text)] text-xs italic">${solicitud.descripcion_problema.substring(0, 20)}...</span></td>
+                                <td><span class="status-badge status-${solicitud.grado_urgencia.toLowerCase()}">${solicitud.grado_urgencia}</span></td>
+                                <td><span class="status-badge status-${solicitud.estado.toLowerCase().replace(' ', '_')}">${solicitud.estado}</span></td>
+                                <td>${dependencia ? dependencia.nombre : 'N/A'}</td>
+                                <td>${solicitud.fecha_solicitud}</td>
+                            `;
+             tableBody.appendChild(row);
+           });
+           break;
+
+         case 'personal':
+           sampleData.personal.forEach(persona => {
+             const row = document.createElement('tr');
+             const ordenesCompletadas = Math.floor(Math.random() * 20 + 5);
+             const eficiencia = Math.floor(Math.random() * 25 + 70);
+
+             row.innerHTML = `
+                                <td>${persona.nombre}</td>
+                                <td>${persona.rol}</td>
+                                <td>${persona.especialidad}</td>
+                                <td>${ordenesCompletadas}</td>
+                                <td>${eficiencia}%</td>
+                            `;
+             tableBody.appendChild(row);
+           });
+           break;
+
+         case 'materiales':
+           sampleData.materiales.forEach(material => {
+             const row = document.createElement('tr');
+             let estadoClass = 'status-completado';
+             let estadoTexto = 'Normal';
+
+             if (material.cantidad_en_stock < material.stock_minimo) {
+               estadoClass = 'status-urgente';
+               estadoTexto = 'Crítico';
+             } else if (material.cantidad_en_stock <= material.stock_minimo + 2) {
+               estadoClass = 'status-pendiente';
+               estadoTexto = 'Bajo';
+             }
+
+             row.innerHTML = `
+                                <td>${material.nombre}</td>
+                                <td>${material.cantidad_en_stock}</td>
+                                <td>${material.stock_minimo}</td>
+                                <td><span class="status-badge ${estadoClass}">${estadoTexto}</span></td>
+                                <td>Proveedor ${Math.floor(Math.random() * 5 + 1)}</td>
+                            `;
+             tableBody.appendChild(row);
+           });
+           break;
+
+         case 'ordenes':
+         case 'equipamiento':
+         default:
+           // Datos genéricos simulados para otros tipos de reporte
+           for (let i = 1; i <= 5; i++) {
+             const row = document.createElement('tr');
+             const cells = config.tableHeaders.map((header, index) => {
+               let content = `Dato ${i}-${index + 1}`;
+               if (header.includes('Estado')) {
+                 const states = ['Completado', 'En Proceso', 'Pendiente'];
+                 const status = states[Math.floor(Math.random() * states.length)];
+                 const statusClass = `status-${status.toLowerCase().replace(' ', '_')}`;
+                 content = `<span class="status-badge ${statusClass}">${status}</span>`;
+               }
+               return `<td>${content}</td>`;
+             }).join('');
+             row.innerHTML = cells;
+             tableBody.appendChild(row);
+           }
+       }
+     }
+
+     // Función principal para generar el reporte
+     function generateReport() {
+       const reportType = document.getElementById('reportType').value;
+       const dateRange = document.getElementById('dateRange').value;
+
+       // Obtener dependencias seleccionadas
+       const selectedDependencies = Array.from(document.querySelectorAll('#dependenciesCheckboxes input:checked'))
+         .map(cb => cb.value);
+
+       // Obtener métricas seleccionadas
+       const selectedMetrics = Array.from(document.querySelectorAll('#metricsCheckboxes input:checked'))
+         .map(cb => cb.value);
+
+       if (selectedDependencies.length === 0) {
+         showNotification('Debe seleccionar al menos una dependencia para generar el reporte.', 'error');
+         return;
+       }
+
+       if (selectedMetrics.length === 0) {
+         showNotification('Debe seleccionar al menos una métrica para mostrar en el reporte.', 'error');
+         return;
+       }
+
+       // Actualizar título del reporte
+       const config = reportConfigs[reportType];
+       const dateRangeText = {
+         '7': 'Última semana',
+         '30': 'Último mes',
+         '90': 'Últimos 3 meses',
+         '365': 'Último año'
+       } [dateRange];
+
+       document.getElementById('reportTitle').textContent =
+         `Reporte de ${config.title} - ${dateRangeText}`;
+
+       // Generar estadísticas
+       const stats = generateStatistics(reportType, selectedDependencies, dateRange);
+
+       // Renderizar componentes
+       renderMetrics(reportType, stats, selectedMetrics);
+       renderChart(reportType, stats);
+       renderTable(reportType, selectedDependencies);
+       showNotification(`Reporte de ${config.title} generado exitosamente.`, 'success');
+     }
+
+     // ==========================================================
+     // Event listeners e Inicialización
+     // ==========================================================
+
+     document.getElementById('reportType').addEventListener('change', initializeMetrics);
+     document.getElementById('generateReport').addEventListener('click', generateReport);
+
+     // Funciones de exportación (simuladas, reemplazando alert)
+     document.getElementById('exportPDF').addEventListener('click', () => {
+       showNotification('Exportando a PDF... (Funcionalidad simulada)', 'info');
+     });
+
+     document.getElementById('exportExcel').addEventListener('click', () => {
+       showNotification('Exportando a Excel... (Funcionalidad simulada)', 'info');
+     });
+
+     document.getElementById('exportCSV').addEventListener('click', () => {
+       showNotification('Exportando a CSV... (Funcionalidad simulada)', 'info');
+     });
+
+     document.getElementById('saveTemplate').addEventListener('click', () => {
+       const template = {
+         reportType: document.getElementById('reportType').value,
+         dateRange: document.getElementById('dateRange').value,
+         selectedDependencies: Array.from(document.querySelectorAll('#dependenciesCheckboxes input:checked')).map(cb => cb.value),
+         selectedMetrics: Array.from(document.querySelectorAll('#metricsCheckboxes input:checked')).map(cb => cb.value)
+       };
+
+       console.log('Plantilla guardada:', template);
+       showNotification('Plantilla guardada exitosamente.', 'success');
+     });
+
+     // Inicializar la interfaz y generar el primer reporte
+     initializeDependencies();
+     initializeMetrics();
+     generateReport();
+   });
+ </script>

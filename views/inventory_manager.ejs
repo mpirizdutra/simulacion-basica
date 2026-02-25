@@ -1,0 +1,713 @@
+<style>
+  :root {
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-background: #f4f7f9;
+    --color-card-background: #ffffff;
+    --color-text: #343a40;
+    --color-light-text: #555;
+    --color-border: #dee2e6;
+    --color-table-header-bg: #f8f9fa;
+    --color-hover-bg: #e9ecef;
+    --color-warning-light: #fff3cd;
+    --color-danger-light: #f8d7da;
+  }
+
+  /* Dark Mode */
+  body.dark-mode {
+    --color-primary: #52a8ff;
+    --color-secondary: #8096a7;
+    --color-background: #121212;
+    --color-card-background: #1e1e1e;
+    --color-text: #e0e0e0;
+    --color-light-text: #bdbdbd;
+    --color-border: #333333;
+    --color-table-header-bg: #292929;
+    --color-hover-bg: #252525;
+    --color-warning-light: #664d03;
+    --color-danger-light: #58151c;
+  }
+
+  /* Organic Palette */
+  body.organic-palette {
+    --color-primary: #1a945b;
+    --color-secondary: #6f7a85;
+    --color-background: #fbfbfb;
+    --color-card-background: #ffffff;
+    --color-text: #2d3436;
+    --color-light-text: #5a6268;
+    --color-border: #e5e8e9;
+    --color-table-header-bg: #f0f2f5;
+    --color-hover-bg: #eaf0e6;
+    --color-warning-light: #fff9e6;
+    --color-danger-light: #fbe6e7;
+  }
+
+
+
+  .main-container {
+    display: flex;
+    gap: 20px;
+
+    margin: auto;
+    margin-top: 56px;
+  }
+
+  .content-section {
+    flex: 3;
+    background-color: var(--color-card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .sidebar {
+    flex: 1;
+    background-color: var(--color-card-background);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    margin: 0
+  }
+
+  .header h1 {
+    font-size: 1.8em
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: var(--color-text);
+    border-bottom: 2px solid var(--color-hover-bg);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .action-button {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    width: 100%;
+  }
+
+  .action-button:hover {
+    background-color: #0056b3;
+  }
+
+  .palette-switcher {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+  }
+
+  .palette-switcher label {
+    margin: 0 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .palette-switcher input[type="radio"] {
+    margin-right: 5px;
+  }
+
+  .toggle-switch-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-border);
+    transition: .4s;
+    border-radius: 34px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--color-card-background);
+    transition: .4s;
+    border-radius: 50%;
+  }
+
+  input:checked+.slider {
+    background-color: var(--color-primary);
+  }
+
+  input:checked+.slider:before {
+    transform: translateX(26px);
+  }
+
+  .card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card {
+    background-color: var(--color-card-background);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 150px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-icon {
+    font-size: 3em;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--color-text);
+    text-align: center;
+  }
+
+  .inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  .inventory-table th,
+  .inventory-table td {
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .inventory-table th {
+    background-color: var(--color-table-header-bg);
+    font-weight: 600;
+    color: var(--color-text);
+    text-transform: uppercase;
+    font-size: 0.9em;
+  }
+
+  .inventory-table tbody tr:hover {
+    background-color: var(--color-hover-bg);
+  }
+
+  .stock-pill {
+    padding: 5px 10px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9em;
+    min-width: 60px;
+    text-align: center;
+  }
+
+  .stock-red {
+    background-color: #dc3545;
+  }
+
+  .stock-yellow {
+    background-color: #ffc107;
+  }
+
+  .stock-green {
+    background-color: #28a745;
+  }
+
+  .edit-button,
+  .delete-button {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--color-secondary);
+    transition: color 0.3s;
+  }
+
+  .edit-button:hover {
+    color: var(--color-primary);
+  }
+
+  .delete-button:hover {
+    color: #dc3545;
+  }
+
+  .edit-button .material-symbols-outlined,
+  .delete-button .material-symbols-outlined {
+    font-size: 24px;
+  }
+
+  .search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .search-container input,
+  .search-container select {
+    flex: 1;
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .filter-buttons button {
+    background-color: var(--color-table-header-bg);
+    border: 1px solid var(--color-border);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: var(--color-text);
+  }
+
+  .filter-buttons button.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+  }
+
+  .part-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  #image-preview {
+    max-width: 100%;
+    max-height: 150px;
+    margin-top: 10px;
+    border-radius: 8px;
+    object-fit: contain;
+    display: none;
+    border: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 768px) {
+    .main-container {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      order: -1;
+    }
+
+    .search-container {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="main-container">
+
+    <div class="sidebar">
+      <header class="header">
+
+        <h1>Gestor de Inventario de Repuestos</h1>
+      </header>
+
+      <div class="palette-switcher" style="visibility: hidden;">
+        <div class="toggle-switch-container">
+          <label for="dark-mode-toggle">Modo Oscuro</label>
+          <label class="switch">
+            <input type="checkbox" id="dark-mode-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <label>
+          <input type="radio" name="palette" data-palette="professional" checked>
+          Profesional
+        </label>
+        <label>
+          <input type="radio" name="palette" data-palette="organic">
+          Orgánica
+        </label>
+      </div>
+
+
+
+      <div class="form-section">
+        <h2 id="form-title">Agregar Nuevo Repuesto</h2>
+        <form id="addPartForm">
+          <input type="hidden" id="partId">
+          <div class="form-group">
+            <label for="partName">Nombre del Repuesto</label>
+            <input type="text" id="partName" name="partName" required>
+          </div>
+          <div class="form-group">
+            <label for="partCode">Código/Modelo</label>
+            <input type="text" id="partCode" name="partCode" required>
+          </div>
+          <div class="form-group">
+            <label for="partQuantity">Cantidad</label>
+            <input type="number" id="partQuantity" name="partQuantity" required min="0">
+          </div>
+          <div class="form-group">
+            <label for="partLocation">Ubicación</label>
+            <input type="text" id="partLocation" name="partLocation" required>
+          </div>
+          <div class="form-group">
+            <label for="partImage">URL de la Imagen</label>
+            <input type="url" id="partImage" name="partImage">
+            <img id="image-preview" src="#" alt="Previsualización de la imagen">
+          </div>
+          <button type="submit" class="action-button" id="submitButton">Agregar Repuesto</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>Inventario Actual</h2>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Buscar por nombre o código...">
+        <div class="filter-buttons">
+          <button id="filter-all" class="active">Todo</button>
+          <button id="filter-low">Bajo Stock</button>
+          <button id="filter-critical">Stock Crítico</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Código</th>
+              <th>Cantidad</th>
+              <th>Ubicación</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-table-body">
+            <!-- Los repuestos se renderizarán aquí -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const paletteRadios = document.querySelectorAll('input[name="palette"]');
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const root = document.documentElement;
+      const body = document.body;
+      const addPartForm = document.getElementById('addPartForm');
+      const formTitle = document.getElementById('form-title');
+      const submitButton = document.getElementById('submitButton');
+      const inventoryTableBody = document.getElementById('inventory-table-body');
+      const partNameInput = document.getElementById('partName');
+      const partCodeInput = document.getElementById('partCode');
+      const partQuantityInput = document.getElementById('partQuantity');
+      const partLocationInput = document.getElementById('partLocation');
+      const partImageInput = document.getElementById('partImage');
+      const imagePreview = document.getElementById('image-preview');
+      const partIdInput = document.getElementById('partId');
+      const searchInput = document.getElementById('searchInput');
+      const filterButtons = document.querySelectorAll('.filter-buttons button');
+
+      const palettes = {
+        professional: {
+          '--color-primary': '#007bff',
+          '--color-secondary': '#6c757d',
+          '--color-background': '#f4f7f9',
+          '--color-card-background': '#ffffff',
+          '--color-text': '#343a40',
+          '--color-light-text': '#555',
+          '--color-border': '#dee2e6',
+          '--color-table-header-bg': '#f8f9fa',
+          '--color-hover-bg': '#e9ecef',
+          '--color-warning-light': '#fff3cd',
+          '--color-danger-light': '#f8d7da',
+        },
+        organic: {
+          '--color-primary': '#1a945b',
+          '--color-secondary': '#6f7a85',
+          '--color-background': '#fbfbfb',
+          '--color-card-background': '#ffffff',
+          '--color-text': '#2d3436',
+          '--color-light-text': '#5a6268',
+          '--color-border': '#e5e8e9',
+          '--color-table-header-bg': '#f0f2f5',
+          '--color-hover-bg': '#eaf0e6',
+          '--color-warning-light': '#fff9e6',
+          '--color-danger-light': '#fbe6e7',
+        }
+      };
+
+      function applyPalette(paletteName) {
+        const colors = palettes[paletteName];
+        for (const [key, value] of Object.entries(colors)) {
+          root.style.setProperty(key, value);
+        }
+        if (paletteName === 'organic') {
+          body.classList.add('organic-palette');
+        } else {
+          body.classList.remove('organic-palette');
+        }
+      }
+
+      paletteRadios.forEach(radio => {
+        radio.addEventListener('change', (event) => {
+          const selectedPalette = event.target.dataset.palette;
+          applyPalette(selectedPalette);
+        });
+      });
+
+      darkModeToggle.addEventListener('change', (event) => {
+        if (event.target.checked) {
+          body.classList.add('dark-mode');
+        } else {
+          body.classList.remove('dark-mode');
+        }
+      });
+
+      // Set initial palette on load
+      applyPalette('professional');
+
+      // --- Lógica del Gestor de Inventario de Repuestos ---
+      let spareParts = JSON.parse(localStorage.getItem('spareParts')) || [{
+          id: 1,
+          name: 'Bomba de agua',
+          code: 'BW-500',
+          quantity: 2,
+          location: 'Almacén 1',
+          image: 'https://placehold.co/50x50/cccccc/ffffff?text=Bomba'
+        },
+        {
+          id: 2,
+          name: 'Filtro de aire',
+          code: 'FA-210',
+          quantity: 8,
+          location: 'Almacén 2',
+          image: 'https://placehold.co/50x50/cccccc/ffffff?text=Filtro'
+        },
+        {
+          id: 3,
+          name: 'Sensor de presión',
+          code: 'SP-10',
+          quantity: 1,
+          location: 'Almacén 3',
+          image: 'https://placehold.co/50x50/cccccc/ffffff?text=Sensor'
+        },
+        {
+          id: 4,
+          name: 'Termostato',
+          code: 'T-75',
+          quantity: 4,
+          location: 'Almacén 1',
+          image: 'https://placehold.co/50x50/cccccc/ffffff?text=Termo'
+        }
+      ];
+
+      function renderSpareParts(filter = 'all', searchTerm = '') {
+        inventoryTableBody.innerHTML = '';
+
+        let filteredParts = spareParts.filter(part => {
+          const matchesSearch = part.name.toLowerCase().includes(searchTerm.toLowerCase()) || part.code.toLowerCase().includes(searchTerm.toLowerCase());
+          if (!matchesSearch) return false;
+
+          switch (filter) {
+            case 'low':
+              return part.quantity >= 1 && part.quantity < 5;
+            case 'critical':
+              return part.quantity <= 1;
+            case 'all':
+            default:
+              return true;
+          }
+        });
+
+        filteredParts.forEach(part => {
+          const tr = document.createElement('tr');
+
+          let stockClass = 'stock-green';
+          if (part.quantity <= 1) {
+            stockClass = 'stock-red';
+          } else if (part.quantity < 5) {
+            stockClass = 'stock-yellow';
+          }
+
+          tr.innerHTML = `
+                        <td><img src="${part.image}" alt="${part.name}" class="part-image" onerror="this.onerror=null;this.src='https://placehold.co/50x50/cccccc/ffffff?text=No+Img';"></td>
+                        <td>${part.name}</td>
+                        <td>${part.code}</td>
+                        <td><span class="stock-pill ${stockClass}">${part.quantity}</span></td>
+                        <td>${part.location}</td>
+                        <td>
+                            <button class="edit-button" data-id="${part.id}" title="Editar"><span class="material-symbols-outlined">edit</span></button>
+                            <button class="delete-button" data-id="${part.id}" title="Eliminar"><span class="material-symbols-outlined">delete</span></button>
+                        </td>
+                    `;
+          inventoryTableBody.appendChild(tr);
+        });
+      }
+
+      addPartForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const partId = partIdInput.value;
+        const newPart = {
+          id: partId ? parseInt(partId) : Date.now(),
+          name: partNameInput.value,
+          code: partCodeInput.value,
+          quantity: parseInt(partQuantityInput.value),
+          location: partLocationInput.value,
+          image: partImageInput.value || 'https://placehold.co/50x50/cccccc/ffffff?text=No+Img'
+        };
+
+        if (partId) {
+          // Es una edición
+          const index = spareParts.findIndex(p => p.id === parseInt(partId));
+          if (index !== -1) {
+            spareParts[index] = newPart;
+          }
+        } else {
+          // Es un nuevo repuesto
+          spareParts.push(newPart);
+        }
+
+        localStorage.setItem('spareParts', JSON.stringify(spareParts));
+        addPartForm.reset();
+        formTitle.textContent = 'Agregar Nuevo Repuesto';
+        submitButton.textContent = 'Agregar Repuesto';
+        partIdInput.value = '';
+        imagePreview.style.display = 'none';
+        imagePreview.src = '#';
+        renderSpareParts();
+      });
+
+      inventoryTableBody.addEventListener('click', (e) => {
+        if (e.target.closest('.delete-button')) {
+          const id = parseInt(e.target.closest('.delete-button').dataset.id);
+          // Reemplazado confirm() por un mensaje en consola
+          console.log('Solicitud de eliminación para el ID:', id);
+          if (confirm('¿Estás seguro de que deseas eliminar este repuesto?')) {
+            spareParts = spareParts.filter(p => p.id !== id);
+            localStorage.setItem('spareParts', JSON.stringify(spareParts));
+            renderSpareParts();
+          }
+        } else if (e.target.closest('.edit-button')) {
+          const id = parseInt(e.target.closest('.edit-button').dataset.id);
+          const partToEdit = spareParts.find(p => p.id === id);
+          if (partToEdit) {
+            partIdInput.value = partToEdit.id;
+            partNameInput.value = partToEdit.name;
+            partCodeInput.value = partToEdit.code;
+            partQuantityInput.value = partToEdit.quantity;
+            partLocationInput.value = partToEdit.location;
+            partImageInput.value = partToEdit.image;
+            imagePreview.src = partToEdit.image;
+            imagePreview.style.display = 'block';
+            formTitle.textContent = 'Editar Repuesto';
+            submitButton.textContent = 'Actualizar Repuesto';
+          }
+        }
+      });
+
+      // Funcionalidad de búsqueda
+      let currentSearchTerm = '';
+      let currentFilter = 'all';
+
+      searchInput.addEventListener('input', (e) => {
+        currentSearchTerm = e.target.value;
+        renderSpareParts(currentFilter, currentSearchTerm);
+      });
+
+      // Funcionalidad de filtrado
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          currentFilter = button.id.replace('filter-', '');
+          renderSpareParts(currentFilter, currentSearchTerm);
+        });
+      });
+
+      partImageInput.addEventListener('input', () => {
+        if (partImageInput.value) {
+          imagePreview.src = partImageInput.value;
+          imagePreview.style.display = 'block';
+        } else {
+          imagePreview.style.display = 'none';
+        }
+      });
+
+      // Renderizar la lista de repuestos al cargar la página
+      renderSpareParts();
+    });
+  </script>
