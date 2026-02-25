@@ -8,7 +8,7 @@ const expressLayouts = require('express-ejs-layouts');
 const fs = require('fs').promises;
 const path = require('path');
 const cors = require('cors');
-const PORT = 3002;
+const PORT = 8100;
 const app = express();
 const user = {
     name: "Administrador",
